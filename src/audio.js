@@ -24,5 +24,6 @@ const AU=(()=>{
   const fx={light:sm('light',.8),go:sm('go',.9),radio:sm('radio',.28),good:sm('good',.45),bad:sm('bad',.4),sc:sm('sc',.5),green:sm('green',.5),fan:sm('fan',.7),crowd:sm('crowd',.6),crash:sm('crash',.8),best:sm('best',.5),ok:sm('ok',.75),sel:(k=0)=>sm('sel',.7,1+k*.045)(),
     pit:()=>{if(!x||!on.s||x.state!=='running')return;const t=x.currentTime+.02;puff(t,.22,2300,.22);puff(t+.09,.2,2600,.18);puff(t+.62,.22,2300,.22);puff(t+.7,.2,2700,.18)}};
   document.addEventListener('visibilitychange',()=>{if(x)document.hidden?x.suspend():x.resume()});
-  return{rain:v=>{if(rg)rg.gain.setTargetAtTime(v*.1,x.currentTime,.8)},init,set,fx,on,vol:()=>{vol();play()}};
+  let at=0;for(const k in fx){const f=fx[k];fx[k]=(...v)=>{at=performance.now();return f(...v)}}
+  return{last:()=>at,rain:v=>{if(rg)rg.gain.setTargetAtTime(v*.1,x.currentTime,.8)},init,set,fx,on,vol:()=>{vol();play()}};
 })();

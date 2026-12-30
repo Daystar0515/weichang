@@ -22,9 +22,9 @@ h1,h2,h3,p{margin:0}h1{font-weight:900;font-size:clamp(30px,5vw,46px);line-heigh
 .n{font-family:'Titillium Web','Noto Sans TC',sans-serif;font-variant-numeric:tabular-nums}
 .dim{color:var(--dim)}small{font-size:14.5px}
 button{font:inherit;color:inherit;background:var(--pan2);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:6px 14px;cursor:pointer}
-button:hover{background:#303038}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(hover:hover){button:hover{background:#303038}}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 button[aria-pressed=true]{background:#fff;color:#0a0a0c;border-color:#fff;font-weight:700}
-button.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:900;font-size:18px;padding:10px 26px}button.go:hover{background:#ff2a1c}
+button.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:900;font-size:18px;padding:10px 26px}@media(hover:hover){button.go:hover{background:#ff2a1c}}
 button:active:not(:disabled){transform:scale(.96)}button{transition:transform .08s,background .12s}
 button:disabled{opacity:.45;cursor:default}
 .wrap{max-width:1240px;margin:auto;padding:20px 16px 40px}

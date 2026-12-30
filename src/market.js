@@ -52,7 +52,7 @@ function interest(S,p,rep){const me=S.team,F=[],add=(t,v)=>{if(Math.abs(v)>=1)F.
 function sfInterest(S,x){const F=[],add=(t,v)=>{if(Math.abs(v)>=1)F.push([t,Math.round(v)])};if(x.t===S.team){add('已經熟悉這裡',18)}else if(!x.t)add('他正在找工作',26);else{add(teamRk(S,x.t)>teamRk(S,S.team)?'你們比他現在的車隊快':'他現在的車隊比較快',(teamRk(S,x.t)-teamRk(S,S.team))*3);if(x.y>S.y)add('他還有合約在身',-5*(x.y-S.y))}if(x.t!==S.team)add('他習慣待在最頂尖的團隊',-Math.max(0,x.v-80)*Math.max(0,teamRk(S,S.team)-3)*.35);add('工廠士氣',(S.mt.M-50)*.35);return[Math.round(clamp(50+F.reduce((a,v)=>a+v[1],0),5,95)),F]}
 // ---- 案子 ---- st：1 電話 2 接觸 3 談判 4 發布會 9 結束
 const csOf=(S,n)=>S.mk.cs.find(c=>c.n===n&&c.y===S.y&&c.st<9),csDone=(S,n)=>S.mk.cs.find(c=>c.n===n&&c.y===S.y&&c.st===9);
-const cInt=(S,c)=>{const[b,F]=c.k==='s'?sfInterest(S,sfFind(S,c.n)):interest(S,S.pp[c.n],c.rep);return[Math.round(clamp(b+c.md,2,99)),F]};
+const cInt=(S,c)=>{const[b,F]=c.k==='s'?sfInterest(S,sfFind(S,c.n)):interest(S,S.pp[c.n],c.rep||c.sw);return[Math.round(clamp(b+c.md,2,99)),F]};
 const sfFind=(S,n)=>{for(const t in S.sf)for(const k in S.sf[t])if(S.sf[t][k].n===n)return S.sf[t][k];return S.sff.find(x=>x.n===n)};
 function csNew(S,n,k){const own=k==='s'?sfFind(S,n).t===S.team:S.pp[n].t===S.team&&S.pp[n].ro==='d',c={n,k,y:S.y,st:own?3:1,at:S.r,md:0,pm:[],heat:0,own,rep:null,pa:0};S.mk.cs.push(c);return c}
 // 電話：三種開場
@@ -97,9 +97,9 @@ function offer(S,c,f){const p=c.k==='s'?sfFind(S,c.n):S.pp[c.n],T=terms(S,c),[v]
   if(c.pa<=0){c.st=9;tx=pick(['對方闔上資料夾：「我想今天就到這裡吧。」','經紀人站起來，扣上西裝外套：「謝謝你們的咖啡。」'])}return{ok:0,tx,s}}
 // 取代已經有合約（或已談好）的車手，要付四成年薪解約
 const repPay=(S,q)=>q&&(q.nt===S.team||q.y>S.y)?Math.round((q.nt===S.team?q.nsal:q.sal)*.4/10)*10:0;
-function signDo(S,c,f){const T=terms(S,c),L=S.co.led;S.mt.$-=T.buy;if(T.buy)L.buy=(L.buy||0)-T.buy;
+function signDo(S,c,f){const T=terms(S,c),L=S.co.led;if(c.k==='s'){S.mt.$-=T.buy;if(T.buy)L.buy=(L.buy||0)-T.buy}else dealPay(S,c,f);
   if(c.k==='s'){const x=sfFind(S,c.n);if(c.own){x.y=Math.max(x.y,S.y)+f.yr;x.sal=f.sal}else{const at=f.now?S.r+1:S.r+3+Math.ceil(x.v/20);if(f.now&&x.t){S.mt.$-=200;L.buy=(L.buy||0)-200}S.mk.sg.push({n:x.n,k:x.k==='re'&&f.sl?'r2':x.k,y:S.y+f.yr,sal:f.sal,at:S.y*100+at})}}
-  else{const p=S.pp[c.n];p.nt=S.team;p.ny=(c.own?Math.max(p.y,S.y):S.y)+f.yr;p.nsal=f.sal;p.nro=f.ro===3?'r':'d';p.pos=f.ro;p.ex=f.ex?1:0;p.bn=f.bn?1:0;p.pm=c.pm;if(c.rep){const q=S.pp[c.rep];if(q){const pay=repPay(S,q);S.mt.$-=pay;L.buy=(L.buy||0)-pay}if(q){if(q.nt===S.team){delete q.nt;delete q.ny;delete q.nsal;delete q.nro;if(q.ag!=null)S.mk.ag[q.ag]=clamp(S.mk.ag[q.ag]-15,0,100)}if(q.t===S.team&&q.ro==='d')q.out=1}}
+  else{const p=S.pp[c.n];p.nt=S.team;p.ny=(c.own?Math.max(p.y,S.y):S.y)+f.yr;p.nsal=f.sal;p.nro=f.ro===3?'r':'d';p.pos=f.ro;p.ex=f.ex?1:0;p.bn=f.bn?1:0;p.pm=c.pm;if(c.rep){const q=S.pp[c.rep];if(q){spend(S,repPay(S,q))}if(q){if(q.nt===S.team){delete q.nt;delete q.ny;delete q.nsal;delete q.nro;if(q.ag!=null)S.mk.ag[q.ag]=clamp(S.mk.ag[q.ag]-15,0,100)}if(q.t===S.team&&q.ro==='d')q.out=1}}
     c.sr=S.r;c.n1=f.ro===1}
   if(S.pp[c.n]&&S.pp[c.n].ag!=null)S.mk.ag[S.pp[c.n].ag]=clamp(S.mk.ag[S.pp[c.n].ag]+6,0,100);c.st=4;c.f=f}
 const PRESS=[['高調宣布','「我們是來贏的，今天只是第一步。」','F+7 B-2'],['把麥克風交給他','「今天的主角不是我。」','F+3 t+6'],['簡短感謝','「謝謝大家，我們賽道上見。」','M+3 B+3']];
@@ -111,7 +111,7 @@ function hurt(S,c){if(c.k==='s'||c.own||S.pp[c.n].nro!=='d')return[];const L=[];
 const LOSS={now:[45,20],tell:[25,10],leak:[60,30],again:[10,5]},lossP=(k,early)=>LOSS[k][early?0:1],lossOf=(S,n,k,early)=>{const t=Math.round(trOf(S,n)??60);return Math.min(t,Math.max(5,Math.round(t*lossP(k,early)/100)))};
 function announce(S,c,leak){const out=[];for(const[n,early]of hurt(S,c)){const v=c.told?leak?lossOf(S,n,'again',early):0:lossOf(S,n,leak?'leak':'now',early);trAdd(S,n,-v);out.push([n,v,early]);(S.mk.told||=[]).push(n);if(early){const p=S.pp[n];p.hx=[...(p.hx||[]),S.team];if(p.ag!=null)S.mk.ag[p.ag]=clamp(S.mk.ag[p.ag]-(c.told?3:9),0,100)}}
   if(c.n1)DRIVERS.forEach(d=>{if(d.team===S.team&&d.name!==c.n&&!out.some(x=>x[0]===d.name))S.tr[d.i]=clamp(S.tr[d.i]-3,0,100)});
-  const p=S.pp[c.n];S.mk.nw.unshift({y:S.y,r:S.r,t:c.own?`${p.n}和${idT(S.team).name}續約到 ${p.ny||p.y}`:`${p.n}明年加盟${idT(S.team).name}`});c.st=9;return out}
+  const p=S.pp[c.n];S.mk.nw.unshift({y:S.y,r:S.r,t:c.own?`${p.n}和${idT(S.team).name}續約到 ${p.ny||p.y}`:c.sw&&c.to?`${c.sw}和${p.n}互換車隊，明年生效`:`${p.n}明年加盟${idT(S.team).name}`});if(c.sw&&c.to){const q=c.sw,v=Math.max(3,Math.round((trOf(S,q)??60)*.12));if(seatI(S,q)>=0){trAdd(S,q,-v);out.push([q,v,false,1])}}c.st=9;return out}
 const leakP=c=>Math.min(.4,.05+(c.told?.07:0)+c.heat/300);
 // ---- 其他車隊的市場動作：第 10 站以後，合約將滿的席位陸續定案 ----
 const seatsNext=(S,t)=>Object.values(S.pp).filter(p=>(p.nt?p.nt===t&&p.nro==='d':p.t===t&&p.ro==='d'&&p.y>S.y&&!p.out)).length;
@@ -151,6 +151,8 @@ function mkNext(S,old,rk,left){ // left＝玩家換隊時的舊車隊
   S.gd=TEAM0.flatMap(t=>on(t.id).sort((a,b)=>(a.pos===1?-1:0)-(b.pos===1?-1:0)||avg(b)-avg(a)).map(p=>p.n));
   S.tr=S.gd.map(n=>tr[n]!=null&&P[n].t===(left?P[n].t:me)&&old.gd.includes(n)&&old.gd.indexOf(n)>>1===TEAM0.findIndex(t=>t.id===P[n].t)?tr[n]:P[n].t===me?P[n].t0||62:60);for(const n of S.gd)delete P[n].t0;
   for(let i=0;i<22;i+=2){const t=TEAM0[i>>1].id,T=S.sf[t];if(S.gd[i]===old.gd[i+1]||S.gd[i+1]===old.gd[i]){[T.re,T.r2]=[T.r2,T.re];if(t!==me||left)continue;[S.mk.re,S.mk.r2]=[S.mk.r2,S.mk.re];for(const g of S.mk.sg)if(isRe(g.k))g.k=g.k==='re'?'r2':'re'}}
+  // 交換談好的總監：去對方車隊，自己的位子由副手接任
+  if(!left)for(const g of old.mk.go||[]){const x=S.sf[om][g.k],w=S.sf[g.t][g.k];if(!x||!w)continue;S.sf[g.t][g.k]={...x,t:g.t,y:y+2};S.sf[om][g.k]={...w,t:om,n:pick(SFN.filter(n=>!sfFind(S,n)))||'副手',v:clamp(x.v-9,48,90),y:y+1,sal:sfSal(clamp(x.v-9,48,90))};nw.push({e:JOB[x.k][1],ok:0,t:`${JOB[x.k][0]}${x.n}依照交換協議去了${idT(g.t).name}`})}S.mk.go=[];
   // 人員：到期的自動續約（玩家可在季中先談），年紀大的退休
   for(const t in S.sf)for(const k in S.sf[t]){const x=S.sf[t][k];x.age++;x.v=Math.round(clamp(x.v+gauss()*1.2,48,97));if(x.y<y){if(t===me&&!left&&(S.mt.M<35||!keepOf(old,x.n,'s'))){nw.push({e:JOB[x.k][1],ok:0,t:`${JOB[x.k][0]}${x.n}${keepOf(old,x.n,'s')?'離職了':'合約到期離隊'}，由副手接任`});S.sf[t][k]={...x,n:pick(SFN.filter(n=>!sfFind(S,n)))||'副手',v:clamp(x.v-9,48,90),y:y+1}}else x.y=y+1+Math.floor(rnd()*2)}}
   S.mk.sg=left?[]:old.mk.sg;S.ev.q.forEach(q=>{if(q.a!=null){const n=old.gd[q.a],i=S.gd.indexOf(n);q.a=i>=0?i:null}});

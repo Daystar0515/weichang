@@ -14,11 +14,14 @@ const CARE={'太子':'win','皇帝':'role','摩納哥王子':'home','老漢':'wi
 const avg=p=>(p.q+p.r)/2,mkSal=p=>Math.round((300+Math.max(0,avg(p)-74)**2*9)*(p.ro==='r'?.35:1)*(p.age>=38?.8:p.age<=21?.85:1)/10)*10;
 const pick=a=>a[Math.floor(rnd()*a.length)],idT=n=>t0Of(n);
 function person(a){const p={n:a[0],t:a[1],nat:a[2],age:a[3],q:a[4],r:a[5],ty:a[6],df:a[7],wet:a[8],st:a[9],era:0,trait:''};return p}
-function addRook(P,y,k,lo=73){while(Object.values(P).filter(p=>!p.ro).length<k){const n=pick(ROOK.filter(n=>!P[n]))||'新秀'+y+Math.floor(rnd()*99),b=lo+rnd()*8;P[n]={n,t:'',nat:pick(NATS),age:18+Math.floor(rnd()*4),q:Math.round(b+rnd()*4),r:Math.round(b+rnd()*2),ty:Math.round(70+rnd()*10),df:Math.round(71+rnd()*10),wet:Math.round(70+rnd()*12),st:Math.round(66+rnd()*12),era:0,trait:'',wish:null,ro:'',y:0,sal:0,ag:Math.floor(rnd()*6),care:pick(['win','role','home'])};P[n].wish=wishNew(P[n].nat)}}
+// 帶資車手（虛構）：能力普通，坐上正式席位時每季帶錢進來。pk＝資金來源，pay＝每季金額（萬）
+const PAYD=[['金湯匙','巴西',21,72,71,73,74,72,68,'家族企業',1400],['電信哥','印尼',23,75,74,76,73,75,73,'家鄉的電信公司',900],['推薦函','加拿大',20,73,73,71,75,76,70,'投資人聯名推薦',600]];
+function payFix(S){let c=0;for(const a of PAYD)if(!S.pp[a[0]]&&!(S.pyg||[]).includes(a[0])){S.pp[a[0]]={n:a[0],t:'',nat:a[1],age:a[2],q:a[3],r:a[4],ty:a[5],df:a[6],wet:a[7],st:a[8],era:0,trait:'',wish:null,ro:'',y:0,sal:0,ag:c%6,care:'role',pk:a[9],pay:a[10]};c=1}return c}
+function addRook(P,y,k,lo=73){while(Object.values(P).filter(p=>!p.ro&&!p.pk).length<k){const n=pick(ROOK.filter(n=>!P[n]))||'新秀'+y+Math.floor(rnd()*99),b=lo+rnd()*8;P[n]={n,t:'',nat:pick(NATS),age:18+Math.floor(rnd()*4),q:Math.round(b+rnd()*4),r:Math.round(b+rnd()*2),ty:Math.round(70+rnd()*10),df:Math.round(71+rnd()*10),wet:Math.round(70+rnd()*12),st:Math.round(66+rnd()*12),era:0,trait:'',wish:null,ro:'',y:0,sal:0,ag:Math.floor(rnd()*6),care:pick(['win','role','home'])};P[n].wish=wishNew(P[n].nat)}}
 function mkInit(S){const y=S.y,P={},yr=()=>{const z=rnd();return y+(z<.34?0:z<.7?1:z<.9?2:3)};
   DR0.forEach((d,i)=>{P[d.name]={n:d.name,t:d.team,nat:d.nat,age:d.age,q:d.q,r:d.r,ty:d.ty,df:d.df,wet:d.wet,st:d.st,era:d.era,trait:d.trait,ro:'d',y:yr(),sal:salary(d),ag:i%6,care:CARE[d.name]}});
   RSV.forEach((a,i)=>{const p=person(a);p.ro='r';p.y=y+(i%2);p.ag=(i+2)%6;p.care=pick(['role','role','win','home']);p.sal=mkSal(p);P[p.n]=p});
-  addRook(P,y,5,68);S.pp=P;S.gd=DR0.map(d=>d.name);S.mk={cs:[],ag:AGENTS.map(()=>50),nw:[],sg:[]};sfInit(S)}
+  addRook(P,y,5,68);S.pp=P;S.gd=DR0.map(d=>d.name);S.mk={cs:[],ag:AGENTS.map(()=>50),nw:[],sg:[]};payFix(S);sfInit(S)}
 // ---- 席位套用到比賽資料 ----
 function applyGrid(S){const G=S&&S.pp?S.gd.map((n,i)=>{const p=S.pp[n];return{i,name:n,team:TEAM0[i>>1].id,nat:p.nat,age:p.age,q:p.q,r:p.r,ty:p.ty,df:p.df,wet:p.wet,st:p.st,trust:60,era:p.era,trait:p.trait}}):DR0;G.forEach((g,i)=>Object.assign(DRIVERS[i],g))}
 // ---- 人員 ----
@@ -42,6 +45,7 @@ function mates(S,rep){ // 下一季會同隊的車手
 function satis(S,p){if(p.ro!=='d')return p.ro==='r'?24:15;const L=Object.values(S.pp).filter(x=>x.ro==='d').sort((a,b)=>avg(b)-avg(a)),want=Math.ceil((L.indexOf(p)+1)/2),d=teamRk(S,p.t)-want,m=L.find(x=>x.t===p.t&&x!==p),pt=n=>S.d[n]?.p||0;let v=62-d*5;if(m&&S.r>=6&&pt(m.n)>20&&pt(p.n)<pt(m.n)*.55)v-=14;if(m&&REL[p.n]&&REL[p.n][1].includes(m.n))v-=9;return clamp(v,5,95)}
 // 回傳 [分數, 理由們]；理由 [文字, 分數]
 function interest(S,p,rep){const me=S.team,F=[],add=(t,v)=>{if(Math.abs(v)>=1)F.push([t,Math.round(v)])},my=teamRk(S,me),R=REL[p.n]||[[],[],[],[]],M=mates(S,rep).filter(n=>n!==p.n);
+  if(p.pk&&p.t!==me)add('他帶著資金，正在找席位',18);
   if(p.t===me){const tr=trOf(S,p.n)??62;add(tr>=65?'他信任你':'他對你有保留',(tr-55)*.8);add('車隊目前的成績',(6-my)*2)}
   else{add(p.ro==='d'?(teamRk(S,p.t)>my?'你們比他現在的車隊快':'他現在的車隊比較快'):my<=8?'加入一支有前景的車隊':'他擔心你們的車不夠快',p.ro==='d'?(teamRk(S,p.t)-my)*4:(8-my)*1.5);const s=satis(S,p);
     if(p.ro==='r')add('他等一個正式席位很久了',24);else if(!p.ro)add('他目前沒有車隊',26);else add(s<48?'他在現在的車隊並不開心':'他對現在的車隊算滿意',(52-s)*.55);
@@ -87,7 +91,7 @@ const REACT=v=>v>=10?pick(['他笑了，把椅子往前拉。','他放下杯子�
 function talkEnd(S,c){const V=VENUE[c.ve],lk=rnd()<V[4]+c.heat/200;c.lk=lk;const[v]=cInt(S,c);if(lk){c.md-=4;S.mk.nw.unshift({y:S.y,r:S.r,t:`有人拍到${idT(S.team).name}領隊和${c.n}在${V[0].replace(/的.*/,'')}見面`});if(c.k!=='s')DRIVERS.forEach(d=>{if(d.team===S.team)S.tr[d.i]=clamp(S.tr[d.i]-4,0,100)});S.mt.F=clamp(S.mt.F+2,0,100)}
   const ok=v>=(c.k==='s'?46:50);if(ok){c.st=3;c.at=S.r+1}else c.st=9;return{ok,lk}}
 // ---- 正式談判 ----
-function terms(S,c){const p=c.k==='s'?sfFind(S,c.n):S.pp[c.n],[v]=cInt(S,c),base=c.k==='s'?sfSal(p.v):mkSal({...p,ro:'d'}),ask=Math.round(base*(c.own?1.12-(v-50)/260:1.1+(60-v)/170)*(c.pm.includes('pay')?1.1:1)/10)*10,want=c.k==='s'?2:p.age>=36?1:p.care==='money'?3:2;
+function terms(S,c){const p=c.k==='s'?sfFind(S,c.n):S.pp[c.n],[v]=cInt(S,c),base=c.k==='s'?sfSal(p.v):mkSal({...p,ro:'d'}),ask=Math.round((p.pk&&p.pay?.6:1)*base*(c.own?1.12-(v-50)/260:1.1+(60-v)/170)*(c.pm.includes('pay')?1.1:1)/10)*10,want=c.k==='s'?2:p.age>=36?1:p.care==='money'?3:2;
   const buy=c.own||!p.t||p.y<=S.y?0:Math.round(p.sal*(p.y-S.y)*(c.k==='s'?.8:.6)/10)*10;return{ask,want,buy,base:Math.max(40,base)}}
 // f＝{sal 年薪, yr 年數, ro 1 一號/0 平等/2 二號/3 儲備, ex 成績離隊條款, bn 頒獎台獎金, now 立即到職}
 function offer(S,c,f){const p=c.k==='s'?sfFind(S,c.n):S.pp[c.n],T=terms(S,c),[v]=cInt(S,c),A=T.ask*(f.ro===3?.4:1),P=[];P.push(['sal',(f.sal/A-1)*130]);P.push(['yr',-7*Math.abs(f.yr-T.want)]);
@@ -99,7 +103,7 @@ function offer(S,c,f){const p=c.k==='s'?sfFind(S,c.n):S.pp[c.n],T=terms(S,c),[v]
 const repPay=(S,q)=>q&&(q.nt===S.team||q.y>S.y)?Math.round((q.nt===S.team?q.nsal:q.sal)*.4/10)*10:0;
 function signDo(S,c,f){const T=terms(S,c),L=S.co.led;if(c.k==='s'){S.mt.$-=T.buy;if(T.buy)L.buy=(L.buy||0)-T.buy}else dealPay(S,c,f);
   if(c.k==='s'){const x=sfFind(S,c.n);if(c.own){x.y=Math.max(x.y,S.y)+f.yr;x.sal=f.sal}else{const at=f.now?S.r+1:S.r+3+Math.ceil(x.v/20);if(f.now&&x.t){S.mt.$-=200;L.buy=(L.buy||0)-200}S.mk.sg.push({n:x.n,k:x.k==='re'&&f.sl?'r2':x.k,y:S.y+f.yr,sal:f.sal,at:S.y*100+at})}}
-  else{const p=S.pp[c.n];p.nt=S.team;p.ny=(c.own?Math.max(p.y,S.y):S.y)+f.yr;p.nsal=f.sal;p.nro=f.ro===3?'r':'d';p.pos=f.ro;p.ex=f.ex?1:0;p.bn=f.bn?1:0;p.pm=c.pm;if(c.rep){const q=S.pp[c.rep];if(q){spend(S,repPay(S,q))}if(q){if(q.nt===S.team){delete q.nt;delete q.ny;delete q.nsal;delete q.nro;if(q.ag!=null)S.mk.ag[q.ag]=clamp(S.mk.ag[q.ag]-15,0,100)}if(q.t===S.team&&q.ro==='d')q.out=1}}
+  else{const p=S.pp[c.n];if(!p.t)p.fa=S.team;p.nt=S.team;p.ny=(c.own?Math.max(p.y,S.y):S.y)+f.yr;p.nsal=f.sal;p.nro=f.ro===3?'r':'d';p.pos=f.ro;p.ex=f.ex?1:0;p.bn=f.bn?1:0;p.pm=c.pm;if(c.rep){const q=S.pp[c.rep];if(q){spend(S,repPay(S,q))}if(q){if(q.nt===S.team){delete q.nt;delete q.ny;delete q.nsal;delete q.nro;if(q.ag!=null)S.mk.ag[q.ag]=clamp(S.mk.ag[q.ag]-15,0,100)}if(q.t===S.team&&q.ro==='d')q.out=1}}
     c.sr=S.r;c.n1=f.ro===1}
   if(S.pp[c.n]&&S.pp[c.n].ag!=null)S.mk.ag[S.pp[c.n].ag]=clamp(S.mk.ag[S.pp[c.n].ag]+6,0,100);c.st=4;c.f=f}
 const PRESS=[['高調宣布','「我們是來贏的，今天只是第一步。」','F+7 B-2'],['把麥克風交給他','「今天的主角不是我。」','F+3 t+6'],['簡短感謝','「謝謝大家，我們賽道上見。」','M+3 B+3']];
@@ -134,7 +138,8 @@ function mkNext(S,old,rk,left){ // left＝玩家換隊時的舊車隊
   // 承諾檢查
   if(!left)for(const n of old.gd){const p=P[n];if(p.t!==om||!p.pm)continue;if(p.pm.includes('pod')&&!(old.st&&old.st[n]?.pd)){tr[n]=clamp(tr[n]-12,0,100);nw.push({e:'🤝',ok:0,t:`你答應過${n}會站上頒獎台，他沒有忘記`})}p.pm=null}
   const gone=new Set();for(const p of Object.values(P)){p.age++;const g=p.age<=22?1.3:p.age<=25?.7:p.age<=33?0:p.age<=36?-.3:p.age<=39?-.9:-1.5,cap=p.age<=25?93:98;for(const k of['q','r','ty','df','wet','st'])p[k]=Math.round(clamp(p[k]+g*(.5+rnd())+gauss()*.4,60,Math.max(cap,p[k])));if(p.n in tr&&rnd()<RETP(p.age)&&p.ny==null&&(p.y<y||p.age>=38)||p.ro!=='d'&&p.age>=38){gone.add(p.n);if(p.ro==='d')nw.push({e:'👋',ok:1,t:`${p.n}宣布退休，圍場為他起立鼓掌`})}}
-  for(const n of gone)delete P[n];
+  for(const n of gone){if(P[n].pk)(S.pyg=S.pyg||[...(old.pyg||[])]).push(n);delete P[n]}S.pyg=S.pyg||old.pyg||[];
+  if(!left)for(const p of Object.values(P))if(p.pk&&p.pay&&p.t===om&&p.ro==='d'&&rnd()<.12){p.pay=0;nw.push({e:'💸',ok:0,t:`${p.n}的金主撤資了，合約還在，錢沒有了`})}
   if(!left)for(const n of old.gd){const p=P[n];if(p&&p.t===om&&p.ex&&rk[om]>old.exp&&p.y>=y&&!p.nt&&tr[n]<70){p.y=y-1;if(tr[n]<58)tr[n]=40;nw.push({e:'📄',ok:0,t:`${n}啟動了合約裡的成績離隊條款`})}}
   // 生效：談好的合約、到期的人離隊
   for(const p of Object.values(P)){if(p.nt){p.t=p.nt;p.ro=p.nro;p.y=p.ny;p.sal=p.nsal}else if(p.out||p.y<y){if(!(p.t===me&&!left&&p.ro==='d'&&!p.out)){p.t='';p.ro=''}else p.exp=1}delete p.nt;delete p.ny;delete p.nsal;delete p.nro;delete p.out}

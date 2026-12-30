@@ -50,8 +50,8 @@ const spQ=(rk,F)=>.75+(11-rk)*.05+(F-50)*.006;
 // 每季固定收支。ops 在接手車隊時校準，讓每隊一開始能動用的錢符合財力
 const discr=id=>1500+(t0Of(id).money-50)*70;
 function budget(S){const co=S.co,id=S.team,sal=Object.values(S.pp).filter(p=>p.t===id&&p.ro).map(p=>[p.n,p.sal]),sp=co.sp.filter(Boolean).reduce((a,x)=>a+x.amt,0),up=facOf(S).reduce((a,l,i)=>a+(l-FAC0[id][i]),0)*60;
-  return{owner:Math.max(1500,Math.round(ownerOf(id,S.mt.B)-.75*Math.max(0,prizeOf(co.last)-co.pz))),prize:prizeOf(co.last),sp,eng:feeOf(S),sell:sellOf(S),debt:typeof debtNow==='function'?debtNow(S):0,sal,ops:co.ops+up+(co.sfp0!=null?sfPay(S)-co.sfp0:0)}}
-const netOf=b=>b.owner+b.prize+b.sp+(b.sell||0)-(b.debt||0)-b.eng-b.sal.reduce((a,x)=>a+x[1],0)-b.ops;
+  return{owner:Math.max(1500,Math.round(ownerOf(id,S.mt.B)-.75*Math.max(0,prizeOf(co.last)-co.pz))),prize:prizeOf(co.last),sp,pay:Object.values(S.pp).filter(p=>p.t===id&&p.ro==='d').reduce((a,p)=>a+(p.pay||0),0),eng:feeOf(S),sell:sellOf(S),debt:typeof debtNow==='function'?debtNow(S):0,sal,ops:co.ops+up+(co.sfp0!=null?sfPay(S)-co.sfp0:0)}}
+const netOf=b=>b.owner+b.prize+b.sp+(b.pay||0)+(b.sell||0)-(b.debt||0)-b.eng-b.sal.reduce((a,x)=>a+x[1],0)-b.ops;
 function coInit(S,last){const id=S.team;S.co={last,pz:prizeOf(last),ops:0,h:hrsOf(last),hf:0,rdc:0,pj:[],n:{},rel:0,nx:[0,0],bd:null,sp:[null,null,null],of:null,led:{},news:[],auto:false};
   const q=spQ(last,S.mt.F)*2500,b=budget(S);S.co.sf0=sf0Of(S);S.co.sfp0=sfPay(S);S.co.ops=Math.max(1000,Math.round((netOf(b)+q-discr(id))/10)*10);offers(S)}
 // 贊助：三個位置，各有三份提案。固定型、成績型、話題型
@@ -75,7 +75,7 @@ function rdDone(S,p){const co=S.co,g=estG(S,p.k,p.s,p.b),P=PARTS[p.k],t=S.w[S.te
   const s=ptS(a,c),nm=P[0];co.news.push({e:P[1],ok:m>0,t:p.k==='nx'?(m>0?`明年新車有進展，預估每圈快 ${s.toFixed(3)} 秒`:'明年新車的這個方向行不通，得重來'):p.k==='re'?(m>0?`可靠度改善完成，故障機率下降約 ${Math.round(g.r*m)}%`:'可靠度測試沒有找到問題的根源'):m>0?`新${nm}裝車，每圈快 ${s.toFixed(3)} 秒${m>1.1?'，比預期還好':''}`:m<0?`新${nm}裝車後反而慢了 ${(-s).toFixed(3)} 秒，數據對不上`:`新${nm}上賽道後沒有效果，退回舊版`})}
 // 每站結束：收支、研發進度、贊助條件
 function coRound(S,sum,cars,N,half){const co=S.co,b=budget(S),L=co.led,add=(k,v)=>{v=Math.round(v);L[k]=(L[k]||0)+v;S.mt.$+=v},pod=cars.some(c=>!c.out&&c.pos<4);
-  add('owner',b.owner/N);add('prize',b.prize/N);add('sp',b.sp/N);add('eng',-b.eng/N);if(b.sell)add('sell',b.sell/N);if(b.debt)add('debt',-b.debt/N);add('sal',-b.sal.reduce((a,x)=>a+x[1],0)/N);add('ops',-b.ops/N);add('fan',S.mt.F*.35);
+  add('owner',b.owner/N);add('prize',b.prize/N);add('sp',b.sp/N);if(b.pay)add('pay',b.pay/N);add('eng',-b.eng/N);if(b.sell)add('sell',b.sell/N);if(b.debt)add('debt',-b.debt/N);add('sal',-b.sal.reduce((a,x)=>a+x[1],0)/N);add('ops',-b.ops/N);add('fan',S.mt.F*.35);
   for(const s of co.sp)if(s){if(s.on==='pod'&&pod||s.on==='pts'&&sum)add('bn',s.bn);if(s.on==='fan'){S.mt.F=clamp(S.mt.F-1,0,100);if(S.r%3===0)DRIVERS.forEach(d=>{if(d.team===S.team)S.tr[d.i]=clamp(S.tr[d.i]-1,0,100)})}}
   for(const c of cars)if(!c.out&&c.pos<4&&c.i!=null&&S.pp[S.gd[c.i]]?.bn)add('sal',-40);
   if(S.mt.$<0)S.mt.B=clamp(S.mt.B-2,0,100);

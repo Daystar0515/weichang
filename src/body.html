@@ -254,8 +254,9 @@
   <div class="pg"><div class="two"><div id="pod"></div><div id="mine"></div></div><table id="rTab"></table></div>
   <div class="pg" hidden><div class="gd"><section><h2>最速換胎榜</h2><ol id="pitL"></ol></section><section><h2>輪胎策略</h2><div id="strat"></div></section></div><section id="hl"></section></div>
   <div class="pg" hidden><p class="dim" style="margin-bottom:12px" id="rS"></p><div class="gb"><section><h2>車手積分榜</h2><div class="bw" id="bdD"></div></section><section><h2>車隊積分榜</h2><div class="bw" id="bdT"></div></section><section><h2>最速換胎獎</h2><div class="bw" id="bdP"></div></section></div></div>
-  <div class="bar"><button class="go" id="bNext"></button><button id="bAgain">再跑一站</button><button data-go="home">回首頁</button><button id="bCopy">複製賽果</button></div>
+  <div class="bar"><button class="go" id="bNext"></button><button id="bAgain">再跑一站</button><button data-go="home">回首頁</button><button id="bRp">🖼️ 戰報圖片</button><button id="bCopy">複製賽果</button></div>
 </main>
+<div id="rp" role="dialog" aria-modal="true" aria-label="戰報圖片" hidden><div><img id="rpI" alt="這場比賽的戰報圖片" hidden><p id="rpM" role="status"></p><div><button class="go" id="rpS">下載圖片</button><button id="rpX">關閉</button></div></div></div>
 
 <!-- 電腦版：每一頁一個畫面，不捲動 -->
 <style>
@@ -541,6 +542,8 @@ html:not(.mb) .car .m{grid-template-columns:44px minmax(0,1fr) 88px}.car .m span
 .mag .mcv{top:26%;height:auto;width:112%}
 .swr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}.swr button{margin:0;min-height:44px;padding:2px 10px;font-size:15px;font-weight:500}.dk .swr{margin-bottom:6px}.dk .swr button{min-height:32px}.rsv button{margin-bottom:6px!important}.dk .rsv{margin:6px 0 4px}.dk .rsv button{min-height:32px;margin-bottom:0!important}.ps1{font-style:normal;font-size:13.5px;font-weight:700;background:var(--red);color:#fff;border-radius:3px;padding:1px 6px;margin-left:8px;vertical-align:2px}.ps1.p2{background:#44444d}.rsv button{min-height:36px;margin:0 6px 0 0;padding:2px 12px;font-size:15.5px;font-weight:700}.rsv button small{display:inline;margin:0 0 0 8px;font-size:14px;font-weight:400}
 
+/* 戰報圖 */
+#rp{position:fixed;inset:0;background:#000d;z-index:21;display:grid;place-items:center;padding:14px}#rp[hidden],#rp [hidden]{display:none}#rp>div{display:grid;gap:10px;justify-items:center;max-width:100%}#rp img{display:block;max-width:100%;max-height:calc(100dvh - 150px);width:auto;height:auto}#rp p{margin:0;color:#c4c4ce;text-align:center}#rp>div>div{display:flex;gap:8px}#rp button{min-width:128px}
 /* 輪胎 */
 .cmp{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.cmp>span{display:inline-flex;gap:5px;align-items:center;font-weight:700}.cmp>span:first-child,.cmp small{font-weight:400;color:#a9a9b6;font-size:14.5px}.cmp .ty{width:21px;height:21px;border-width:3px;font-size:12px}
 .t5 small{display:block;font-size:12.5px;line-height:1.2;opacity:.8;white-space:nowrap}.pit em{font-style:normal;font-size:13px;line-height:1;opacity:.85}.pit:not(.qp) [data-ty]{display:flex;align-items:center;justify-content:center;gap:4px}.pit [data-ty]:disabled,.t5 button:disabled{opacity:.35}

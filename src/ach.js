@@ -64,7 +64,7 @@ function achSeason(S,d,T,P){if(S.ae)return;S.ae=1;const t=S.team,cr=crOf(S),G=[]
   if(t==='wl')add('wl1',W);if(t==='fy')add('fy1',W&&useEng(S,'fy')==='紅日');if(t==='rw')add('rw1',W&&own);
   add('a2',W&&mc);add('a3',mc&&!DR0.some(x=>x.name===ch.name));add('a4',cr.tt.length>=3);add('a5',W&&cr.f>0);
   add('a10',S.log.length>=C.length&&S.log.every(g=>g&&g.m.length===2&&g.m.every(x=>x>0)));add('a12',cr.n>=20);add('a13',winMy(S)-rk>=4);
-  const A=load().car,V=load().drv||{};if(A){A.s++;A.tm[t]=(A.tm[t]||0)+1;if(W)A.tc++;if(mc){A.dc++;if(V[ch.name])V[ch.name].c++}save({car:A,drv:V})}
+  const A=load().car,V=load().drv||{};if(A){A.s++;if(S.df==='h')A.hd=(A.hd||0)+1;A.tm[t]=(A.tm[t]||0)+1;if(W)A.tc++;if(mc){A.dc++;if(V[ch.name])V[ch.name].c++}save({car:A,drv:V})}
   save({season:S});achGive(G,S)}
 // 換季：生涯資料跟著走
 function achYear(S,old,left){const cr=S.cr=crOf(old);if(left){cr.f++;cr.st=0;cr.mt={};cr.ms=0;cr.bk=0;const A=load().car;if(A){A.f++;save({car:A})}return}
@@ -84,7 +84,7 @@ function mePage(t){if(t!=null)meT=t;achSeed();const h=achOf(),N=Object.keys(h).f
   else{const V=drvL();if(meT===2&&!V.length)b='<p>跑完一場正賽，和你合作過的車手就會出現在這裡。</p>';else{
     if(meT===2&&!V.some(x=>x[0]===meD))meD=V[0][0];const m=meGet(),bs=meMed(m),E=TEAMS.map(t=>[t,achN(t.id)]).filter(x=>x[1]);
     b=`<div class="cdp"><div class="cv"><img id="meI" alt="${meT===1?'圍場通行證':meD+'的車手卡'}"></div><div class="cc">${meT===1?`<label for="meNm">你的名字</label><input id="meNm" maxlength="8" value="${m.n}" autocomplete="off"><h3>主隊</h3><div class="tl">${TEAMS.map(t=>`<button data-mt="${t.id}" aria-label="${t.name}" aria-pressed="${m.t===t.id}"><i class="tg tg-${t.id}"></i></button>`).join('')}</div><h3>稱號</h3><div class="ch2">${titles().slice(0,6).map(t=>`<button data-ti="${t}" aria-pressed="${t===m.ti}">${t}</button>`).join('')}</div>${E.length?`<h3>徽章，最多三個</h3><div class="ch2">${E.map(([t,n])=>`<button data-mb="${t.id}" aria-pressed="${bs.includes(t.id)}">${t.name}${MED[n]}</button>`).join('')}</div>`:'<p class="dim">完成車隊成就，就能把徽章放上通行證。</p>'}`
-    :`<h3>選一位車手</h3><div class="ch2 dv">${V.slice(0,12).map(([n,v])=>`<button data-md="${n}" aria-pressed="${n===meD}">${n}<small>${v.w?v.w+' 勝':v.pd?v.pd+' 次頒獎台':Math.round(v.p)+' 分'}</small></button>`).join('')}</div>`}<button class="go" id="meS" disabled>${typeof window.claude?.use!=='function'&&matchMedia('(pointer:coarse)').matches&&navigator.canShare?'儲存或分享':'下載圖片'}</button><p class="dim" id="meM" role="status">${matchMedia('(pointer:coarse)').matches?'也可以長按圖片儲存。':'也可以在圖片上按右鍵另存。'}</p></div></div>`}}
+    :`<h3>選一位車手</h3><div class="ch2 dv">${V.slice(0,12).map(([n,v])=>`<button data-md="${n}" aria-pressed="${n===meD}">${n}<small>${v.w?v.w+' 勝':v.pd?v.pd+' 次頒獎台':Math.round(v.p)+' 分'}</small></button>`).join('')}</div>`}<button class="go" id="meS" disabled>${saveLb()}</button><p class="dim" id="meM" role="status">${matchMedia('(pointer:coarse)').matches?'也可以長按圖片儲存。':'也可以在圖片上按右鍵另存。'}</p></div></div>`}}
   $('#iB').innerHTML=tabs+b;if(meT&&$('#meI'))meDraw();if(screen!=='info')show('info')}
 const meSet=o=>save({me:{...(load().me||{}),...o}});
 $('#iB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -104,7 +104,7 @@ async function meDraw(){const run=++meRun,cv=document.createElement('canvas'),x=
       x.fillStyle=L.bg;x.fillRect(0,0,W,380);x.fillStyle='#0a0a0c';x.beginPath();x.roundRect(W/2-130,46,260,38,19);x.fill();fit(a,150,130,W-300,190);
       {const o=document.createElement('canvas'),q=o.getContext('2d');o.width=o.height=820;const z=Math.min(820/b.naturalWidth,820/b.naturalHeight);q.drawImage(b,(820-b.naturalWidth*z)/2,(820-b.naturalHeight*z)/2,b.naturalWidth*z,b.naturalHeight*z);q.globalCompositeOperation='source-in';q.fillStyle='#fff';q.fillRect(0,0,820,820);x.save();x.globalAlpha=.075;x.drawImage(o,430,420);x.restore()}
       tx('圍場通行證',70,470,44,{c:'#c4c4ce',w:700});tx('領隊',W-70,470,44,{a:'right',c:'#c4c4ce',w:700});
-      tx(m.n||'領隊',66,640,150,{m:W-140});const w=(x.font=`900 46px ${FNT}`,x.measureText(m.ti).width);x.fillStyle='#fff';x.fillRect(70,682,w+48,76);tx(m.ti,94,736,46,{c:'#0a0a0c'});
+      tx(m.n||'領隊',66,640,150,{m:W-140});const w=(x.font=`900 46px ${FNT}`,x.measureText(m.ti).width);x.fillStyle='#fff';x.fillRect(70,682,w+48,76);tx(m.ti,94,736,46,{c:'#0a0a0c'});if(C.hd){const q=`硬派 ${C.hd} 季`,k=(x.font=`900 46px ${FNT}`,x.measureText(q).width);x.fillStyle='#e10600';x.fillRect(70+w+64,682,k+48,76);tx(q,94+w+64,736,46)}
       const B=meMed(m);for(let i=0;i<3;i++){const cx=180+i*250,cy=912,t=B[i];x.lineWidth=12;if(!t){x.strokeStyle='#3a3a42';x.lineWidth=5;x.setLineDash([12,12]);x.beginPath();x.arc(cx,cy,88,0,7);x.stroke();x.setLineDash([]);continue}const n=achN(t);x.save();x.beginPath();x.arc(cx,cy,88,0,7);x.clip();x.drawImage(await svgI(t+'i',LOGO[t].i),cx-88,cy-88,176,176);x.restore();x.strokeStyle=MDC[n];x.beginPath();x.arc(cx,cy,94,0,7);x.stroke()}
       [['執教季數',C.s],['分站冠軍',C.w],['車隊冠軍',C.tc],['被開除',C.f]].forEach((q,i)=>{const X=70+i*245;tx(String(q[1]),X,1162,104);tx(q[0],X,1212,32,{c:'#c4c4ce',w:700})});foot()}
     else{const v=V[meD],P=season()&&season().pp&&season().pp[meD]||DR0.find(d=>d.name===meD)||{},t=Object.entries(v.t).sort((a,b)=>b[1]-a[1])[0][0],L=LOGO[t],h=v.h||(P.q?abl(P):[75,75,75,75,75,75]),nat=v.nat||P.nat||'';
@@ -120,7 +120,9 @@ async function meDraw(){const run=++meRun,cv=document.createElement('canvas'),x=
       [['一起出賽',v.r],['積分',Math.round(v.p)],['分站冠軍',v.w],['頒獎台',v.pd],['最佳名次',v.b?'P'+v.b:'—'],['年度冠軍',v.c]].forEach((q,i)=>{const X=600+(i%2)*220,Y=914+Math.floor(i/2)*118;tx(String(q[1]),X,Y,70);tx(q[0],X,Y+38,28,{c:'#c4c4ce',w:700})});foot()}
     const bl=await new Promise(r=>cv.toBlob(r,'image/png'));if(run!==meRun||!$('#meI'))return;meB=bl;URL.revokeObjectURL(meU);$('#meI').src=meU=URL.createObjectURL(bl);$('#meS').disabled=false}
   catch(e){if(run===meRun&&$('#meM'))$('#meM').textContent='圖片做不出來，請重新整理再試一次。';ERR.length<3&&ERR.push('卡片：'+e.message)}}
-async function meSave(){const n=meT===1?'paddock-pass.png':'driver-card.png',M=t=>{const e=$('#meM');if(e)e.textContent=t};if(!meB)return;
-  if(typeof window.claude?.use==='function'){const D=await dlApi;if(!D){M('這裡不能下載，請在圖片上按右鍵或長按儲存。');return}try{await D.save({filename:n,data:meB});M('圖片存好了。')}catch(x){M(x&&x.code==='declined'?'已取消下載。':'這裡不能下載，請在圖片上按右鍵或長按儲存。')}return}
-  const f=new File([meB],n,{type:'image/png'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});M('完成。')}catch(x){if(x.name!=='AbortError')M('分享失敗，請長按圖片儲存。')}return}
-  const a=document.createElement('a');a.href=meU;a.download=n;document.body.append(a);a.click();a.remove();M('已送出下載。')}
+const saveLb=()=>typeof window.claude?.use!=='function'&&matchMedia('(pointer:coarse)').matches&&navigator.canShare?'儲存或分享':'下載圖片';
+const meSave=()=>meB&&saveImg(meB,meU,meT===1?'paddock-pass.png':'driver-card.png',t=>{const e=$('#meM');if(e)e.textContent=t});
+async function saveImg(B,U,n,M){
+  if(typeof window.claude?.use==='function'){const D=await dlApi;if(!D){M('這裡不能下載，請在圖片上按右鍵或長按儲存。');return}try{await D.save({filename:n,data:B});M('圖片存好了。')}catch(x){M(x&&x.code==='declined'?'已取消下載。':'這裡不能下載，請在圖片上按右鍵或長按儲存。')}return}
+  const f=new File([B],n,{type:'image/png'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});M('完成。')}catch(x){if(x.name!=='AbortError')M('分享失敗，請長按圖片儲存。')}return}
+  const a=document.createElement('a');a.href=U;a.download=n;document.body.append(a);a.click();a.remove();M('已送出下載。')}

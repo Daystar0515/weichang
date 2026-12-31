@@ -33,7 +33,7 @@ function bbGoal(S,k){const e=S.exp,by=S.y+1;return k===0?{t:'rank',v:Math.min(e,
 const bbTx=g=>g.t==='rank'?g.v===1?`${g.by} 年拿下車隊冠軍`:`${g.by} 年車隊排名前 ${g.v}`:`${g.by} 年季末前，${g.t==='win'?`贏下 ${g.v} 場正賽`:'站上一次頒獎台'}`;
 const BBP=[['拿成績說話','「目前的排名，證明這筆錢會有回報。」'],['談車迷和市場','「他來了，周邊會先賣到缺貨。」'],['賭上你的位子','「做不到，我自己走。」']];
 // 排名比期望好、車迷多時，對應的說法比較有用
-function bbOdds(S,k,a){const T=S.n?rankT(S,rankD(S)).findIndex(x=>x.id===S.team)+1:teamRk(S,S.team),d=S.exp-T;return clamp(.32+(S.mt.B-45)*.013-k*.17+(a===0?clamp(d*.07,-.15,.2):a===1?clamp((S.mt.F-50)*.008,-.12,.22):.2),0,.95)}
+function bbOdds(S,k,a){const m=TEAM0.findIndex(t=>t.id===S.team),T=S.n&&S.tp?1+S.tp.filter(v=>v>S.tp[m]).length:teamRk(S,S.team),d=S.exp-T;return clamp(.32+(S.mt.B-45)*.013-k*.17+(a===0?clamp(d*.07,-.15,.2):a===1?clamp((S.mt.F-50)*.008,-.12,.22):.2),0,.95)}
 const oddW=v=>v>=.75?'很有機會':v>=.5?'有機會':v>=.28?'不太容易':v>0?'很難':'不可能';
 const bbNo=S=>S.mt.B<35?'董事會信任要 35 以上，老闆才願意聽':S.bb&&S.bb.g?'上一次的條件還沒完成':S.bb&&S.bb.y===S.y?'今年已經申請過了':'';
 function bbAsk(S,k,a){const ok=rnd()<bbOdds(S,k,a),g=bbGoal(S,k);S.bb={y:S.y,left:0};if(!ok){S.mt.B=clamp(S.mt.B-2,0,100);return{ok}}S.bb.left=BBA[k];S.bb.g={...g,c:0,lose:a===2?45:BBL[k],all:a===2?1:0,k};return{ok,g}}

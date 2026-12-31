@@ -33,7 +33,7 @@ const STP=[0,1,2.5,4.5,7,10],STREET=['mc','sg','az','sa','lv'],NSTAR=n=>STP.filt
 const skP=p=>{if(!p.k){p.k={};for(const x of(EXP0[p.n]||'').split(' ')){const m=x.match(/^([a-z]+)(\d+)$/);if(m)p.k[m[1]]=+m[2]}p.kl={};p.fv=(FAV0[p.n]||'').split(' ').filter(Boolean)}return p},
 starOf=(p,t)=>NSTAR(skP(p).k[t]||0),isFav=(p,t)=>skP(p).fv.includes(t),addK=(p,t,v)=>{skP(p);p.k[t]=Math.round(clamp((p.k[t]||0)+v,0,10)*100)/100};
 // 舊存檔：過了幾季，就當作每年都跑過當季賽曆
-function skFix(S){let c=0;if(!S.pp)return 0;for(const p of Object.values(S.pp))if(!p.k){skP(p);c=1;if(S.y>2026&&p.ro==='d')for(const x of calS(S))addK(p,x.k,Math.min(S.y-2026,Math.max(0,p.age-18)))}return c}
+function skFix(S){let c=0;if(!S.pp)return 0;for(const p of Object.values(S.pp))if(!p.k){skP(p);c=1;if(S.y>2026&&p.ro==='d')for(const x of S.cal?parCal(S.cal):calOf(S.y))addK(p,x.k,Math.min(S.y-2026,Math.max(0,p.age-18)))}return c}
 // ---- 前輩帶領 ---- 25 歲以下年輕、28 起成熟、35 起資深
 const ageK=a=>a<=25?'y':a<=27?'m':a<=34?'a':'s',AGEN={y:'年輕車手',m:'車手',a:'成熟車手',s:'資深車手'},GROW={y:-.15,m:0,a:.3,s:.45},FAMI={y:-.15,m:0,a:.25,s:.5};
 const REL0=JSON.stringify(REL);

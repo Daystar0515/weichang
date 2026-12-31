@@ -5,7 +5,7 @@ const seatI=(S,n)=>{const i=S.gd.indexOf(n);return i>=0?i:S.aw&&S.aw[n]?S.aw[n].
 trAdd=(S,n,v)=>{if(S.aw&&S.aw[n])S.aw[n].tr=clamp(S.aw[n].tr+v,0,100);else{const i=S.gd.indexOf(n);if(i>=0)S.tr[i]=clamp(S.tr[i]+v,0,100)}};
 const seatT=i=>TEAM0[i>>1].id,seatBusy=(S,i)=>!!S.aw&&Object.entries(S.aw).some(([n,a])=>a.i===i||n===S.gd[i])||!!S.pend&&S.pend.i===i;
 const WHYC=['撞車後手腕骨折','撞車後腦震盪，隊醫不放行','撞車後肋骨裂了'],WHYO=['在家騎車摔斷鎖骨','食物中毒，連水都喝不下','重感冒加上耳朵發炎，不能搭飛機','闌尾炎，剛開完刀'],injLen=()=>{const z=rnd();return z<.35?1:z<.6?2:z<.8?3:z<.92?4:5};
-function putSeat(S,i,n,tr){if(!S.tp)S.tp=TEAMS.map(t=>rankT(S,rankD(S)).find(x=>x.id===t.id).p);S.gd[i]=n;S.tr[i]=Math.round(tr);if(S.ev)S.ev.q=S.ev.q.filter(q=>q.a!==i);applyGrid(S)}
+function putSeat(S,i,n,tr){if(!S.tp)S.tp=TEAM0.map((t,k)=>[0,1].reduce((a,j)=>a+((S.d&&S.d[S.gd[k*2+j]]||{}).p||0),0));S.gd[i]=n;S.tr[i]=Math.round(tr);if(S.ev)S.ev.q=S.ev.q.filter(q=>q.a!==i);applyGrid(S)}
 const nwPush=(S,t)=>S.mk.nw.unshift({y:S.y,r:S.r,t});
 // 可以上場的人：自家儲備、自由身；大牛和小牛可以互相借人
 function subPool(S,t,rep){const on=new Set([...S.gd,...Object.keys(S.aw||{})]),sis={dn:'xn',xn:'dn'}[t],L=[];

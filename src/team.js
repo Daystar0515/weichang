@@ -53,7 +53,7 @@ function budget(S){const co=S.co,id=S.team,sal=Object.values(S.pp).filter(p=>p.t
   return{owner:(S.dl&&S.dl.id===id?S.dl.yr:0)+Math.max(1500,Math.round(ownerOf(id,S.mt.B)-.75*Math.max(0,prizeOf(co.last)-co.pz))),prize:prizeOf(co.last),sp,pay:Object.values(S.pp).filter(p=>p.t===id&&p.ro==='d').reduce((a,p)=>a+(p.pay||0),0),eng:feeOf(S),sell:sellOf(S),debt:typeof debtNow==='function'?debtNow(S):0,sal,ops:co.ops+up+(co.sfp0!=null?sfPay(S)-co.sfp0:0)}}
 const netOf=b=>b.owner+b.prize+b.sp+(b.pay||0)+(b.sell||0)-(b.debt||0)-b.eng-b.sal.reduce((a,x)=>a+x[1],0)-b.ops;
 function coInit(S,last){const id=S.team;S.co={last,pz:prizeOf(last),ops:0,h:hrsOf(last),hf:0,rdc:0,pj:[],n:{},rel:0,nx:[0,0],bd:null,sp:[null,null,null],of:null,led:{},news:[],auto:false};
-  const q=spQ(last,S.mt.F)*2500,b=budget(S);S.co.sf0=sf0Of(S);S.co.sfp0=sfPay(S);S.co.ops=Math.max(1000,Math.round((netOf(b)+q-discr(id))/10)*10);offers(S)}
+  const q=spQ(last,S.mt.F)*2500,b=budget(S);S.co.sf0=sf0Of(S);S.co.sfp0=sfPay(S);S.co.ops=Math.max(1000,Math.round((netOf(b)+q-discr(id)*dfOf(S).m)/10)*10);offers(S)}
 // 贊助：三個位置，各有三份提案。固定型、成績型、話題型
 const BRANDS='北極星電信、藍鯨能源、大山銀行、螢火蟲電競、海風航空、銀河雲端、老虎輪業、晨光保險、黑膠唱片、九命電池、三明治軟體、鐵木工具、候鳥旅遊、薄荷牙膏、方糖支付、雷雨飲料、石頭廚具、月台咖啡、貓步球鞋、長頸鹿物流'.split('、');
 const SLOT=[['主贊助',1400,'側箱最大的位置'],['車頭與前翼',700,'轉播鏡頭最常拍到'],['尾翼',400,'後車的車手看得最清楚']];
@@ -79,7 +79,7 @@ function coRound(S,sum,cars,N,half){const co=S.co,b=budget(S),L=co.led,add=(k,v)
   add('owner',b.owner/N);add('prize',b.prize/N);add('sp',b.sp/N);if(b.pay)add('pay',b.pay/N);add('eng',-b.eng/N);if(b.sell)add('sell',b.sell/N);if(b.debt)add('debt',-b.debt/N);add('sal',-b.sal.reduce((a,x)=>a+x[1],0)/N);add('ops',-b.ops/N);add('fan',S.mt.F*.35+fanCash(S));
   for(const s of co.sp)if(s){if(s.on==='pod'&&pod||s.on==='pts'&&sum)add('bn',s.bn);if(s.on==='fan'){S.mt.F=clamp(S.mt.F-1,0,100);if(S.r%3===0)DRIVERS.forEach(d=>{if(d.team===S.team)S.tr[d.i]=clamp(S.tr[d.i]-1,0,100)})}}
   for(const c of cars)if(!c.out&&c.pos<4&&c.i!=null&&S.pp[S.gd[c.i]]?.bn)add('sal',-40);
-  if(S.mt.$<0)S.mt.B=clamp(S.mt.B-2,0,100);
+  if(S.mt.$<0)S.mt.B=clamp(S.mt.B+dfB(S,-2),0,100);
   for(const p of co.pj)p.left--;for(const p of co.pj.filter(p=>p.left<=0))rdDone(S,p);co.pj=co.pj.filter(p=>p.left>0);enRound(S);lpRound(S);if(half!=null&&!co.hf&&half.on){co.hf=1;co.h=hrsOf(half.rk);co.news.push({e:'🌪️',ok:1,t:`年中重算風洞時數：目前第 ${half.rk}，下半季有 ${co.h} 小時（基準的 ${atr(half.rk)}%）`})}if(co.auto)rdAuto(S)}
 // 換季：設施完工、實力重算、合約倒數。rk＝各隊最終名次
 function worldNext(S,old,rk){const w=S.w,me=old.team,co=old.co;

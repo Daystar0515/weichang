@@ -25,7 +25,7 @@ const theme=()=>{const l=LOGO[sel];document.body.style.setProperty('--tb',l.bg);
 let H=null;const hc=$('#home canvas'),hx2=hc.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function goHome(){finRun++;$('#cf').hidden=true;AU.rain(0);R=null;ask=null;AU.set('menu');drawHome();show('home');liveAt();inApp()}
 let HT=TRACKS.gb,liveT=0,trk='gb',WE=null;
-function drawHome(){{const T=Object.values(TRACKS);HT=T[Math.floor(Math.random()*T.length)];setTrack(HT.id)}$('#hT').textContent=`${HT.f} ${HT.n}，${HT.km} 公里，${HT.laps} 圈`;
+function drawHome(){{const L=load(),n=L.lv!==VER&&(L.season||L.hist),b=$('#hV');b.className=n?'new':'';b.innerHTML=`${n?'<i>新</i>':''}${VER} 更新日誌`}{const T=Object.values(TRACKS);HT=T[Math.floor(Math.random()*T.length)];setTrack(HT.id)}$('#hT').textContent=`${HT.f} ${HT.n}，${HT.km} 公里，${HT.laps} 圈`;
   const S=season(),go=S&&S.r<calS(S).length,nx=go&&calS(S)[S.r],st=S&&TEAMS.find(t=>t.id===S.team);
   const m=[...(S?[['cont','🏁',go?`繼續 ${S.y} 賽季`:`${S.y} 賽季總結`,go?`${st.name}，第 ${nx.r} 站 ${TRACKS[nx.k].n}`:`${st.name}，準備 ${S.y+1} 賽季`],['pick','🆕','開新賽季','重新選一支車隊']]:[['pick','🏁','開始賽季','挑一支車隊，跑完整個 2026']]),['gal','🗺️','賽道圖鑑',`${Object.keys(TRACKS).length} 條，可以試跑`],['me','🪪','個人檔案',`成就 ${Object.keys(load().ach||{}).length} / 45`],['hist','📊','比賽紀錄','最近 20 場'],['help','📖','怎麼玩','3 分鐘上手'],['save','💾','存檔','匯出與匯入'],['rep','💬','回報問題','複製版本資訊']];
   $('#menu').innerHTML=m.map((x,i)=>`<button ${i?'':'class="main"'} style="--i:${i}" ${x[0]?`data-m="${x[0]}"`:'disabled'}><span aria-hidden="true">${x[1]}</span><span>${x[2]}<small>${x[3]}</small></span></button>`).join('');
@@ -68,8 +68,13 @@ $('#iB').addEventListener('change',async e=>{if(e.target.id!=='svF')return;const
 $('#menu').onclick=e=>{const m=e.target.closest('button')?.dataset.m;if(m==='pick'){AU.fx.ok();drawPick();show('pick')}else if(m==='cont'){AU.fx.ok();toCal()}else if(m==='gal'){AU.fx.ok();toGal()}else if(m)info(m)};
 $('#strip').onclick=e=>{const b=e.target.closest('button');if(b){show('pick');choose(b.dataset.t)}};
 document.addEventListener('click',e=>{if(e.target.closest('[data-go=home]'))goHome()});
-let iTab=0;const HGRP=[['比賽',['一場比賽的流程','排位','正賽','衝刺賽','天氣']],['經營',['車隊總部','引擎合約與自研','車隊難題']],['車手',['車手與人員','人氣、金主與老將','信任']],['事件',['規則週期','受傷、處罰與決裂','主場與夢想','場外事件與記者會']],['其他',['成就與圖片卡','電腦快捷鍵','製作與授權']]];
+let iTab=0;const HGRP=[['比賽',['一場比賽的流程','排位','正賽','衝刺賽','天氣']],['經營',['車隊總部','引擎合約與自研','車隊難題']],['車手',['車手與人員','人氣、金主與老將','信任']],['事件',['規則週期','受傷、處罰與決裂','主場與夢想','場外事件與記者會']],['其他',['成就與圖片卡','音樂','電腦快捷鍵','製作與授權']]];
 function helpTab(i){iTab=i;for(const b of $$('#iT button'))b.setAttribute('aria-pressed',+b.dataset.i===i);for(const s of $$('.cols section'))s.hidden=!HGRP[i][1].includes(s.firstChild.textContent)}
+// 更新日誌
+let lgI=0;function logPage(i=0){lgI=i;const[v,d,s,x]=LOG[i];$('#iH').textContent='更新日誌';save({lv:VER});
+  $('#iB').innerHTML=`<div class="lg"><nav aria-label="版本">${LOG.map((l,k)=>`<button data-lv="${k}" aria-pressed="${k===i}"><b class="n">${l[0]}</b><small>${l[2]}</small></button>`).join('')}</nav><section class="pn"><p class="dim">${v}，${d}</p><h2>${s}</h2><ul>${x.map(o=>`<li><i aria-hidden="true">${o[0]}</i><div><b>${o[1]}</b><p>${o[2]}</p></div></li>`).join('')}</ul></section></div>`;show('info')}
+$('#iB').addEventListener('click',e=>{const b=e.target.closest("[data-lv]");if(!b)return;AU.fx.sel(+b.dataset.lv);logPage(+b.dataset.lv);$('#iB [data-lv="'+lgI+'"]').focus({preventScroll:true})});
+$('#hV').onclick=()=>{AU.fx.ok();logPage()};
 function info(m){if(m==='rep'){repPage();return}if(m==='me'){mePage(0);return}const h=load().hist||[];$('#iH').textContent=m==='hist'?'比賽紀錄':m==='save'?'存檔':'怎麼玩';if(m==='save'){svIn=null;svDraw();show('info');return}
   $('#iB').innerHTML=m==='hist'?(h.length?`<div class="hs"><div><table><tr><th>日期</th><th>賽道</th><th>車隊</th><th>名次</th><th>積分</th></tr>${h.map(x=>`<tr><td class="n">${x.d}</td><td>${(TRACKS[x.k]||TRACKS.gb).n}${x.s?'衝刺':''}</td><td><i class="tg tg-${x.t}"></i>${TEAMS.find(t=>t.id===x.t).name}</td><td>${x.c.map(c=>`${c[0]} ${c[1]?'P'+c[1]:'退賽'}`).join('、')}</td><td class="n">${x.p}</td></tr>`).join('')}</table><p class="dim" style="margin-top:12px">保留最近 20 場，只存在這個瀏覽器。</p></div>`+((load().past||[]).length?`<div><h2>歷年成績</h2><ul>${load().past.map(x=>`<li>${x.y}：${TEAMS.find(t=>t.id===x.t).name}車隊榜第 ${x.p}。車手冠軍是${x.d}，車隊冠軍是${TEAMS.find(t=>t.id===x.c).name}</li>`).join('')}</ul></div>`:'')+'</div>':'<p>還沒有紀錄。跑完一場正賽，成績就會出現在這裡。</p>')
   :`<div class="cols"><h2>一場比賽的流程</h2><p>選一支車隊，開季會公布整年賽曆，之後照順序一站一站跑。每一站先看天氣預報，跑排位、選起步輪胎，再跑正賽。衝刺週末會先多跑衝刺排位和衝刺賽。車手的信任會延續整季。</p>
@@ -88,6 +93,7 @@ function info(m){if(m==='rep'){repPage();return}if(m==='me'){mePage(0);return}co
   <h2>規則週期</h2><ul><li>2030 年開始，每 5 季規則大改一次，大改後第 3 季會小改。前一年開季就會公布。</li><li>大改時所有賽車重新設計，引擎實力和潛力重抽，車手對新車的適應也不同。強隊可能跌下來。</li><li>大改前一年的第 10 站後，要替新車選一個方向：求穩、押寶，或專攻一項。</li><li>新規則的第一年，常有車隊找到漏洞。可以抗議、照著做，或不管它。FIA 會在第 9 站後裁定。</li></ul>
   <h2>成就與圖片卡</h2><ul><li>成就共 45 個，每隊 3 個，再加 12 個通用成就。換隊或開新賽季都不會消失，也不影響比賽。</li><li>同一隊完成 1、2、3 個，分別拿到銅、銀、金徽章和稱號。</li><li>在首頁的個人檔案，可以做圍場通行證和車手卡，存成圖片分享。</li></ul>
   <h2>電腦快捷鍵</h2><p>空白鍵暫停或繼續；選車隊時用左右方向鍵切換；場外事件按數字鍵選擇。</p>
+  <h2>音樂</h2><p>正賽會先播符合當地曲風的音樂，再輪流播其他曲子，最後幾圈會加快。按右上角的音符可以試聽、指定曲目或關掉。</p>
   <h2>製作與授權</h2><p class="dim"><small>賽道輪廓改作自 bacinger/f1-circuits，MIT License，© 2019–2025 Tomislav Bacinger。河內賽道座標來自 © OpenStreetMap 貢獻者（ODbL），經 huypham85/final-lap（MIT License，© 2026 huypham85）整理。伊戈拉、曼谷、紐澤西依公開配置圖描繪，僅供參考。隊名與隊徽為虛構，配樂為本遊戲原創，樂器取樣來自 MuseScore_General 音色庫（MIT License，© 2000–2002 Frank Wen、2014–2017 Michael Cowgill、2018–2020 S. Christian Collins）。非官方作品，與任何賽事或車隊無關。</small></p></div>`;if(m!=='hist'){const C=$('.cols'),out=[];let s;for(const x of[...C.children]){if(x.tagName==='H2'){s=document.createElement('section');out.push(s)}s.append(x)}C.replaceChildren(...out);C.insertAdjacentHTML('beforebegin',`<div id="iT">${HGRP.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join('')}</div>`);$('#iT').onclick=e=>{const b=e.target.closest('button');if(b){AU.fx.sel(4);helpTab(+b.dataset.i)}};helpTab(iTab);$('#iT').insertAdjacentHTML('afterend','<button id="tutR">🎓 再看一次新手引導</button>');$('#tutR').onclick=e=>{e.stopPropagation();save({tut:{}});e.currentTarget.textContent='✓ 回到遊戲就會出現'}}show('info')}
 // ---- 選隊 ----
 const AB=[['空力','aero'],['底盤','chassis'],['進站','pit'],['策略','strat'],['財力','money'],['底蘊','base']],rk=(t,k)=>1+TEAMS.filter(x=>x[k]>t[k]).length;
@@ -124,7 +130,7 @@ function drawGal(){const k=TRACKS[galK],t=TEAMS.find(t=>t.id===sel);$('#cH').tex
   $('#bRound').textContent=`試跑${k.n} →`;$('#bFast').hidden=$('#bHq').hidden=true;
   $('#cL').innerHTML=`<div class="gt">${['夢幻與候補賽道',`${(season()||{y:2026}).y} 賽曆`].map((n,i)=>`<button data-g="${i}" aria-pressed="${i===galT}">${n}</button>`).join('')}</div>`+GAL().map(g=>`<div class="gg g${g[1]} ${g[1]===galT?'':'off'}" style="--r:${Math.ceil(g[2].length/4)}"><h3>${KN[g[0]]}<small>${g[2].length} 條，${KD[g[0]]}</small></h3>`+g[2].map(i=>{const k=TRACKS[i];return`<button data-k="${i}" aria-pressed="${i===galK}" class="g"><span class="n"></span>${shape(i,26)}<span><b>${k.f} ${k.n}</b><small>${g[1]?k.gp:k.tag||'曾經舉辦'}</small></span></button>`}).join('')+'</div>').join('');$('#cL').className='gal'}
 function openTrial(){trk=galK;WE=newWeekend(trk);WE.ex=1;mkRace();drawWk();show('wk')}
-function toCal(){inGal=false;const S=season();if(!S){goHome();return}if(!S.mt||!S.ev)evInit(S);if(coEnsure(S))save({season:S});if(S.r>=calS(S).length){toFin();return}if(S.pend){toSub();return}if(!S.mt||!S.ev){evInit(S);save({season:S})}if(coEnsure(S))save({season:S});{const k=regDue(S)||dlDue(S);if(k){toReg(k);return}}if(evDue(S)){toEv();return}sel=S.team;theme();R=null;WE=null;ask=null;AU.rain(0);AU.set('menu');calSel=Math.min(S.r,calS(S).length-1);setTrack(calS(S)[calSel].k);drawCal(1);show('cal');coNews(S)}
+function toCal(){inGal=false;const S=season();if(!S){goHome();return}if(!S.mt||!S.ev)evInit(S);if(coEnsure(S))save({season:S});if(S.r>=calS(S).length){toFin();return}if(S.pend){toSub();return}if(!S.mt||!S.ev){evInit(S);save({season:S})}if(coEnsure(S))save({season:S});{const k=regDue(S)||dlDue(S);if(k){toReg(k);return}}if(evDue(S)){toEv();return}sel=S.team;theme();R=null;WE=null;ask=null;AU.rain(0);AU.set('hq');calSel=Math.min(S.r,calS(S).length-1);setTrack(calS(S)[calSel].k);drawCal(1);show('cal');coNews(S)}
 function drawCal(fresh){const S=season(),C=calS(S),end=S.r>=C.length,t=TEAMS.find(t=>t.id===sel),d=rankD(S),T=rankT(S,d),tp=T.findIndex(x=>x.id===sel),N=C[S.r];
   $('#cH').textContent=`${S.y} 賽季`;
   $('#cS').innerHTML=`<i class="tg tg-${sel}"></i><div><b>${t.name}</b><p>${S.n||S.any?`車隊榜第 ${tp+1}，${T[tp].p} 分。${rankA(S).map((x,i)=>[x,i]).filter(x=>x[0].t===sel&&(!x[0].off||S.aw&&S.aw[x[0].n])).map(([x,i])=>`${x.n}第 ${i+1}`).join('、')}`:`賽曆公布了，全季 ${C.length} 站、${C.filter(c=>c.s).length} 個衝刺週末${S.chg?`。新加入：${S.chg[0].map(k=>TRACKS[k].n).join('、')}；離開：${S.chg[1].map(k=>TRACKS[k].n).join('、')}`:''}`}</p></div><span class="n">${S.r}<small> / ${C.length} 站</small></span><i class="pr"><u style="width:${S.r/C.length*100}%"></u></i>`;
@@ -168,7 +174,7 @@ function toFin(){const S=season(),C=calS(S),d=rankD(S),T=rankT(S,d),P=rankP(S),s
   // 贏家牆
   const wc={};S.log.forEach(g=>{if(g){const k=g.wn||nm(g.w);wc[k]=(wc[k]||0)+1}});$('#fWall p').textContent=`${Object.keys(wc).length} 位車手贏過比賽。顏色是贏家的車隊。`;
   $('#fW').innerHTML=S.log.map((g,k)=>{const t=DRIVERS[g.w].team;return`<li class="${t===sel?'me':''}" style="--c:${TEAMS.find(x=>x.id===t).color};--i:${k}">${shape(C[k].k,24)}<b>${g.wn||nm(g.w)}</b><small>${TRACKS[C[k].k].n}</small></li>`}).join('');
-  $('#bNextY').textContent=`開始 ${S.y+1} 賽季 🏁`;finP(0);show('fin');AU.set('end');AU.fx.crowd(.6);if(W||DRIVERS[c.i].team===sel)AU.fx.fan();confetti([L.bg,LOGO[T[0].id].bg,'#fff','#ffd23f'])}
+  $('#bNextY').textContent=`開始 ${S.y+1} 賽季 🏁`;finP(0);show('fin');AU.set('win');AU.fx.crowd(.6);if(W||DRIVERS[c.i].team===sel)AU.fx.fan();confetti([L.bg,LOGO[T[0].id].bg,'#fff','#ffd23f'])}
 // 電腦版的典禮分四幕，手機維持往下捲
 const FP=['車手冠軍','車隊與走勢','你的賽季','贏家牆'];let fp=0;
 function finP(i){fp=Math.max(0,Math.min(3,i));$('#fin').dataset.p=fp;$('#fNav').innerHTML=`<button data-f="${fp-1}" ${fp?'':'disabled'} aria-label="上一幕">←</button>${FP.map((n,k)=>`<button data-f="${k}" aria-pressed="${k===fp}">${n}</button>`).join('')}<button data-f="${fp+1}" class="go" ${fp<3?'':'hidden'}>${FP[fp+1]||''} →</button>`}
@@ -203,15 +209,15 @@ function mkRace(){{const s=season();if(s){coEnsure(s)}else applyW(null)}const S=
   if(!WE.ex)for(const c of mine())if(c.trust<40)c.yr=(c.yr||0)+.035;
   evI=0;ask=null;adv={};want={};hintOff={};const s=TEAMS.find(t=>t.id===sel).strat;for(const c of mine())hintOff[c.i]=Math.round(gauss()*(104-s)/11*(TRACK.part||1))}
 function nextSes(res){WE.S[WE.i].done=res;WE.i++;WE.trust=R.cars.map(c=>c.trust);WE.form=R.cars.map(c=>c.form)}
-function toWk(){theme();AU.set('menu');mkRace();drawWk();show('wk')}
+function toWk(){theme();AU.set('hq');mkRace();drawWk();show('wk')}
 // 罰退：場外事件或規則處分，只用在正賽
 function gridPen(){const S=season(),F=S&&!WE.ex&&!R.sp?S.ev.fx.filter(f=>f.k==='g'):[];if(!F.length)return;let o=[...R.order];for(const c of mine()){const f=F.filter(f=>f.i===c.i||f.i<0).reduce((a,f)=>a+f.v,0);if(!f)continue;const k=o.indexOf(c.i);o.splice(k,1);o.splice(Math.min(o.length,k+f),0,c.i);c.penG=f}R.order=o;o.forEach((i,k)=>{R.cars[i].grid=R.cars[i].pos=k+1})}
 function toGrid(){AU.rain(0);R.phase='pre';gridPen();{const p=R.cars[R.order[0]];nextSes(`🏆 竿位 ${D(p).name}。你的車：${mine().sort((a,b)=>a.grid-b.grid).map(c=>'P'+c.grid).join('、')}`)}
-  for(const c of mine()){const t=startTy(R,c,hintOff[c.i]/4);c.sug=t;c.tyre=t==='D'?(R.sp?'S':'M'):t}AU.set('menu');drawPre();show('pre')}
+  for(const c of mine()){const t=startTy(R,c,hintOff[c.i]/4);c.sug=t;c.tyre=t==='D'?(R.sp?'S':'M'):t}AU.set('hq');drawPre();show('pre')}
 $('#bQskip').onclick=()=>{R.q=newQuali(R);R.phase='q';qAuto(R,R.q);toGrid()};
 $('#bSp').onclick=()=>{R.q=newQuali(R);R.phase='q';qAuto(R,R.q);toGrid();$('#bRskip').onclick()};
 $('#bWkBack').onclick=()=>WE.ex?toGal():toCal();
-$('#bQ').onclick=()=>{R.q=newQuali(R);R.phase='q';evI=0;$('#radio').innerHTML='';buildSide();show('race');setSpeed(1);AU.set('race');say(null,'綠燈，維修道開放，'+QN()+'1 開始！',1);paint()};
+$('#bQ').onclick=()=>{R.q=newQuali(R);R.phase='q';evI=0;$('#radio').innerHTML='';buildSide();show('race');setSpeed(1);AU.set('quali');say(null,'綠燈，維修道開放，'+QN()+'1 開始！',1);paint()};
 const lapT=t=>`${Math.floor(t/60)}:${(t%60).toFixed(3).padStart(6,'0')}`,clk=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`,inQ=()=>R&&R.phase==='q',QN=()=>R&&R.sp?'SQ':'Q',RN=()=>R&&R.sp?'衝刺賽':'正賽';
 function drawPre(){
   const wt=R.wz>0,f=fcOf(WE.i),jn=WE.i;
@@ -390,7 +396,7 @@ function paint(){
   const f=$('#flag');f.className=R.flag?'end':R.sc||R.goLine?'sc':'';f.classList.toggle('gr',!R.flag&&!R.sc&&!R.goLine);f.textContent=R.flag?'方格旗':R.scp===2?'安全車本圈進站':R.sc?`安全車，剩 ${Math.max(1,R.scEnd-R.lead)} 圈`:R.goLine?'過線前禁止超車':'綠旗';
   const o=R.order.map(i=>R.cars[i]);
   $('#tower ol').innerHTML=o.map((c,i)=>{const a=page===1?o[0]:o[i-1];let g=c.out?c.why:c.pitT>0?'進站':c.done&&(!a||a.done)?(i?'+'+(c.fin-a.fin).toFixed(1):'完賽'):i===0?'領先':a.done?'':(d=>d>TRACK.base-2?`+${Math.floor(d/TRACK.base)||1} 圈`:'+'+d.toFixed(page===1&&d>=100?0:1))(Math.max(0,a.p-c.p)*TRACK.base);
-    const mv=c.grid-(i+1),d=page===2&&!c.out?`<span class="n ${mv>0?'up':mv<0?'dn':''}">${mv>0?'▲ '+mv:mv<0?'▼ '+-mv:'—'}</span>`:page===3&&!c.out?`<span class="n">${c.pitT>0?'進站中':c.stops+' 停'}</span>${TY(c.tyre)}`:page===4&&!c.out?`${c.used.slice(-4).map(TY).join('')}<small class="n" style="width:34px">${c.age} 圈</small>`:`<span class="n" style="font-size:${c.out?13:15}px">${g}</span>${TY(c.tyre)}`;
+    const mv=c.grid-(i+1),d=page===2&&!c.out?`<span class="n ${mv>0?'up':mv<0?'dn':''}">${mv>0?'▲ '+mv:mv<0?'▼ '+-mv:'—'}</span>`:page===3&&!c.out?`<span class="n">${c.pitT>0?'進站中':c.stops+' 停'}</span>${TY(c.tyre)}`:page===4&&!c.out?`${c.used.slice(-4).map(TY).join('')}<small class="n" style="flex:none;min-width:42px;white-space:nowrap">${c.age} 圈</small>`:`<span class="n" style="font-size:${c.out?13:15}px">${g}</span>${TY(c.tyre)}`;
     return row(c,i,c.out,d,'')}).join('');
   for(const c of mine()){const e=$('#c'+c.i),q=s=>e.querySelector(s);
     q('.p').textContent=c.out?'退賽':'P'+c.pos;q('.tr').textContent=c.trust;
@@ -456,11 +462,20 @@ function handle(e){
   else if(e.type==='pen')say(null,`${D(c).name}沒有使用兩種輪胎，加罰 30 秒。`,1);
   else if(e.type==='flag'){AU.fx.crowd();say(null,`🏆 ${D(c).name}贏得比賽！`,1)}
 }
+const SONG={rock:['起跑線','搖滾'],dnb:['氣流','電子'],night:['夜賽','合成器搖滾'],orc:['終點線','管弦搖滾'],med:['烈日海岸','地中海'],eu:['森林彎道','歐陸'],des:['沙丘','中東'],jp:['東海道','日本'],cn:['江風','中國'],sea:['季風','東南亞'],us:['公路','北美'],lat:['嘉年華','拉丁美洲']};
 function sndUI(){const I=(p,x='')=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">${p}</svg>${x}`,N='<path d="M9 4.500 20 2.500v13.200a3.300 3.300 0 1 1-2-3V6.700L11 8v9.700a3.300 3.300 0 1 1-2-3z"/>',X='<path d="M3 3 21 21" stroke="#141417" stroke-width="5"/><path d="M3.500 3.500 20.500 20.500" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/>',V='<path d="M3 9.200v5.600h3.800L12 19.300V4.700L6.800 9.200z"/>',W='<path d="M15 8.600a4.800 4.800 0 0 1 0 6.800M17.700 5.800a8.800 8.800 0 0 1 0 12.400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
   for(const b of $$('[data-snd=s]')){b.setAttribute('aria-pressed',AU.on.s);b.innerHTML=I(V+(AU.on.s?W:X));b.title=AU.on.s?'音效：開':'音效：關';b.setAttribute('aria-label',b.title)}
-  for(const b of $$('[data-snd=m]')){const m=AU.on.m;b.setAttribute('aria-pressed',m!=='off');b.innerHTML=I(N+(m==='off'?X:''),m==='off'?'':`<em>${m==='rock'?1:2}</em>`);b.title={rock:'音樂 1：搖滾',dnb:'音樂 2：電子',off:'音樂：關'}[m];b.setAttribute('aria-label',b.title)}AU.vol()}
-{const s=load();if(['rock','dnb','off'].includes(s.mus))AU.on.m=s.mus;if(s.s===false)AU.on.s=false;sndUI()}
-document.addEventListener('click',e=>{AU.init();const b=e.target.closest('button');if(!b)return;const k=b.dataset.snd;if(k==='m'){AU.on.m={rock:'dnb',dnb:'off',off:'rock'}[AU.on.m];save({mus:AU.on.m});sndUI()}else if(k){AU.on.s=!AU.on.s;save({s:AU.on.s});sndUI()}},true);
+  for(const b of $$('[data-snd=m]')){const m=AU.on.m,k=SONG[m];b.setAttribute('aria-pressed',m!=='off');b.setAttribute('aria-haspopup','true');b.innerHTML=I(N+(m==='off'?X:''),k?'<em>●</em>':'');b.title=m==='off'?'音樂：關':'音樂：'+(k?k[0]:'自動輪播');b.setAttribute('aria-label',b.title)}
+  for(const b of $$('#mu [data-mu]'))b.setAttribute('aria-pressed',b.dataset.mu===AU.on.m);AU.vol()}
+// 選曲面板：選了比賽曲目會先試聽，關掉面板就回到目前畫面的音樂
+let muB=null;
+function muOpen(b){muB=b;const e=$('#mu'),r=b.getBoundingClientRect();o=(k,c='')=>`<button data-mu="${k}"${c} aria-pressed="${AU.on.m===k}"><b>${SONG[k][0]}</b><small>${SONG[k][1]}</small></button>`,w=(k,t,s)=>`<button class="w" data-mu="${k}" aria-pressed="${AU.on.m===k}"><b>${t}</b><small>${s}</small></button>`;e.innerHTML='<h2>正賽音樂</h2>'+w('auto','自動輪播','先播當地曲風')+'<h3>通用</h3><div>'+AU.RACE.map(k=>o(k)).join('')+'</div><h3>當地曲風</h3><div>'+Object.keys(AU.LO).map(k=>o(k)).join('')+'</div>'+w('off','關閉音樂','只留音效');
+  e.hidden=false;e.style.top=Math.max(8,Math.min(r.bottom+6,innerHeight-e.offsetHeight-8))+'px';e.style.left=Math.max(8,Math.min(r.right-e.offsetWidth,innerWidth-e.offsetWidth-8))+'px';b.setAttribute('aria-expanded','true');e.querySelector('[aria-pressed=true]').focus()}
+function muShut(f){if(!muB)return;$('#mu').hidden=true;muB.setAttribute('aria-expanded','false');if(f)muB.focus();muB=null;AU.pre(null)}
+addEventListener('keydown',e=>{if(muB&&e.key==='Escape'){e.stopPropagation();muShut(1)}},true);addEventListener('resize',()=>muShut());
+{const s=load(),m=s.mu2||(s.mus==='off'?'off':'auto');if(m==='auto'||m==='off'||SONG[m])AU.on.m=m;if(s.s===false)AU.on.s=false;sndUI()}
+document.addEventListener('click',e=>{AU.init();const b=e.target.closest('button'),q=b&&b.dataset.mu;if(muB&&!e.target.closest('#mu')){const same=b===muB;muShut();if(same)return}
+  if(q){AU.on.m=q;save({mu2:q});sndUI();AU.pre(SONG[q]?q:null);return}if(!b)return;const k=b.dataset.snd;if(k==='m')muOpen(b);else if(k){AU.on.s=!AU.on.s;save({s:AU.on.s});sndUI()}},true);
 // 按鈕回饋：按下時閃一下並縮小，放開後出聲。主要按鈕、返回和一般按鈕音色不同
 document.addEventListener('touchstart',()=>{},{passive:true});
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled||still)return;b.classList.remove('hit');b.offsetWidth;b.classList.add('hit');if(AU.on.s&&e.pointerType==='touch'&&navigator.vibrate)try{navigator.vibrate(b.classList.contains('go')?14:7)}catch{}});
@@ -480,7 +495,7 @@ function frame(now){
   if(inQ()){const Q=R.q;let s=dt*12*speed;while(s>0&&Q.run){const d=Math.min(.4,s);qStep(R,Q,d);s-=d;while(evI<Q.ev.length){handleQ(Q.ev[evI++]);if(ask||!inQ())break}if(!ask&&inQ())qRemind();if(ask||!inQ()){if(inQ())paint();return}}
     drawCars(speed?dt:0);tick+=dt;if(tick>.25){tick=0;paint()}return}
   let s=dt*TRACK.spd*speed;while(s>0&&!R.over){const d=Math.min(.25,s);step(R,d);s-=d;while(evI<R.events.length){handle(R.events[evI++]);if(ask){s=0;break}}}
-  drawCars(speed?dt:0);AU.set(R.sc||R.goLine?'sc':'race');tick+=dt;if(tick>.3){tick=0;paint()}
+  drawCars(speed?dt:0);AU.set(R.sc||R.goLine?'sc':'race');if(!R.over&&!R.sc&&!R.goLine&&!AU.isFast()&&TRACK.laps-(R.lead||0)<=(R.sp?3:5)){AU.fin();say(null,`🔥 最後 ${Math.max(1,TRACK.laps-(R.lead||0))} 圈！`,1)}tick+=dt;if(tick>.3){tick=0;paint()}
   if(R.over&&evI>=R.events.length&&!ask)finish();
 }
 // ===== 場外事件與記者會 =====
@@ -532,10 +547,10 @@ const fxTxt=f=>f.k==='g'?(f.i<0?'兩車最後發車':`${DRIVERS[f.i].name}退 ${
 const evFill=(s,w)=>{const S=season(),C=calS(S),n=i=>DRIVERS[i].name;return s.replace('空力總監',S.sf?'空力總監'+S.sf[S.team].ae.n:'空力總監').replace(/\{(\w)\}/g,(m,k)=>k==='a'||k==='b'||k==='o'?n(w[k]):k==='r'?tById(w.r).name:k==='z'?BOSS[w.r]||'':k==='t'?tById(S.team).name:k==='k'?TRACKS[C[S.r].k].n:k==='l'?TRACKS[C[S.r-1].k].n:k==='n'?w.n:k==='p'?w.p:m)};
 const evCost=o=>{const c=o[2].map(r=>+(r[2].match(/\$(-\d+)/)?.[1]||0));return c.every(x=>x<=-20)?Math.max(...c):0};
 const PA=[['🛡️ 挺車手',X=>X.bad?'a+4 b+2 B-3':'a+4 b+2 B-1'],['📋 講實話',X=>'B+4 '+(X.bad?'a-2 b-2':'b-1')],['☯️ 打太極',(X,S)=>S.ev.tj>=2?'F-3':''],['🔥 嗆對手',X=>'F+4 G+1'+(X.bad?' B-2':'')]];
-function toEv(){R=null;WE=null;ask=null;AU.rain(0);AU.set('menu');const S=season();sel=S.team;theme();if(!S.ev.cur){evRoll(S);save({season:S})}setTrack(calS(S)[S.r].k);drawEv();show('ev')}
+function toEv(){R=null;WE=null;ask=null;AU.rain(0);AU.set('hq');const S=season();sel=S.team;theme();if(!S.ev.cur){evRoll(S);save({season:S})}setTrack(calS(S)[S.r].k);drawEv();show('ev')}
 // 受傷代打、季中決裂：借用事件頁的版面
 let subR=null;
-function toSub(){R=null;WE=null;ask=null;AU.rain(0);AU.set('menu');const S=season();sel=S.team;theme();applyW(S);setTrack(calS(S)[S.r].k);if(!subR){AU.fx.bad();if(S.pend.t!=='brk'&&S.pend.t!=='ste'){subMenu(S,S.team,S.pend.t==='rep');save({season:S})}}drawSub();show('ev')}
+function toSub(){R=null;WE=null;ask=null;AU.rain(0);AU.set('hq');const S=season();sel=S.team;theme();applyW(S);setTrack(calS(S)[S.r].k);if(!subR){AU.fx.bad();if(S.pend.t!=='brk'&&S.pend.t!=='ste'){subMenu(S,S.team,S.pend.t==='rep');save({season:S})}}drawSub();show('ev')}
 const SUBT={own:'你的儲備車手，隨時能上',free:'目前沒有車隊',sis:'向姊妹隊借儲備車手',lend:'從小牛借來，他們的車由儲備頂上'};
 function drawSub(){const S=season(),P=S.pend||subR.P,n=P.n,box=$('#evB'),m=S.gd[P.i^1],rep=P.t==='rep';$('#evH').textContent=`第 ${S.r} 站後，前往${TRACKS[calS(S)[S.r].k].n}之前`;$('#evM').innerHTML=evMt(S,subR&&subR.was);$('#ev').className='wrap big';
   const pts=ptOf(S,n);const T={ste:['⚖️','裁判室',`裁判要處分${n}`,`${n}被認定${P.why}，記 ${P.p} 點處罰分${P.g?`，下一場正賽退 ${P.g} 位`:''}。目前累計 ${pts} 點，12 個月內滿 12 點就要禁賽一站。`],inj:P.ban?['⛔','禁賽',`${n}被禁賽一站`,`${n}在 12 個月內累積滿 12 點處罰分。禁賽一站之後，點數會清掉。下一站需要有人代打。`]:['🏥','車手受傷',`${n}要休息 ${P.l} 站`,`${n}${P.why}。${P.l>1?'接下來幾站':'下一站'}需要有人坐上他的車，拿到的車隊積分照算。`],brk:['🧨','季中決裂',`${n}不想跑了`,`${n}把安全帽放在你桌上：「我們沒辦法再這樣下去。」${m}在門外，假裝沒有聽到。`],rep:['🪑','席位空缺','誰來接這台車？',`${n}已經離隊。接手的人會跑到季末，薪水按站計算。`]}[P.t];
@@ -572,7 +587,7 @@ function coEnsure(S,old){let c=0;if(!S.exp){S.exp=EXP[S.team];c=1}if(!S.w){S.w=w
 const halfOn=S=>{const c=calS(S)[S.r];return !c||+c.d.split('/')[0]>=7};
 const secT=v=>v.toFixed(3)+' 秒',wan=v=>(v<0?'−':'')+Math.abs(Math.round(v)).toLocaleString()+' 萬';
 const rankBy=(S,k)=>1+Object.values(S.w).filter(x=>x[k]>S.w[S.team][k]+.001).length;
-function toHq(t){const S=season();if(!S)return;if(coEnsure(S))save({season:S});if(t!=null)hqT=t;$('#tst').hidden=true;setTrack(calS(S)[Math.min(S.r,calS(S).length-1)].k);drawHq();show('hq')}
+function toHq(t){const S=season();if(!S)return;AU.set('hq');if(coEnsure(S))save({season:S});if(t!=null)hqT=t;$('#tst').hidden=true;setTrack(calS(S)[Math.min(S.r,calS(S).length-1)].k);drawHq();show('hq')}
 const hqTodo=S=>{const c=S.co,a=slots(S)-c.pj.length;return{pp:Object.values(S.pp).filter(p=>p.t===S.team&&p.ro==='d'&&p.y<=S.y&&!p.nt&&!csDone(S,p.n)).length+S.mk.cs.filter(q=>q.y===S.y&&(q.st<4&&!q.own&&S.r>=q.at||q.st===4)).length,rd:!c.auto&&a>0&&S.mt.$>=350&&c.rdc<RDCAP-350?a:0,en:c.auto?0:(enMine(S)&&S.en[enMine(S)].g>0&&!c.eu?S.en[enMine(S)].g:0)+(S.ec&&S.r>=12&&!S.ec[S.team].own&&!S.ec[S.team].lock&&S.ec[S.team].y<=S.y&&!S.ec[S.team].nx?1:0)+(S.eb&&S.eb.pr<100&&S.eb.fy!==S.y&&S.mt.$>=1500?1:0),sp:(c.of||[]).filter(Boolean).length}};
 function drawHq(){const S=season(),co=S.co,td=hqTodo(S),me=S.w[S.team];
   $('#hqM').innerHTML=[['💰 可動用資金',wan(S.mt.$),''],['🏛️ 董事會',Math.round(S.mt.B),S.mt.B],['🎯 老闆期望',`車隊前 ${S.exp}`,''],['🌬️ 風洞時數',`${co.h}<small> 小時</small>`,Math.min(100,co.h/2.76)],['🌪️ 空力',`${me.a.toFixed(1)}<small> 第 ${rankBy(S,'a')}</small>`,me.a],['🔩 底盤',`${me.c.toFixed(1)}<small> 第 ${rankBy(S,'c')}</small>`,me.c]].map(x=>`<div class="mt1"><span>${x[0]}</span><b class="n">${x[1]}</b>${x[2]===''?'':`<i><u class="${x[2]<30&&x[0].includes('董')?'lo':''}" style="width:${x[2]}%"></u></i>`}</div>`).join('');
@@ -712,7 +727,7 @@ function scene(k,P,mood){const me=LOGO[sel].bg,m=mood>0?'gd':mood<0?'bd':'',solo
  return`<svg viewBox="0 0 1600 900" class="scn" aria-hidden="true" preserveAspectRatio="xMidYMin slice">${sceneBg(k,me)}${k==='call'?`<g clip-path="url(#cl)">${fig(X[0],y,1.35,me,'lead',{})}<rect x="${X[0]+72}" y="${y-262}" width="30" height="112" rx="8" fill="#050507" stroke="#8b8b98" stroke-width="3" transform="rotate(9 ${X[0]+86} ${y-206})"/></g>${solo?'':`<g clip-path="url(#cr)">${fig(X[1],y,1.35,P.col,P.k,{flip:1,c:m})}<rect x="${X[1]-104}" y="${y-262}" width="30" height="112" rx="8" fill="#050507" stroke="#8b8b98" stroke-width="3" transform="rotate(-9 ${X[1]-88} ${y-206})"/></g>`}<g class="eq" transform="translate(782 450)">${rep(9,i=>`<rect x="${i*17-76}" y="-30" width="9" height="60" rx="4" fill="#fff" style="--i:${i}"/>`)}</g>`
  :`${P.paper?'':fig(X[0],y,1.35,me,'lead',{})}${solo?'':fig(P.paper?(document.documentElement.classList.contains('dk')?1130:800):X[1],y,1.35,P.col,P.k,{flip:1,c:m,lg:P.lg})}`}${sceneFg(k,me)}<rect width="1600" height="900" fill="url(#vg)"/><defs><radialGradient id="vg" cx=".5" cy=".36" r=".78"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".72"/></radialGradient></defs></svg>`}
 // ---- 談判頁 ----
-function toNg(n,k){const S=season();ngN=n;ngK=k||'d';ngC=csOf(S,n)||null;ngX=null;ngF=null;ngPr=0;drawNg();show('ng')}
+function toNg(n,k){const S=season();AU.set('ng');ngN=n;ngK=k||'d';ngC=csOf(S,n)||null;ngX=null;ngF=null;ngPr=0;drawNg();show('ng')}
 
 function drawNg(){const S=season(),k=ngK,p=k==='s'?sfFind(S,ngN):S.pp[ngN];if(!p){toHq(5);return}const c=ngC=csOf(S,ngN)||null,own=p.t===S.team&&(k==='s'||p.ro==='d'),dn=csDone(S,ngN),st=c?c.st:0,wait=c&&S.r<c.at&&c.st<4,A=k==='d'?AGENTS[p.ag]:null;
   $('#ngH').textContent=own?`和${p.n}談續約`:`${p.n}${k==='s'?'，'+JOB[p.k][0]:''}`;
@@ -804,7 +819,7 @@ const rankA=S=>{const L=DRIVERS.map(d=>({n:d.name,t:d.team,p:S.d[d.name]?.p||0,r
 const rankP=S=>TEAMS.map((t,i)=>({id:t.id,i,p:S.pit[t.id]||0})).sort((a,b)=>b.p-a.p||a.i-b.i);
 let RS=null;
 const gapT=(c,i,w)=>c.out?c.why:i?'+'+(c.fin+c.pen-w).toFixed(3):lapH(w),lapH=t=>t<3600?lapT(t):`${Math.floor(t/3600)}:${String(Math.floor(t/60)%60).padStart(2,'0')}:${(t%60).toFixed(3).padStart(6,'0')}`;
-function finish(){AU.rain(0);AU.set('end');AU.fx.crowd(.5);if(mine().some(c=>c.pos<=3&&!c.out))AU.fx.fan();
+function finish(){AU.rain(0);AU.set(mine().some(c=>c.pos<=3&&!c.out)?'win':'hq');AU.fx.crowd(.5);if(mine().some(c=>c.pos<=3&&!c.out))AU.fx.fan();
   const o=rank(R);pts=o.map((c,i)=>c.out?0:(R.sp?SPTS:PTS)[i]||0);const a=mine().sort((x,y)=>x.pos-y.pos),b=a[0],T=teamOf(b).name,sum=a.reduce((s,c)=>s+pts[c.pos-1],0),w=o[0].fin+o[0].pen;
   // 換胎榜：每位車手取最快一次，前十名計分
   const best={};for(const e of R.events)if(e.type==='pit'&&(!best[e.c]||e.stop<best[e.c].stop))best[e.c]=e;const pit=Object.values(best).sort((x,y)=>x.stop-y.stop).slice(0,10),fl=o.filter(c=>c.best<900).sort((x,y)=>x.best-y.best)[0];
@@ -865,7 +880,7 @@ $('#radio').addEventListener('click',()=>{if(mb&&mView==='t')mbView('r')});
 $('#tower').addEventListener('touchstart',()=>mTouch=Date.now(),{passive:true});$('#tower').addEventListener('touchmove',()=>mTouch=Date.now(),{passive:true});
 {let x0=null,y0=0;const s=$('#side');s.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});s.addEventListener('touchend',e=>{if(!mb||x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0;if(Math.abs(dx)>60&&Math.abs(t.clientY-y0)<40){const L=mbCars();mbSel(L[(L.indexOf(csel)+1)%L.length])}x0=null},{passive:true})}
 // ===== 公測：版本、回報問題、內建瀏覽器提示 =====
-const VER='1.0.0',ERR=[];
+const ERR=[];
 addEventListener('error',e=>{if(e.message&&ERR.length<3)ERR.push(`${e.message}（${(e.filename||'').split('/').pop()}:${e.lineno||0}）`)});
 addEventListener('unhandledrejection',e=>{if(ERR.length<3)ERR.push(String(e.reason&&e.reason.message||e.reason))});
 const INAPP=(()=>{const u=navigator.userAgent;return/Barcelona|Threads/i.test(u)?'Threads':/Instagram/i.test(u)?'Instagram':/FBAN|FBAV|FB_IAB/i.test(u)?'Facebook':/\bLine\//i.test(u)?'LINE':/; wv\)/.test(u)?'這個 App':''})();

@@ -1,7 +1,7 @@
 // ===== 規則週期的畫面：公告、冬季測試、選方向、漏洞零件 =====
 let rgK='',rgR=null,rgC=null;
 const rgBar=(n,a,b)=>{const W=v=>clamp((v-.4)/1.3*100,4,100);return`<div class="rb"><span>${n}</span><i><u style="width:${W(b)}%"></u><s style="left:${W(a)}%"></s></i><b class="${b>a+.05?'up':b<a-.05?'dn':''}">${b>a+.05?'更重要':b<a-.05?'影響變小':'差不多'}</b></div>`};
-function toReg(k){R=null;WE=null;ask=null;AU.rain(0);AU.set('menu');const S=season();sel=S.team;theme();rgK=k;rgR=rgC=null;setTrack(calS(S)[Math.min(S.r,calS(S).length-1)].k);if(k==='ann'||k==='test')AU.fx.fan?.();drawReg();show('reg')}
+function toReg(k){R=null;WE=null;ask=null;AU.rain(0);AU.set('hq');const S=season();sel=S.team;theme();rgK=k;rgR=rgC=null;setTrack(calS(S)[Math.min(S.r,calS(S).length-1)].k);if(k==='ann'||k==='test')AU.fx.fan?.();drawReg();show('reg')}
 function drawReg(){const S=season(),k=rgK,x=S.rx,L=S.lp,tn=id=>tById(id).name;let yr=S.y,ti='',l='',r='';
   if(k==='ann'){yr=x.y;const cur=S.rg?S.rg.w:[1,1,1];if(x.big){const T=RGB[x.id];ti=`${x.y} 規則大改`;l=`<div class="ei" aria-hidden="true">${T[1]}</div><h2>${T[0]}</h2><p class="tx">${T[2]}</p><div class="rbs">${['空力','底盤','引擎'].map((n,i)=>rgBar(n,cur[i],T[3][i])).join('')}</div><p class="dim">白線是現在的比重。</p>`;
       r=`<h3>今年要怎麼準備</h3><ul class="rul"><li><b>今年的升級帶不走多少</b>明年賽車重新設計，現在的優勢會剩下不到一半。</li><li><b>「明年新車」更有用</b>研發裡的明年新車，效果提高到 1.7 倍。</li><li><b>第 10 站後要選方向</b>技術總監會帶三種設計概念來找你。</li><li><b>引擎重新洗牌</b>每家引擎的實力和潛力都會重抽，簽長約是賭注。</li></ul><button class="go" data-r="ok">知道了 →</button>`}

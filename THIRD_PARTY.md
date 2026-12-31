@@ -4,6 +4,7 @@
 |---|---|---|
 | 多數賽道的輪廓 | [bacinger/f1-circuits](https://github.com/bacinger/f1-circuits)，經改作 | MIT，© 2019–2025 Tomislav Bacinger |
 | 河內賽道的座標 | [OpenStreetMap](https://www.openstreetmap.org/copyright) 貢獻者，經 huypham85/final-lap 整理 | 資料 ODbL；整理成果 MIT，© 2026 huypham85 |
+| 車手的賽道資歷（參賽次數） | [F1DB](https://github.com/f1db/f1db)，經整理 | CC BY 4.0 |
 | 配樂和音效的樂器取樣 | MuseScore_General 音色庫 | MIT，© 2000–2002 Frank Wen、2014–2017 Michael Cowgill、2018–2020 S. Christian Collins |
 | 網頁字型 Noto Sans TC、Titillium Web | Google Fonts，由瀏覽器連線載入 | SIL Open Font License 1.1 |
 

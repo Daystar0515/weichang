@@ -100,33 +100,38 @@ function nextCal(prev,y,last){const n=y>=2030&&(y-2030)%5===0?4:y>=2030&&(y-2030
   return{cal:L.map(x=>x.join(' ')).join(','),inn,out,join}}
 let TRACK=TRACKS.gb;
 const trackOf=(id,sp)=>{const t=TRACKS[id]||TRACKS.gb;return sp&&t.sprint?{...t,laps:t.sprint,part:t.sprint/t.laps,sp:1}:t}; // sp＝衝刺賽：約 100 公里、不強制換胎
+// 五種乾胎配方：C1 最硬到 C5 最軟。每條賽道選三種當硬、中、軟；cold＝剛裝上時每圈多花的秒數，warm＝幾圈後暖好
+const CMP=[0,{base:.64,deg:.038,life:46,cold:2,warm:2},{base:.38,deg:.05,life:39,cold:1.7,warm:1.7},{base:0,deg:.07,life:32,cold:1.4,warm:1.4},{base:-.36,deg:.1,life:25,cold:1.1,warm:1.1},{base:-.66,deg:.14,life:18,cold:.8,warm:.9}];
+const C3FIX={be:[1,3,4],cota:[1,3,4]},COOL={lv:1.7,ca:1.15,gb:1.15,be:1.15,nl:1.15,my:.8,sg:.8,bh:.85,qa:.85,sa:.85,hu:.85,es:.85};
+for(const t of Object.values(TRACKS)){const w=t.v[2][1];t.c3=C3FIX[t.id]||(w>=75?[1,2,3]:w>=45?[2,3,4]:[3,4,5]);t.cool=COOL[t.id]||1;t.wear*=t.c3[0]>1?1:t.c3[1]>2?1.12:1.25}
+const cmpN=t=>TRACK.c3['HMS'.indexOf(t)],WETC={cold:.8,warm:.8},cmpOf=t=>wetTy(t)?{...TYRES[t],...WETC}:CMP[cmpN(t)],lifeOf=t=>wetTy(t)?TYRES[t].life:CMP[cmpN(t)].life,
+coldOf=c=>{const h=c.hot??1;return h>=1?0:(wetTy(c.tyre)?WETC:CMP[cmpN(c.tyre)]).cold*TRACK.cool*(1-h)},warmC=t=>{const x=wetTy(t)?WETC:CMP[cmpN(t)];return x.cold*x.warm*TRACK.cool**2/2};
+// 爆胎：超過壽命越多，每圈機率越高
+const puncP=over=>over<=0?0:Math.min(.3,.006*over+.0011*over*over);
+// 每台車的正賽輪胎庫存：數字是已經跑過的圈數，0 是新胎
+const takeSet=(c,t)=>wetTy(t)?0:c.sets[t].length?c.sets[t].shift():8,lessSet=(S,t)=>wetTy(t)?S:{...S,[t]:S[t].slice(1)},okTy=(c,t)=>wetTy(t)||c.sets[t].length?t:({S:'MHS',M:'HSM',H:'MSH'}[t].split('').find(k=>c.sets[k].length)||t);
 const TYRES={S:{n:'軟胎',base:-.5,deg:.125,life:20,color:'#ff4b3e'},M:{n:'中性胎',base:0,deg:.07,life:32,color:'#ffd23f'},H:{n:'硬胎',base:.4,deg:.045,life:42,color:'#f4f4f4'},I:{n:'半雨胎',base:0,deg:.04,life:34,color:'#35c85a'},W:{n:'全雨胎',base:0,deg:.03,life:44,color:'#3b8cff'}},wetTy=t=>t==='I'||t==='W';
 const rnd=()=>Math.random();
 const gauss=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(6.283*rnd());
 const teamOf=c=>TEAMS.find(t=>t.id===DRIVERS[c.i].team);
 
-function tyreLoss(t,wear){const T=TYRES[t];return T.base*TRACK.tb+T.deg*wear+Math.max(0,wear-T.life)*.22}
+function tyreLoss(t,wear){const T=wetTy(t)?TYRES[t]:CMP[cmpN(t)];return T.base*TRACK.tb+T.deg*wear+Math.max(0,wear-T.life)*.22}
 // 累積損失表，給策略計算用
-const CUMS={},cum=()=>{if(!CUMS[TRACK.id]){const C=CUMS[TRACK.id]={};for(const t in TYRES){C[t]=[0];for(let w=0;w<130;w++)C[t].push(C[t][w]+tyreLoss(t,w))}}return CUMS[TRACK.id]};
+const CUMS={},cum=()=>{if(!CUMS[TRACK.id]){const C=CUMS[TRACK.id]={};for(const t in TYRES){C[t]=[0];for(let w=0;w<130;w++)C[t].push(C[t][w]+tyreLoss(t,w)+puncP(w-lifeOf(t))*45)}}return CUMS[TRACK.id]};
 
 // 剩餘 L 圈的最佳進站計畫。pitNow：這一兩圈內進站的損失（安全車時較低）
-function plan(t,w,used,L,wf,pitNow){
-  const CUM=cum();let best=[];const F=TRACK.pit+TRACK.pos,keys=['S','M','H'];
-  const two=u=>TRACK.sp||u.some(wetTy)||new Set(u).size>1;
-  const at={};const put=(k,cost,next,stops)=>{if(!at[k]||cost<at[k].cost)at[k]={k,cost,next,stops}};
-  const W=n=>n*wf;
-  const seg=(ty,w0,n)=>{const a=w0,b=w0+W(n);const f=x=>{x=Math.min(x,125);const i=Math.floor(x);return CUM[ty][i]+(CUM[ty][i+1]-CUM[ty][i])*(x-i)};return n<=0?0:(f(b)-f(a))/wf};
-  if(two(used))put(-1,seg(t,w,L),null,0);
-  for(let k=0;k<L;k++){
-    const c0=seg(t,w,k)+(k<=1?pitNow:F);
-    for(const a of keys){
-      if(two([...used,a]))put(k,c0+seg(a,0,L-k),a,1);
-      const M=L-k;
-      for(let j=5;j<M-4;j+=2)for(const b of keys)if(two([...used,a,b]))put(k,c0+seg(a,0,j)+F+seg(b,0,M-j),a,2);
-    }
-  }
-  best=Object.values(at).sort((x,y)=>x.cost-y.cost);
-  return {best:best[0],at};
+function plan(t,w,used,L,wf,pitNow,sets){const CUM=cum(),F=TRACK.pit+TRACK.pos,K=['S','M','H'],bit={S:1,M:2,H:4,I:8,W:8},at={};
+  let m0=0;for(const u of used)m0|=bit[u];const ok=TRACK.sp?()=>true:m=>m>=8||(m&(m-1))!==0;
+  const f=(C,x)=>{if(x>125)x=125;const i=x|0;return C[i]+(C[i+1]-C[i])*(x-i)},seg=(C,a,n)=>n<=0?0:(f(C,a+n*wf)-f(C,a))/wf;
+  const put=(k,cost,next,stops)=>{const o=at[k];if(!o||cost<o.cost)at[k]={k,cost,next,stops}};
+  const f0=K.map(k=>sets?sets[k][0]??-1:0),f1=K.map(k=>sets?sets[k][1]??-1:0),wa=K.map(warmC),CK=K.map(k=>CUM[k]),C0=CUM[t];
+  if(ok(m0))put(-1,seg(C0,w,L),null,0);
+  // 第二段之後換 b 胎跑 n 圈的成本，先算好再重複用
+  const tail=K.map((_,b)=>[f0,f1].map(g=>g[b]<0?null:Array.from({length:L+1},(_,n)=>F+wa[b]+seg(CK[b],g[b],n))));
+  for(let k=0;k<L;k++){const c0=seg(C0,w,k)+(k<=1?pitNow:F),M=L-k;
+    for(let a=0;a<3;a++){if(f0[a]<0)continue;const ma=m0|1<<a,c1=c0+wa[a];if(ok(ma))put(k,c1+seg(CK[a],f0[a],M),K[a],1);
+      for(let j=5;j<M-4;j+=2){const c2=c1+seg(CK[a],f0[a],j);for(let b=0;b<3;b++){const T=tail[b][a===b?1:0];if(T&&ok(ma|1<<b))put(k,c2+T[M-j],K[a],2)}}}}
+  return{best:Object.values(at).sort((x,y)=>x.cost-y.cost)[0],at}
 }
 const wearF=(d,mode)=>TRACK.wear*(1+(88-d.ty)*.008)*(mode==='push'?1.45:mode==='save'?.62:1);
 
@@ -146,17 +151,17 @@ function weather(R,dt){const l=R.time/TRACK.base,i=rainAt(R,l),d=dt/TRACK.base;i
   if(!R.rain)for(const[k,e]of R.wx.ev.entries())if(!e.f&&e.s>l&&e.s-l<6){e.f=1;ev(R,'fc',{n:Math.max(1,Math.round(e.s-l+gauss()*(108-TEAMS.find(t=>t.id===R.team)?.strat||12)/16))})}}
 function future(R,n,sh=0){const l=R.time/TRACK.base;let w=R.wet;const o=[w];for(let k=0;k<n;k++){for(let j=0;j<4;j++)w=wetStep(w,rainAt(R,l+k+j/4-sh),.25);o.push(w)}return o}
 const wetOn=(R,c)=>{if(R.wet>.1||wetTy(c.tyre))return true;const l=R.time/TRACK.base;return R.wx.ev.some(e=>e.s>l-1&&e.s-l<3)};
-const slickFor=L=>{L*=TRACK.wear;return L<=17?'S':L<=30?'M':'H'};
+const slickFor=(L,c)=>{L*=TRACK.wear;const t=L<=lifeOf('S')*.8?'S':L<=lifeOf('M')*.92?'M':'H';return c&&c.sets?okTy(c,t):t};
 // 雨天的最佳進站：比較未來 12 圈各種換法
-function wetPlan(R,c,noise,pick){const L=TRACK.laps-c.lap,H=Math.min(L,12),fw=future(R,H,noise||0),wf=wearF(DRIVERS[c.i]),F=TRACK.pit,N=lossSC(R),sl=slickFor(L);
-  const ls=(t,k,w)=>wetLoss(t,fw[k])+tyreLoss(t,Math.min(125,w)),cost=(k,t)=>{let x=0;for(let j=0;j<H;j++)x+=k<0||j<k?ls(c.tyre,j,c.wear+j*wf):ls(t,j,(j-k)*wf);return x+(k<0?0:k<=1?N:F)};
+function wetPlan(R,c,noise,pick){const L=TRACK.laps-c.lap,H=Math.min(L,12),fw=future(R,H,noise||0),wf=wearF(DRIVERS[c.i]),F=TRACK.pit,N=lossSC(R),sl=slickFor(L,c);
+  const ls=(t,k,w)=>wetLoss(t,fw[k])+tyreLoss(t,Math.min(125,w)),cost=(k,t)=>{let x=0;for(let j=0;j<H;j++)x+=k<0||j<k?ls(c.tyre,j,c.wear+j*wf):ls(t,j,(j-k)*wf);return x+(k<0?0:(k<=1?N:F)+warmC(t))};
   const stay=cost(-1);let best={k:-1,next:null,c:stay},now={k:0,next:'I',c:1e9};
   for(const t of['I','W',sl])for(const k of[0,1,2,3,4,6,8]){if(k>=H-1)continue;const x=cost(k,t);if(k===0&&x<now.c)now={k,next:t,c:x};if(x<best.c-.01)best={k,next:t,c:x}}
   return{best,now,stay,pick:pick?cost(0,pick):now.c}}
 
 // 起跑該用乾胎(D)、半雨胎還是全雨胎：比較前 12 圈的總時間，noise 為預報誤差（圈）
 function startTy(R,c,noise=0){if(!R.wz&&!R.wx.ev.some(e=>e.s<7))return'D';let b=null;
-  for(const t of['D','I','W']){const x=wetPlan(R,{i:c.i,tyre:t==='D'?(TRACK.sp?'S':'M'):t,wear:0,lap:0},noise).best.c;if(!b||x<b.x)b={t,x}}return b.t}
+  for(const t of['D','I','W']){const x=wetPlan(R,{i:c.i,sets:c.sets,tyre:t==='D'?(TRACK.sp?'S':'M'):t,wear:0,lap:0},noise).best.c;if(!b||x<b.x)b={t,x}}return b.t}
 // ===== 比賽週末與天氣預報 =====
 const SES={sq:['衝刺排位','週五'],sp:['衝刺賽','週六'],q:['排位賽','週六'],r:['正賽','週日']};
 function newWeekend(id,m='',spr=false){const t=TRACKS[id],keep=TRACK;TRACK=t;
@@ -185,7 +190,7 @@ function newRace(teamId,opt={}){const own={car:0,rel:0,pit:0,rv:{},...opt.own};
     const eo=t.eo??(t.name===t.engine||t.id==='fy'?0:t.id==='xn'?.18:.28);
     const raw=(91-t.aero)*TRACK.w[0]*RG[0]+(94-t.chassis)*TRACK.w[1]*RG[1]+e.t*TRACK.w[2]*RG[2]+eo,pace=.2+(raw-.126)*BAL+(ADJ[t.id]||0)+(opt.dev?opt.dev[t.id]||0:0)-((t.id===teamId?own.car:own.rv[t.id])||0)/1000,relK=t.id===teamId?1-own.rel/100:1;
     return{i:d.i,p:0,lap:0,carD:pace,form:gauss()*.27,yr:opt.dev?opt.dev['d'+d.i]||0:0,quali:pace+(opt.dev?opt.dev['d'+d.i]||0:0)+(96-d.q)*.045+gauss()*.14,
-      tyre:'M',wear:0,age:0,used:['M'],stops:0,mode:'normal',ers:'bal',bat:70,pitReq:null,pitT:0,out:false,why:'',
+      tyre:'M',wear:0,age:0,hot:.75,sets:TRACK.sp?{S:[0,2],M:[0,2],H:[0]}:{S:[0,0,2,2],M:[0,0],H:[0,0]},used:['M'],stops:0,mode:'normal',ers:'bal',bat:70,pitReq:null,pitT:0,out:false,why:'',
       trust:d.trust,trust0:d.trust,noise:0,lapT:TRACK.base,last:0,best:999,start:0,target:99,next:'H',log:[],blk:0,mine:d.team===teamId,yield:false,done:false,fin:0,pen:0,hist:[],
       relLap:rnd()<(100-e.rel)*.0033*relK*(TRACK.part||1)?2+Math.floor(rnd()*(TRACK.laps-3)):0,
       crashLap:rnd()<(103-d.st)*.0011*TRACK.sc*(TRACK.part||1)?1+Math.floor(rnd()*(TRACK.laps-2)):0};
@@ -195,11 +200,13 @@ function newRace(teamId,opt={}){const own={car:0,rel:0,pit:0,rv:{},...opt.own};
   const O=opt.wx&&typeof opt.wx==='object',wx=O?JSON.parse(JSON.stringify(opt.wx)):genWx(opt.wx),qw=opt.qw||genQw(O?'':opt.wx);
   return{track:TRACK.id,sp:!!TRACK.sp,wx,wet:wx.w0,rain:0,wz:wx.w0>.76?2:wx.w0>.2?1:0,qw,cars,pitAdj:own.pit,time:0,team:teamId,sc:0,scp:0,scx:-1,goLine:0,goAt:0,goS:'mid',scEnd:0,scCount:0,events:[],over:false,started:false,lead:0,order:g.map(c=>c.i),chk:0};
 }
+// 乾地起步胎：比較三種胎的整場預估時間，軟胎起步抓地力好一點。sd＝策略組的隨機誤差
+function startPick(c,sd=0){const wf=wearF(DRIVERS[c.i]);let b=null;for(const t of['S','M','H']){if(!c.sets[t].length)continue;const p=plan(t,c.sets[t][0],[t],TRACK.laps,wf,TRACK.pit+TRACK.pos,lessSet(c.sets,t)).best;if(!p)continue;const x=p.cost-(t==='S'?1.2:t==='H'?-1.2:0)*TRACK.lc+(sd?gauss()*sd:0);if(!b||x<b.x)b={t,x}}return b?b.t:'M'}
 function startRace(R){
   for(const c of R.cars){
     const d=DRIVERS[c.i],e=ENGINES[teamOf(c).engine];
-    const wst=!c.mine||R.auto&&!R.kept?startTy(R,c,gauss()*(112-teamOf(c).strat)/22):'D';if(wst!=='D')c.tyre=wst;else if(!c.mine){const x=rnd();c.tyre=TRACK.sp?(x<.55?'M':'S'):c.grid<=10?(x<.62?'M':x<.92?'S':'H'):(x<.45?'M':x<.75?'S':'H')}
-    c.used=[c.tyre];
+    const wst=!c.mine||R.auto&&!R.kept?startTy(R,c,gauss()*(112-teamOf(c).strat)/22):'D';if(wst!=='D')c.tyre=wst;else if(!c.mine){const x=rnd();c.tyre=TRACK.sp?(x<.55?'M':'S'):startPick(c,2.6)}
+    c.tyre=okTy(c,c.tyre);c.used=[c.tyre];c.wear=takeSet(c,c.tyre);c.hot=.75;
     const launch=(e.low-82)*.035+(d.df-85)*.02+(d.name==='少爺'?.5:0)+gauss()*.45;
     c.p=-(c.grid*.16-launch*.35*TRACK.lc)/TRACK.base;
     if(c.p>-.0005)c.p=-.0005-rnd()*.0008;
@@ -209,7 +216,7 @@ function startRace(R){
 }
 function setPlan(R,c){
   const d=DRIVERS[c.i],s=teamOf(c).strat,L=TRACK.laps-c.lap;
-  const b=plan(c.tyre,c.wear,c.used,L,wearF(d),TRACK.pit).best;
+  const b=plan(c.tyre,c.wear,c.used,L,wearF(d),TRACK.pit,c.sets).best;
   c.next=b.next||'H';
   c.wn=gauss()*(112-s)/22;if(wetTy(c.tyre)){c.target=999;return}
   c.target=b.k<0?999:clamp(c.lap+b.k+Math.round(gauss()*(112-s)/14),c.lap+4,TRACK.laps-5);
@@ -224,23 +231,24 @@ const ev=(R,type,x={})=>R.events.push({type,t:R.time,lap:R.lead,...x});
 function lapDelta(R,c){ // 目前每圈需要幾秒
   const d=DRIVERS[c.i];
   let t=TRACK.base+c.carD+(c.yr||0)+(97-(d.r>94?94+(d.r-94)*.25:d.r))*.028-d.era*.07+c.form+c.noise;
-  t+=tyreLoss(c.tyre,c.wear)+3*(TRACK.part||1)*(1-c.p/TRACK.laps);
+  t+=tyreLoss(c.tyre,c.wear)+coldOf(c)+3*(TRACK.part||1)*(1-c.p/TRACK.laps);
   if(R.wet>0)t+=9*R.wet+wetLoss(c.tyre,R.wet)+((86-d.wet)*.037+(c.wf??=gauss()*.3))*Math.min(1,R.wet*2);
   t+=c.mode==='push'?-.38:c.mode==='save'?.42:0;
   t+=c.ers==='att'&&c.bat>2?-.3:c.ers==='chg'?.34:0;
   return t;
 }
-function lossSC(R){return R.scp===2?(TRACK.pit+TRACK.pitSC)/2:R.sc?TRACK.pitSC:TRACK.pit}
+function lossSC(R){return R.vsc?TRACK.pitSC+(TRACK.pit-TRACK.pitSC)*.35:R.scp===2?(TRACK.pit+TRACK.pitSC)/2:R.sc?TRACK.pitSC:TRACK.pit}
 function reqPit(c,ty){c.pitReq=ty}
 
 function onLap(R,c){ // 每過一次終點線
   const d=DRIVERS[c.i],T=teamOf(c);
   c.lap++;c.noise=gauss()*(108-d.st)*.0065;
-  if(c.lap>1){c.last=c.xt-c.t0;if(c.last<c.best&&!R.sc)c.best=c.last}
+  if(c.lap>1){c.last=c.xt-c.t0;if(c.last<c.best&&!R.sc&&!c.nb)c.best=c.last}c.nb=0;
   c.t0=c.xt;c.age++;
-  if(!R.sc)c.wear+=wearF(d,c.mode)*(c.near?1.06:1)*(wetTy(c.tyre)?1+4*Math.max(0,.25-R.wet)/.25:R.wet>.15?.5:1);else c.wear+=.35;
+  if(R.vsc)c.wear+=.5;else if(!R.sc)c.wear+=wearF(d,c.mode)*(c.wk||1)*(c.near?1.06:1)*(wetTy(c.tyre)?1+4*Math.max(0,.25-R.wet)/.25:R.wet>.15?.5:1);else c.wear+=.35;
   c.hist.push(c.pos);
   if(c.pos===1||c.lap>R.lead){if(c.lap>R.lead){R.lead=c.lap;ev(R,'lead',{lap:c.lap});
+    if(R.rain>.8&&R.wet>.85&&!R.redN&&!R.sp&&R.lead<TRACK.laps-6&&rnd()<.12)R.redQ='rain';
     if(R.goLine&&R.lead>=R.goLine){R.goLine=0;ev(R,'scEnd',{c:c.i})}
     if(R.sc&&R.scp===1&&R.lead>=R.scEnd-1){R.scp=2;setGo(R,['early','mid','mid','late'][Math.floor(rnd()*4)]);ev(R,'scIn',{c:c.i})}}}
   if(c.lap>=TRACK.laps||R.flag){ // 完賽
@@ -249,13 +257,29 @@ function onLap(R,c){ // 每過一次終點線
     if(oneTy(c)){c.pen+=30;ev(R,'pen',{c:c.i})}
     return;
   }
-  if(c.lap===c.relLap){retire(R,c,'機械故障',.22);return}
-  if(c.lap===c.crashLap){retire(R,c,'撞車',.75);return}
-  if(R.wet>.1&&!R.sc&&rnd()<.0013*R.wet*(112-d.wet)/20*(!wetTy(c.tyre)&&R.wet>.25?7:1)*(c.mode==='push'?1.5:1)*TRACK.sc){retire(R,c,'撞車',.75);return}
+  if(c.lap===c.relLap){retire(R,c,'機械故障');return}
+  if(c.lap===c.crashLap){retire(R,c,'撞車');return}
+  if(R.wet>.1&&!R.sc&&!R.vsc&&rnd()<.0013*R.wet*(112-d.wet)/20*(!wetTy(c.tyre)&&R.wet>.25?7:1)*(c.mode==='push'?1.5:1)*TRACK.sc){retire(R,c,'撞車');return}
+  {const o=c.wear-lifeOf(c.tyre);if(o>0&&!c.punc&&!R.sc&&!R.vsc&&rnd()<puncP(o)*(c.mode==='push'?1.4:c.mode==='save'?.7:1))c.puncAt=c.lap+.05+rnd()*.85}
   if(!c.mine||R.auto)ai(R,c);
+  if(c.punc&&!c.pitReq)c.pitReq=pickPit(R,c);
   if(c.pitReq){doPit(R,c)}
 }
-function retire(R,c,why,p){c.out=true;c.why=why;ev(R,'out',{c:c.i,why});if(!R.sc&&R.lead<TRACK.laps-4&&rnd()<p)callSC(R)}
+// 事故的處理：撞車多半出安全車，嚴重時紅旗；拋錨多半用虛擬安全車
+function retire(R,c,why){c.out=true;c.why=why;ev(R,'out',{c:c.i,why});if(R.sc||R.redQ||R.lead>=TRACK.laps-4)return;const x=rnd(),[r,s,v]=why==='撞車'?[R.redN||R.sp||R.lead>=TRACK.laps-6?0:.22,.5,.15]:[0,.1,.26];if(x<r)R.redQ='crash';else if(x<r+s)callSC(R);else if(x<r+s+v&&!R.vsc)callVSC(R)}
+// 虛擬安全車：全場一起減速，差距不變，約一到兩圈
+function callVSC(R){R.vsc=1;R.vscN=(R.vscN||0)+1;R.vscEnd=R.time+TRACK.base*1.4*(1.05+rnd()*.8);ev(R,'vsc');scAI(R,lossSC(R))}
+// 紅旗：停在維修道，可以免費換胎，再用靜止起步重新開賽
+function redTy(R,c,ty){if(!wetTy(c.tyre))c.sets[c.tyre].unshift(c.wear);c.tyre=ty=okTy(c,ty);c.wear=takeSet(c,ty);c.used[c.used.length-1]=ty;c.log.at(-1).to=ty;setPlan(R,c)}
+function redPick(R,c,z=0){const d=DRIVERS[c.i],L=TRACK.laps-c.lap,l=R.time/TRACK.base;let b=null;const put=(t,x)=>{if(!b||x<b.x)b={t,x}};
+  if(R.wz||R.wet>.1||R.wx.ev.some(e=>e.e>l&&e.s<l+6))for(const t of['I','W',slickFor(L)])put(t,wetPlan(R,{i:c.i,sets:c.sets,tyre:t,wear:0,lap:c.lap},z).best.c);else for(const t of['S','M','H']){if(!c.sets[t].length)continue;const p=plan(t,c.sets[t][0],[...c.used,t],L,wearF(d),TRACK.pit+TRACK.pos,lessSet(c.sets,t)).best;if(p)put(t,p.cost+gauss()*z*.4)}return b?b.t:okTy(c,'M')}
+function doRed(R){const why=R.redQ,K=R.events.length;R.redQ=0;R.redN=(R.redN||0)+1;R.sc=R.scp=R.vsc=R.goLine=0;R.scx=-1;
+  let n=5+rnd()*8;for(let k=0;k<44&&(k<n*2||why==='rain'&&(R.rain>.55||R.wet>.7));k++){R.time+=TRACK.base/2;weather(R,TRACK.base/2)}R.events.splice(K);
+  rank(R);const L=R.order.map(i=>R.cars[i]).filter(c=>!c.out&&!c.done);R.rsLap=R.lead;R.redW=why;
+  L.forEach((c,k)=>{const d=DRIVERS[c.i];while(c.lap<R.lead){c.lap++;c.hist.push(k+1)}c.pitT=0;c.hold=0;c.pitReq=null;c.yield=false;c.bat=70;c.t0=R.time;c.nb=1;c.noise=0;
+    c.p=R.lead+Math.max(.0004,((L.length-k)*.16+((d.df-85)*.02+gauss()*.45)*.35*TRACK.lc)/TRACK.base);
+    const ty=redPick(R,c,c.mine&&!R.auto?0:gauss()*(112-teamOf(c).strat)/22);c.log.push({lap:c.lap,from:c.tyre,to:ty,pos:k+1,stop:0,red:1});c.used.push(ty);c.tyre=ty;c.wear=takeSet(c,ty);c.hot=.6;c.punc=c.puncAt=0;c.age=0;setPlan(R,c)});
+  rank(R);ev(R,'red',{why})}
 // 安全車離場：熄燈進站後由領先者控制速度，決定何時加速；過起終點線前不能超車
 const GO={early:.63,mid:.8,late:.95};
 function setGo(R,m){R.goS=m;R.goAt=R.lead+GO[m]+gauss()*.012}
@@ -264,21 +288,24 @@ function goRace(R,L){const st=DRIVERS[L.i].st,m=R.goS;let j;
   if(j<0)L.hold=1.3;let d=Math.max(.05,j)*2.5;
   for(const i of R.order){const c=R.cars[i];if(c===L||c.out||c.done||c.pitT>0)continue;c.hold=d;d+=Math.max(.05,(.1+gauss()*.05)*(m==='late'?1.7:1)-(DRIVERS[c.i].df-84)*.003)*2.5}
   R.sc=0;R.scp=0;R.scx=-1;R.goLine=R.lead+1;ev(R,'go',{c:L.i,j,m})}
-function callSC(R){R.sc=1;R.scp=1;R.scx=-1;R.scCount++;R.scEnd=R.lead+4;ev(R,'sc');
+function callSC(R){R.vsc=0;R.sc=1;R.scp=1;R.scx=-1;R.scCount++;R.scEnd=R.lead+4;ev(R,'sc');scAI(R,TRACK.pitSC)}
+function scAI(R,now0){
   for(const c of R.cars)if((!c.mine||R.auto)&&!c.out&&!c.done){ // AI 對安全車的反應
     const d=DRIVERS[c.i],L=TRACK.laps-c.lap-1;if(L<4||c.pitT>0)continue;
     if(wetOn(R,c)){const g=wetPlan(R,c,c.wn);if(g.best.k===0||g.now.c-g.best.c<1.5&&g.stay-g.now.c>1.5)c.pitReq=g.now.next;continue}
-    const P=plan(c.tyre,c.wear,c.used,L,wearF(d),TRACK.pitSC);
+    const P=plan(c.tyre,c.wear,c.used,L,wearF(d),now0,c.sets);if(!P.at[0])continue;
     const stay=P.at[-1]?P.at[-1].cost:1e9,now=P.at[0].cost,later=Math.min(stay,...Object.values(P.at).filter(x=>x.k>1).map(x=>x.cost));
     if(later-now>1.5+rnd()*(100-teamOf(c).strat)*.12)c.pitReq=P.at[0].next;
   }}
+// 現在就進站的話該換什麼
+function pickPit(R,c){if(wetOn(R,c))return wetPlan(R,c,0).now.next;const P=plan(c.tyre,c.wear,c.used,TRACK.laps-c.lap,wearF(DRIVERS[c.i]),lossSC(R),c.sets);return P.at[0]?P.at[0].next:okTy(c,'M')}
 function doPit(R,c){
   const T=teamOf(c),mate=R.cars.find(m=>m!==c&&DRIVERS[m.i].team===T.id);
   const slow=rnd()<(104-T.pit)*.0022?1.8+rnd()*4.5:0;
   let stop=Math.max(1.9,2.2+(100-T.pit)*.009+Math.abs(gauss())*.22+slow-(c.mine?(R.pitAdj||0)/100:0));
   const wait=mate.pitT>stop+1?Math.min(4,3):0;
   c.pitT=lossSC(R)-2.4+stop+wait;c.pit0=c.pitT;c.stopT=stop;
-  const from=c.tyre;c.tyre=c.pitReq;c.used.push(c.tyre);c.pitReq=null;c.wear=0;c.age=0;c.stops++;
+  const from=c.tyre;c.tyre=okTy(c,c.pitReq);c.used.push(c.tyre);c.pitReq=null;c.wear=takeSet(c,c.tyre);c.hot=0;c.punc=c.puncAt=0;c.age=0;c.stops++;
   c.log.push({lap:c.lap,from,to:c.tyre,pos:c.pos,stop});
   setPlan(R,c);
   ev(R,'pit',{c:c.i,stop,slow:slow>0,wait,to:c.tyre});
@@ -293,15 +320,16 @@ function ai(R,c){
   if(c.pitReq||L<4)return;
   if(wetOn(R,c)){const g=wetPlan(R,c,c.wn);if(g.best.k===0&&g.stay-g.best.c>1)c.pitReq=g.best.next;if(R.wet>.05||wetTy(c.tyre))return}
   const undercut=[a,b].some(x=>x&&x.pitT>0&&Math.abs(x.p-c.p)*TRACK.base<26)&&near<=5&&near>0&&rnd()*100<T.strat*.7;
-  if(c.lap>=c.target||undercut||(c.wear>TYRES[c.tyre].life+3&&L>7)){
-    const P=plan(c.tyre,c.wear,c.used,L,wearF(d),lossSC(R));
+  if(c.lap>=c.target||undercut||(c.wear>lifeOf(c.tyre)+1&&L>6)){
+    const P=plan(c.tyre,c.wear,c.used,L,wearF(d),lossSC(R),c.sets);if(!P.at[0])return;
     if(P.at[-1]&&P.at[-1].cost<P.at[0].cost){c.target=999;return}
     c.pitReq=P.at[0].next;
   }
 }
 // 主迴圈：dt 為比賽秒數
 function step(R,dt){
-  if(R.over)return;
+  if(R.over)return;if(R.redQ)doRed(R);
+  if(R.vsc&&R.time>R.vscEnd){R.vsc=0;ev(R,'vscEnd')}
   R.time+=dt;weather(R,dt);
   const o=R.order.map(i=>R.cars[i]);
   let prev=null;const K=TRACK.base/90;
@@ -312,23 +340,27 @@ function step(R,dt){
   for(const c of o){
     if(c.out||c.done)continue;
     if(c.pitT>0){c.pitT-=dt;if(c.pitT<=0){c.pitT=0;ev(R,'pitout',{c:c.i})}continue}
+    // 胎溫：跑起來變暖，安全車期間慢慢變冷
+    {const f=dt/TRACK.base,X=cmpOf(c.tyre);if(R.sc||R.vsc){const lo=R.sc?.45:.7;c.hot=c.hot>lo?Math.max(lo,c.hot-.28*f):Math.min(lo,c.hot+.5*f)}else if(c.hot<1)c.hot=Math.min(1,c.hot+f/X.warm/TRACK.cool*(c.mode==='push'?1.3:c.mode==='save'?.75:1))}
+    if(c.puncAt&&c.p>=c.puncAt){c.puncAt=0;c.punc=1;R.puncN=(R.puncN||0)+1;ev(R,'punc',{c:c.i});if(rnd()<.08){retire(R,c,'撞車');continue}}
     let t=lapDelta(R,c);
     c.lapT=t;c.near=false;
     // 電量
     c.bat=clamp(c.bat+(c.ers==='att'?-24:c.ers==='chg'?26:2)*dt/TRACK.base,0,100);
-    if(R.sc){
+    if(R.vsc)t=TRACK.base*1.4;else if(R.sc){
       const ahead=prev&&prev.pitT<=0?(prev.p-c.p)*TRACK.base:99;
       t=(!prev?(R.scp===2?152:R.scx-c.p>.024?100:140):ahead>.75?98:ahead<.45?158:R.scp===2?152:140)*K;c.bat=Math.min(100,c.bat+30*dt/TRACK.base);
-    }else if(prev&&prev.pitT<=0){
+    }else if(prev&&prev.pitT<=0&&!prev.punc&&!c.punc){
       const gap=(prev.p-c.p)*TRACK.base;
       if(gap<1.6)c.near=true;
       if(gap<.38&&t<prev.lapT)t=prev.lapT+(.38-gap)*.6;
       else if(gap<1.1&&t<prev.lapT)t+=.12;
     }
-    if(c.hold>0&&!R.sc){c.hold-=dt;t=Math.max(t,152*K)}
+    if(c.hold>0&&!R.sc&&!R.vsc){c.hold-=dt;t=Math.max(t,152*K)}
+    if(c.punc)t=Math.max(t,TRACK.base*1.6);
     const p0=c.p;c.p+=dt/t;
     // 超車區
-    if(!R.sc&&!(R.goLine&&c.p<R.goLine)&&prev&&prev.pitT<=0&&c.p<TRACK.laps)for(const z of TRACK.zones){
+    if(!R.sc&&!R.vsc&&!(R.goLine&&c.p<R.goLine)&&prev&&prev.pitT<=0&&!prev.punc&&!c.punc&&c.p<TRACK.laps)for(const z of TRACK.zones){
       const f0=p0-Math.floor(p0),f1=f0+(c.p-p0);
       if(f0<z&&f1>=z&&p0>.05){
         const gap=(prev.p-c.p)*TRACK.base;
@@ -336,7 +368,7 @@ function step(R,dt){
         if(mateYield&&gap<3){pass(R,c,prev);prev.yield=false;prev.p-=.6/TRACK.base;ev(R,'yielded',{c:prev.i,by:c.i});break}
         if(gap<.95){
           const D=DRIVERS[c.i],E=DRIVERS[prev.i];
-          let pr=-.05+(prev.lapT-lapDelta(R,c))*.24+(D.df-E.df)*.006+(c.ers==='att'&&c.bat>5?.1:0)-(prev.ers==='att'&&prev.bat>5?.09:0)+(prev.ers==='chg'?.12:0)+(c.p<1?.16:0);
+          let pr=-.05+(prev.lapT-lapDelta(R,c))*.24+(D.df-E.df)*.006+(c.ers==='att'&&c.bat>5?.1:0)-(prev.ers==='att'&&prev.bat>5?.09:0)+(prev.ers==='chg'?.12:0)+(c.p<1||R.rsLap&&c.p<R.rsLap+1?.16:0);
           if(DRIVERS[prev.i].team===D.team)pr+=.03;
           if(rnd()<clamp(pr*(1+R.wet*.4),.015,.8)*TRACK.ot)pass(R,c,prev);
           else if(rnd()<.35)c.p-=.25/TRACK.base;
@@ -344,7 +376,7 @@ function step(R,dt){
       }
     }
     if(Math.floor(c.p)>Math.floor(p0)&&c.p>=1){c.xt=R.time-(c.p-Math.floor(c.p))*t;onLap(R,c)}
-    if(!c.out&&!c.done&&c.pitT<=0)prev=c;
+    if(!c.out&&!c.done&&c.pitT<=0&&!c.punc)prev=c;
   }
   R.chk+=dt;if(R.chk>.9){R.chk=0;rank(R)}
   if(R.cars.every(c=>c.out||c.done)){rank(R);R.over=true;ev(R,'over')}
@@ -358,10 +390,10 @@ const refuseP=t=>t>=60?0:t>=40?.10:t>=20?.25:.45;
 function regret(R,c,ty){
   const d=DRIVERS[c.i],L=TRACK.laps-c.lap-1;if(L<2)return{r:20,best:{k:-1},now:{next:'M'}};
   if(wetOn(R,c)){const g=wetPlan(R,c,0,ty);return{r:Math.max(0,g.pick-g.best.c),best:g.best,now:g.now}}
-  const P=plan(c.tyre,c.wear+1,c.used,L,wearF(d),lossSC(R));
-  const now=P.at[0];let cost=now.cost;
+  const P=plan(c.tyre,c.wear+1,c.used,L,wearF(d),lossSC(R),c.sets);
+  const now=P.at[0]||{next:okTy(c,'M'),cost:P.best.cost+20};let cost=now.cost;if(ty)ty=okTy(c,ty);
   if(ty&&ty!==now.next){const w=wearF(d),u=[...c.used,ty];
-    const Q=plan(ty,0,u,L,w,TRACK.pit);cost=lossSC(R)+Q.best.cost}
+    const Q=plan(ty,wetTy(ty)?0:c.sets[ty][0]??8,u,L,w,TRACK.pit,lessSet(c.sets,ty));cost=lossSC(R)+warmC(ty)+(Q.best?Q.best.cost:P.best.cost+30)}
   return{r:cost-P.best.cost,best:P.best,now,stay:P.at[-1]};
 }
 if(typeof module!=='undefined')module.exports={TEAMS,DRIVERS,TRACK,TYRES,newRace,startRace,step,plan,regret,wearF,rank,callSC};

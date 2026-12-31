@@ -192,7 +192,7 @@ button:disabled{opacity:.45;cursor:default}
   <div class="wg"><section><h2 id="wkT"></h2><div id="trks"></div><div id="trkI"></div></section>
   <section><div class="fh"><h2>天氣預報</h2><span id="fmt"></span></div><div id="fcs"></div><div id="wkF"></div><p class="dim fn">越接近開賽越準。策略能力高的車隊，誤差比較小。</p></section></div>
   <section class="c"><img class="lk" id="wkL" alt="">
-  <h2 id="wkN"></h2><ol id="wkO"></ol>
+  <h2 id="wkN"></h2><p id="wkP" hidden></p><ol id="wkO"></ol>
   <div class="bar"><button class="tcta" id="bQ">指揮排位賽 ⏱️</button><button id="bQskip">跳過，直接看排位結果</button><button id="bSp">跳過整個衝刺賽</button><button id="bWkBack">看賽曆</button></div></section>
 </main>
 
@@ -375,6 +375,11 @@ button:disabled{opacity:.45;cursor:default}
   <div id="evM"></div><div class="eg"><section id="evT"></section><section id="evB" aria-live="polite"></section></div>
 </main>
 
+<main id="ps" class="wrap" hidden>
+  <div class="hd"><div class="hl"><button class="ic" data-go="home" aria-label="回首頁" title="回首頁"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11.500 12 4.500l8 7M6.500 10v9.500h11V10M10 19.500v-5h4v5"/></svg></button><h1 id="psH"></h1></div><span id="psN" role="img"></span><span class="snd"><button class="ic" data-snd="m"></button><button class="ic" data-snd="s"></button></span></div>
+  <div id="psW" class="psw"><section id="psL"></section><section id="psR" aria-live="polite"></section></div>
+</main>
+
 <main id="reg" class="wrap" hidden>
   <div class="hd"><div class="hl"><button class="ic" data-go="home" aria-label="回首頁" title="回首頁"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11.500 12 4.500l8 7M6.500 10v9.500h11V10M10 19.500v-5h4v5"/></svg></button><h1 id="rgH"></h1></div><span class="snd"><button class="ic" data-snd="m"></button><button class="ic" data-snd="s"></button></span></div>
   <div class="rgw"><b id="rgY" class="n" aria-hidden="true"></b><section id="rgL"></section><section id="rgR" aria-live="polite"></section></div>
@@ -551,6 +556,39 @@ html:not(.mb) .car .m{grid-template-columns:44px minmax(0,1fr) 88px}.car .m span
 .sb1{max-width:440px;margin:10px 0 14px;position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px}#hV{flex:none;min-height:44px;margin:0;padding:0 12px;font-size:14.5px;font-weight:500;color:#d2d2da;background:#17171b;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}#hV.new{border-color:var(--red);color:#fff}#hV i{font-style:normal;font-weight:700;font-size:13.5px;line-height:1;background:var(--red);color:#fff;border-radius:4px;padding:4px 6px}
 .lg{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}.lg nav{display:grid;gap:6px}.lg nav button{display:grid;gap:1px;text-align:left;margin:0;padding:8px 14px;min-height:56px;width:100%}.lg nav b{font-size:17px}.lg nav small{margin:0;font-size:14.5px}.lg .pn{padding:22px 26px}.lg .pn h2{margin:2px 0 16px!important;font-size:26px}#info .lg ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}#info .lg li{display:grid;grid-template-columns:34px 1fr;gap:10px;margin:0}.lg li i{font-style:normal;font-size:24px;line-height:1.2}.lg li b{font-size:17px}.lg li p{color:#c4c4cc;margin-top:3px;line-height:1.55}
 @media(max-width:760px){.lg{grid-template-columns:minmax(0,1fr);gap:12px}.lg nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}.lg nav button{width:auto;min-height:44px;flex:none;padding:0 16px;align-content:center}.lg nav small{display:none}.lg .pn{padding:18px}.lg .pn h2{font-size:22px}#info .lg ul{grid-template-columns:1fr;gap:16px}}
+#psN{display:flex;gap:6px;margin:0 auto 0 18px}#psN i{width:34px;height:5px;border-radius:3px;background:#33333b}#psN i.ok{background:#8b1410}#psN i.on{background:var(--red)}
+.psw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:6px;overflow:hidden;margin-top:12px;background:#141417}#psL{position:relative;min-width:0;display:grid}#psR{min-width:0;background:#1b1b20;padding:clamp(18px,2.2vw,34px);display:grid;gap:12px;align-content:center}.psw.in #psL{animation:up .4s both}.psw.in #psR{animation:up .4s .08s both}
+#psR h3{margin:0;font-size:19px;display:flex;align-items:center;gap:8px}#psR h3 .tg{width:24px;height:24px}#psR .bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}#psR .rx{font-size:17px;line-height:1.7;margin:0}#psR .dim{font-size:15px;margin:0;line-height:1.6}
+.dk .psw{flex:1;min-height:0}.dk #psR{overflow-y:auto;gap:10px;padding:16px 28px}
+.mag{position:relative;background:var(--b);color:var(--f);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;min-height:430px}.mag::after{content:'';position:absolute;inset:auto 0 0;height:66%;background:linear-gradient(0deg,#0b0b0ef2 22%,#0b0b0e00)}.mag .mb{position:absolute;width:88%;right:-22%;top:10%;opacity:.16}.mag .mt{position:relative;z-index:2;margin:0;padding:20px 28px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}.mag .mt b{font-size:clamp(34px,4.2vw,62px);font-weight:900;letter-spacing:.02em;line-height:1.1}.mag .mt span{font-size:15px;font-weight:700;text-align:right}.mag svg{position:absolute;left:50%;top:13%;width:auto;height:84%;transform:translateX(-50%)}.mh{position:relative;z-index:2;grid-row:3;padding:0 28px 26px;color:#fff}.mh h2{margin:0!important;font-size:clamp(32px,4.4vw,64px);font-weight:900;line-height:1.15;text-wrap:balance}.mh p{margin:8px 0 0;font-size:17px;line-height:1.6;max-width:32em}.mh ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}.mh li{font-weight:700;font-size:16px;border-left:4px solid var(--red);padding-left:9px}
+.mvl,.psl,.nwl,.rk1,.rk2{list-style:none;margin:0;padding:0;display:grid;gap:4px}.mvl li{display:grid;grid-template-columns:minmax(0,1fr) 22px 58px 20px 22px 62px;gap:7px;align-items:center;margin:0;background:#26262c;border-radius:4px;padding:6px 12px;font-size:16px}.mvl .tg{width:22px;height:22px}.mvl em{font-style:normal;color:#8d8d97;text-align:center}.mvl span{color:#b4b4bc}
+.psl li{margin:0;background:#26262c;border-radius:4px;padding:8px 14px;line-height:1.55;font-size:16px;color:#d2d2da}.psl b{color:#fff;margin-right:10px}.nwl li{margin:0;font-size:15.5px;line-height:1.5;display:grid;grid-template-columns:24px 1fr;gap:6px}.nwl .bad{color:#ffb0a8}
+#psR .op{display:grid;gap:3px;text-align:left;padding:14px 20px;margin:0;background:#2a2a30;border-color:#3a3a42;width:100%}#psR .op b{font-size:20px}#psR .op span{font-size:16px;color:#d2d2da;font-weight:400}#psR .op small{font-size:15px;margin:0;color:#b4b4bc}#psR .op em{font-style:normal;font-size:14.5px;color:#ffd23f;font-weight:700}#psR .fx{display:flex;flex-wrap:wrap;gap:8px;margin:0}#psR .fx span{background:#26262c;border-radius:4px;padding:6px 12px;font-weight:700;font-size:15.5px}#psR .up,.rk1 .up,.rk2 .up{color:#4ade80}#psR .dn,.rk1 .dn,.rk2 .dn{color:#ff8b82}#psR .rs{display:grid;gap:12px}#psR .rs h3{font-size:25px}
+.stg{position:relative;min-height:300px;overflow:hidden}.stg svg{position:absolute;inset:0;width:100%;height:100%}.pn8{font-size:46px;font-weight:900;fill:#fff}
+.tes{padding:clamp(20px,3vw,44px);display:flex;flex-direction:column;justify-content:center;gap:14px;border-left:6px solid var(--red)}.tes h2{margin:0;font-size:clamp(26px,3.2vw,44px);font-weight:900;line-height:1.25;text-wrap:balance}.tes .tx{font-size:17px;line-height:1.7;margin:0}.tes p{margin:0}.tk2 svg{display:block;width:min(100%,430px);height:auto;color:#fff}.dys{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:460px}.dys div{display:grid;grid-template-rows:110px auto auto;align-items:end}.dys u{display:block;height:var(--h);background:linear-gradient(0deg,#8b1410,var(--red));border-radius:4px 4px 0 0;animation:dyg .7s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom}@keyframes dyg{from{transform:scaleY(0)}}.dys b{font-size:28px;font-weight:900}.dys small{font-size:14.5px;color:#b4b4bc;margin:0}
+.rkp{padding:18px clamp(16px,2vw,30px);display:flex;flex-direction:column;gap:10px;min-height:0;border-left:6px solid var(--red)}.rkp h2{margin:0;font-size:26px}.rk1{flex:1;grid-auto-rows:1fr}.rk1 li{margin:0;display:grid;grid-template-columns:30px 28px minmax(0,1fr) auto;gap:12px;align-items:center;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 32%,#1b1b20),#1b1b20 70%);border-left:5px solid var(--c);border-radius:4px;padding:3px 14px;min-height:38px;animation:up .4s calc(.1s + var(--i)*.07s) both}.rk1 .tg{width:26px;height:26px}.rk1 .n,.rk2 .n{font-weight:700;text-align:right}.rk1 b{font-size:17px}.rk1 em,.rk2 em{font-style:normal;font-weight:700;display:flex;gap:10px;align-items:center}.rk1 em small{margin:0;font-size:14.5px;min-width:32px;text-align:right}.rk1 .me,.rk2 .me{outline:2px solid #fff;outline-offset:-2px}
+.rk2 li{margin:0;display:grid;grid-template-columns:22px auto minmax(0,1fr) 34px;gap:12px;align-items:center;background:#26262c;border-radius:4px;padding:5px 14px;font-size:16px}.rk2 small{margin:0;font-size:14.5px;color:#b4b4bc}.rk2 em{justify-content:flex-end}.mym{display:grid;grid-template-columns:40px 1fr 1fr;gap:14px;align-items:center;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 45%,#26262c),#26262c);border-radius:6px;padding:10px 18px}.mym .tg{width:40px;height:40px}.mym p{margin:0;font-size:14.5px;color:#d2d2da}.mym b{display:block;font-size:27px;font-weight:900;color:#fff;line-height:1.2}#fMe .prd{margin-top:8px;font-size:15.5px}
+#psN:empty{display:none}@media(max-width:899px){.psw{grid-template-columns:minmax(0,1fr)}#ps .hd{flex-wrap:wrap}#psN{order:3;flex:1 0 100%;margin:0}#psN i{width:auto;flex:1}#psH{font-size:clamp(19px,5.6vw,28px)}.mag{min-height:min(64svh,520px)}.stg{min-height:0;aspect-ratio:11/10}#psR .go{flex:1 1 100%}.tk2 svg{width:min(70%,260px)}.rk1 li{min-height:36px}#psR .bar{display:grid;grid-template-columns:minmax(0,1fr)}#psR .bar button{width:100%}}
+@media(prefers-reduced-motion:reduce){.psw *,.psw{animation:none!important}}
+.dk .ac .al{grid-template-columns:1fr 1fr 1fr!important}.dk .ac .al li em{display:none}.dk #info .ac .al li{padding:6px 12px}.dk #info .ac .al li b{font-size:17px}
+#ps .hd{flex-wrap:nowrap}#ps .hl{min-width:0}#psH{white-space:nowrap}@media(max-width:899px){#ps .hd{position:relative;padding-bottom:12px}#psN{position:absolute;left:0;right:0;bottom:0}#psH{font-size:clamp(17px,4.9vw,28px)}}
+.mag .mcv{top:26%;height:auto;width:112%}
+.swr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}.swr button{margin:0;min-height:44px;padding:2px 10px;font-size:15px;font-weight:500}.dk .swr{margin-bottom:6px}.dk .swr button{min-height:32px}.rsv button{margin-bottom:6px!important}.dk .rsv{margin:6px 0 4px}.dk .rsv button{min-height:32px;margin-bottom:0!important}.ps1{font-style:normal;font-size:13.5px;font-weight:700;background:var(--red);color:#fff;border-radius:3px;padding:1px 6px;margin-left:8px;vertical-align:2px}.ps1.p2{background:#44444d}.rsv button{min-height:36px;margin:0 6px 0 0;padding:2px 12px;font-size:15.5px;font-weight:700}.rsv button small{display:inline;margin:0 0 0 8px;font-size:14px;font-weight:400}
+
+/* 輪胎 */
+.cmp{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.cmp>span{display:inline-flex;gap:5px;align-items:center;font-weight:700}.cmp>span:first-child,.cmp small{font-weight:400;color:#a9a9b6;font-size:14.5px}.cmp .ty{width:21px;height:21px;border-width:3px;font-size:12px}
+.t5 small{display:block;font-size:12.5px;line-height:1.2;opacity:.8;white-space:nowrap}.pit em{font-style:normal;font-size:13px;line-height:1;opacity:.85}.pit:not(.qp) [data-ty]{display:flex;align-items:center;justify-content:center;gap:4px}.pit [data-ty]:disabled,.t5 button:disabled{opacity:.35}
+/* 熟練度與練習賽 */
+.dk #ngP .ab{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}.dk #ngP .pr1{font-size:15px;gap:3px 10px;margin:9px 0}.dk #pitL li{grid-template-columns:18px 22px 146px minmax(0,1fr) 42px 34px}.dk #pitL li>span:nth-child(3){white-space:nowrap!important}
+#flag.red{background:#ff3b30;color:#fff}
+#wk ol.pr button{position:relative}#wk ol.pr b i{position:absolute;right:0;top:0;border:0!important;border-radius:0 2px 0 4px!important;background:#ffd23f;color:#111;margin:0!important}
+.skS{letter-spacing:-.04em;color:#55555f;white-space:nowrap}.skS b{color:#ffd23f;font-weight:400}.skF{font-style:normal;font-size:12px;font-weight:700;background:#ffd23f;color:#111;border-radius:3px;padding:1px 5px;margin-left:5px}
+.skx{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:14.5px}.skx>span:first-child{color:#a9a9b6}.skp{margin:-6px 0 6px;font-size:15px}
+.rb{background:#ff3b30}#wkP{font-size:14.5px;margin:0;line-height:1.45}
+#wk ol.pr li{padding:0;display:block;background:none}#wk ol.pr button{width:100%;height:100%;min-height:44px;text-align:left;display:block;border:2px solid transparent;background:color-mix(in srgb,var(--tf) 12%,transparent);color:inherit;border-radius:4px;padding:8px 12px;font-size:14.5px;line-height:1.4;font-weight:400}
+#wk ol.pr b{font-size:17px;line-height:1.35;display:block}#wk ol.pr b i{font-style:normal;font-size:12px;border:1px solid currentColor;border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:2px}#wk ol.pr span{display:block}
+#wk ol.pr button[aria-pressed=true]{background:var(--tf);color:var(--tb)}#wk ol.pr button:disabled{opacity:.5}
+.dk #wk ol.pr{grid-template-columns:repeat(4,minmax(0,1fr));align-self:stretch}.dk #wk #wkP{display:none}
 </style>
 <script>
 // ===== 資料與比賽引擎（不碰畫面，可獨立執行）=====
@@ -655,33 +693,38 @@ function nextCal(prev,y,last){const n=y>=2030&&(y-2030)%5===0?4:y>=2030&&(y-2030
   return{cal:L.map(x=>x.join(' ')).join(','),inn,out,join}}
 let TRACK=TRACKS.gb;
 const trackOf=(id,sp)=>{const t=TRACKS[id]||TRACKS.gb;return sp&&t.sprint?{...t,laps:t.sprint,part:t.sprint/t.laps,sp:1}:t}; // sp＝衝刺賽：約 100 公里、不強制換胎
+// 五種乾胎配方：C1 最硬到 C5 最軟。每條賽道選三種當硬、中、軟；cold＝剛裝上時每圈多花的秒數，warm＝幾圈後暖好
+const CMP=[0,{base:.64,deg:.038,life:46,cold:2,warm:2},{base:.38,deg:.05,life:39,cold:1.7,warm:1.7},{base:0,deg:.07,life:32,cold:1.4,warm:1.4},{base:-.36,deg:.1,life:25,cold:1.1,warm:1.1},{base:-.66,deg:.14,life:18,cold:.8,warm:.9}];
+const C3FIX={be:[1,3,4],cota:[1,3,4]},COOL={lv:1.7,ca:1.15,gb:1.15,be:1.15,nl:1.15,my:.8,sg:.8,bh:.85,qa:.85,sa:.85,hu:.85,es:.85};
+for(const t of Object.values(TRACKS)){const w=t.v[2][1];t.c3=C3FIX[t.id]||(w>=75?[1,2,3]:w>=45?[2,3,4]:[3,4,5]);t.cool=COOL[t.id]||1;t.wear*=t.c3[0]>1?1:t.c3[1]>2?1.12:1.25}
+const cmpN=t=>TRACK.c3['HMS'.indexOf(t)],WETC={cold:.8,warm:.8},cmpOf=t=>wetTy(t)?{...TYRES[t],...WETC}:CMP[cmpN(t)],lifeOf=t=>wetTy(t)?TYRES[t].life:CMP[cmpN(t)].life,
+coldOf=c=>{const h=c.hot??1;return h>=1?0:(wetTy(c.tyre)?WETC:CMP[cmpN(c.tyre)]).cold*TRACK.cool*(1-h)},warmC=t=>{const x=wetTy(t)?WETC:CMP[cmpN(t)];return x.cold*x.warm*TRACK.cool**2/2};
+// 爆胎：超過壽命越多，每圈機率越高
+const puncP=over=>over<=0?0:Math.min(.3,.006*over+.0011*over*over);
+// 每台車的正賽輪胎庫存：數字是已經跑過的圈數，0 是新胎
+const takeSet=(c,t)=>wetTy(t)?0:c.sets[t].length?c.sets[t].shift():8,lessSet=(S,t)=>wetTy(t)?S:{...S,[t]:S[t].slice(1)},okTy=(c,t)=>wetTy(t)||c.sets[t].length?t:({S:'MHS',M:'HSM',H:'MSH'}[t].split('').find(k=>c.sets[k].length)||t);
 const TYRES={S:{n:'軟胎',base:-.5,deg:.125,life:20,color:'#ff4b3e'},M:{n:'中性胎',base:0,deg:.07,life:32,color:'#ffd23f'},H:{n:'硬胎',base:.4,deg:.045,life:42,color:'#f4f4f4'},I:{n:'半雨胎',base:0,deg:.04,life:34,color:'#35c85a'},W:{n:'全雨胎',base:0,deg:.03,life:44,color:'#3b8cff'}},wetTy=t=>t==='I'||t==='W';
 const rnd=()=>Math.random();
 const gauss=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(6.283*rnd());
 const teamOf=c=>TEAMS.find(t=>t.id===DRIVERS[c.i].team);
 
-function tyreLoss(t,wear){const T=TYRES[t];return T.base*TRACK.tb+T.deg*wear+Math.max(0,wear-T.life)*.22}
+function tyreLoss(t,wear){const T=wetTy(t)?TYRES[t]:CMP[cmpN(t)];return T.base*TRACK.tb+T.deg*wear+Math.max(0,wear-T.life)*.22}
 // 累積損失表，給策略計算用
-const CUMS={},cum=()=>{if(!CUMS[TRACK.id]){const C=CUMS[TRACK.id]={};for(const t in TYRES){C[t]=[0];for(let w=0;w<130;w++)C[t].push(C[t][w]+tyreLoss(t,w))}}return CUMS[TRACK.id]};
+const CUMS={},cum=()=>{if(!CUMS[TRACK.id]){const C=CUMS[TRACK.id]={};for(const t in TYRES){C[t]=[0];for(let w=0;w<130;w++)C[t].push(C[t][w]+tyreLoss(t,w)+puncP(w-lifeOf(t))*45)}}return CUMS[TRACK.id]};
 
 // 剩餘 L 圈的最佳進站計畫。pitNow：這一兩圈內進站的損失（安全車時較低）
-function plan(t,w,used,L,wf,pitNow){
-  const CUM=cum();let best=[];const F=TRACK.pit+TRACK.pos,keys=['S','M','H'];
-  const two=u=>TRACK.sp||u.some(wetTy)||new Set(u).size>1;
-  const at={};const put=(k,cost,next,stops)=>{if(!at[k]||cost<at[k].cost)at[k]={k,cost,next,stops}};
-  const W=n=>n*wf;
-  const seg=(ty,w0,n)=>{const a=w0,b=w0+W(n);const f=x=>{x=Math.min(x,125);const i=Math.floor(x);return CUM[ty][i]+(CUM[ty][i+1]-CUM[ty][i])*(x-i)};return n<=0?0:(f(b)-f(a))/wf};
-  if(two(used))put(-1,seg(t,w,L),null,0);
-  for(let k=0;k<L;k++){
-    const c0=seg(t,w,k)+(k<=1?pitNow:F);
-    for(const a of keys){
-      if(two([...used,a]))put(k,c0+seg(a,0,L-k),a,1);
-      const M=L-k;
-      for(let j=5;j<M-4;j+=2)for(const b of keys)if(two([...used,a,b]))put(k,c0+seg(a,0,j)+F+seg(b,0,M-j),a,2);
-    }
-  }
-  best=Object.values(at).sort((x,y)=>x.cost-y.cost);
-  return {best:best[0],at};
+function plan(t,w,used,L,wf,pitNow,sets){const CUM=cum(),F=TRACK.pit+TRACK.pos,K=['S','M','H'],bit={S:1,M:2,H:4,I:8,W:8},at={};
+  let m0=0;for(const u of used)m0|=bit[u];const ok=TRACK.sp?()=>true:m=>m>=8||(m&(m-1))!==0;
+  const f=(C,x)=>{if(x>125)x=125;const i=x|0;return C[i]+(C[i+1]-C[i])*(x-i)},seg=(C,a,n)=>n<=0?0:(f(C,a+n*wf)-f(C,a))/wf;
+  const put=(k,cost,next,stops)=>{const o=at[k];if(!o||cost<o.cost)at[k]={k,cost,next,stops}};
+  const f0=K.map(k=>sets?sets[k][0]??-1:0),f1=K.map(k=>sets?sets[k][1]??-1:0),wa=K.map(warmC),CK=K.map(k=>CUM[k]),C0=CUM[t];
+  if(ok(m0))put(-1,seg(C0,w,L),null,0);
+  // 第二段之後換 b 胎跑 n 圈的成本，先算好再重複用
+  const tail=K.map((_,b)=>[f0,f1].map(g=>g[b]<0?null:Array.from({length:L+1},(_,n)=>F+wa[b]+seg(CK[b],g[b],n))));
+  for(let k=0;k<L;k++){const c0=seg(C0,w,k)+(k<=1?pitNow:F),M=L-k;
+    for(let a=0;a<3;a++){if(f0[a]<0)continue;const ma=m0|1<<a,c1=c0+wa[a];if(ok(ma))put(k,c1+seg(CK[a],f0[a],M),K[a],1);
+      for(let j=5;j<M-4;j+=2){const c2=c1+seg(CK[a],f0[a],j);for(let b=0;b<3;b++){const T=tail[b][a===b?1:0];if(T&&ok(ma|1<<b))put(k,c2+T[M-j],K[a],2)}}}}
+  return{best:Object.values(at).sort((x,y)=>x.cost-y.cost)[0],at}
 }
 const wearF=(d,mode)=>TRACK.wear*(1+(88-d.ty)*.008)*(mode==='push'?1.45:mode==='save'?.62:1);
 
@@ -701,17 +744,17 @@ function weather(R,dt){const l=R.time/TRACK.base,i=rainAt(R,l),d=dt/TRACK.base;i
   if(!R.rain)for(const[k,e]of R.wx.ev.entries())if(!e.f&&e.s>l&&e.s-l<6){e.f=1;ev(R,'fc',{n:Math.max(1,Math.round(e.s-l+gauss()*(108-TEAMS.find(t=>t.id===R.team)?.strat||12)/16))})}}
 function future(R,n,sh=0){const l=R.time/TRACK.base;let w=R.wet;const o=[w];for(let k=0;k<n;k++){for(let j=0;j<4;j++)w=wetStep(w,rainAt(R,l+k+j/4-sh),.25);o.push(w)}return o}
 const wetOn=(R,c)=>{if(R.wet>.1||wetTy(c.tyre))return true;const l=R.time/TRACK.base;return R.wx.ev.some(e=>e.s>l-1&&e.s-l<3)};
-const slickFor=L=>{L*=TRACK.wear;return L<=17?'S':L<=30?'M':'H'};
+const slickFor=(L,c)=>{L*=TRACK.wear;const t=L<=lifeOf('S')*.8?'S':L<=lifeOf('M')*.92?'M':'H';return c&&c.sets?okTy(c,t):t};
 // 雨天的最佳進站：比較未來 12 圈各種換法
-function wetPlan(R,c,noise,pick){const L=TRACK.laps-c.lap,H=Math.min(L,12),fw=future(R,H,noise||0),wf=wearF(DRIVERS[c.i]),F=TRACK.pit,N=lossSC(R),sl=slickFor(L);
-  const ls=(t,k,w)=>wetLoss(t,fw[k])+tyreLoss(t,Math.min(125,w)),cost=(k,t)=>{let x=0;for(let j=0;j<H;j++)x+=k<0||j<k?ls(c.tyre,j,c.wear+j*wf):ls(t,j,(j-k)*wf);return x+(k<0?0:k<=1?N:F)};
+function wetPlan(R,c,noise,pick){const L=TRACK.laps-c.lap,H=Math.min(L,12),fw=future(R,H,noise||0),wf=wearF(DRIVERS[c.i]),F=TRACK.pit,N=lossSC(R),sl=slickFor(L,c);
+  const ls=(t,k,w)=>wetLoss(t,fw[k])+tyreLoss(t,Math.min(125,w)),cost=(k,t)=>{let x=0;for(let j=0;j<H;j++)x+=k<0||j<k?ls(c.tyre,j,c.wear+j*wf):ls(t,j,(j-k)*wf);return x+(k<0?0:(k<=1?N:F)+warmC(t))};
   const stay=cost(-1);let best={k:-1,next:null,c:stay},now={k:0,next:'I',c:1e9};
   for(const t of['I','W',sl])for(const k of[0,1,2,3,4,6,8]){if(k>=H-1)continue;const x=cost(k,t);if(k===0&&x<now.c)now={k,next:t,c:x};if(x<best.c-.01)best={k,next:t,c:x}}
   return{best,now,stay,pick:pick?cost(0,pick):now.c}}
 
 // 起跑該用乾胎(D)、半雨胎還是全雨胎：比較前 12 圈的總時間，noise 為預報誤差（圈）
 function startTy(R,c,noise=0){if(!R.wz&&!R.wx.ev.some(e=>e.s<7))return'D';let b=null;
-  for(const t of['D','I','W']){const x=wetPlan(R,{i:c.i,tyre:t==='D'?(TRACK.sp?'S':'M'):t,wear:0,lap:0},noise).best.c;if(!b||x<b.x)b={t,x}}return b.t}
+  for(const t of['D','I','W']){const x=wetPlan(R,{i:c.i,sets:c.sets,tyre:t==='D'?(TRACK.sp?'S':'M'):t,wear:0,lap:0},noise).best.c;if(!b||x<b.x)b={t,x}}return b.t}
 // ===== 比賽週末與天氣預報 =====
 const SES={sq:['衝刺排位','週五'],sp:['衝刺賽','週六'],q:['排位賽','週六'],r:['正賽','週日']};
 function newWeekend(id,m='',spr=false){const t=TRACKS[id],keep=TRACK;TRACK=t;
@@ -740,7 +783,7 @@ function newRace(teamId,opt={}){const own={car:0,rel:0,pit:0,rv:{},...opt.own};
     const eo=t.eo??(t.name===t.engine||t.id==='fy'?0:t.id==='xn'?.18:.28);
     const raw=(91-t.aero)*TRACK.w[0]*RG[0]+(94-t.chassis)*TRACK.w[1]*RG[1]+e.t*TRACK.w[2]*RG[2]+eo,pace=.2+(raw-.126)*BAL+(ADJ[t.id]||0)+(opt.dev?opt.dev[t.id]||0:0)-((t.id===teamId?own.car:own.rv[t.id])||0)/1000,relK=t.id===teamId?1-own.rel/100:1;
     return{i:d.i,p:0,lap:0,carD:pace,form:gauss()*.27,yr:opt.dev?opt.dev['d'+d.i]||0:0,quali:pace+(opt.dev?opt.dev['d'+d.i]||0:0)+(96-d.q)*.045+gauss()*.14,
-      tyre:'M',wear:0,age:0,used:['M'],stops:0,mode:'normal',ers:'bal',bat:70,pitReq:null,pitT:0,out:false,why:'',
+      tyre:'M',wear:0,age:0,hot:.75,sets:TRACK.sp?{S:[0,2],M:[0,2],H:[0]}:{S:[0,0,2,2],M:[0,0],H:[0,0]},used:['M'],stops:0,mode:'normal',ers:'bal',bat:70,pitReq:null,pitT:0,out:false,why:'',
       trust:d.trust,trust0:d.trust,noise:0,lapT:TRACK.base,last:0,best:999,start:0,target:99,next:'H',log:[],blk:0,mine:d.team===teamId,yield:false,done:false,fin:0,pen:0,hist:[],
       relLap:rnd()<(100-e.rel)*.0033*relK*(TRACK.part||1)?2+Math.floor(rnd()*(TRACK.laps-3)):0,
       crashLap:rnd()<(103-d.st)*.0011*TRACK.sc*(TRACK.part||1)?1+Math.floor(rnd()*(TRACK.laps-2)):0};
@@ -750,11 +793,13 @@ function newRace(teamId,opt={}){const own={car:0,rel:0,pit:0,rv:{},...opt.own};
   const O=opt.wx&&typeof opt.wx==='object',wx=O?JSON.parse(JSON.stringify(opt.wx)):genWx(opt.wx),qw=opt.qw||genQw(O?'':opt.wx);
   return{track:TRACK.id,sp:!!TRACK.sp,wx,wet:wx.w0,rain:0,wz:wx.w0>.76?2:wx.w0>.2?1:0,qw,cars,pitAdj:own.pit,time:0,team:teamId,sc:0,scp:0,scx:-1,goLine:0,goAt:0,goS:'mid',scEnd:0,scCount:0,events:[],over:false,started:false,lead:0,order:g.map(c=>c.i),chk:0};
 }
+// 乾地起步胎：比較三種胎的整場預估時間，軟胎起步抓地力好一點。sd＝策略組的隨機誤差
+function startPick(c,sd=0){const wf=wearF(DRIVERS[c.i]);let b=null;for(const t of['S','M','H']){if(!c.sets[t].length)continue;const p=plan(t,c.sets[t][0],[t],TRACK.laps,wf,TRACK.pit+TRACK.pos,lessSet(c.sets,t)).best;if(!p)continue;const x=p.cost-(t==='S'?1.2:t==='H'?-1.2:0)*TRACK.lc+(sd?gauss()*sd:0);if(!b||x<b.x)b={t,x}}return b?b.t:'M'}
 function startRace(R){
   for(const c of R.cars){
     const d=DRIVERS[c.i],e=ENGINES[teamOf(c).engine];
-    const wst=!c.mine||R.auto&&!R.kept?startTy(R,c,gauss()*(112-teamOf(c).strat)/22):'D';if(wst!=='D')c.tyre=wst;else if(!c.mine){const x=rnd();c.tyre=TRACK.sp?(x<.55?'M':'S'):c.grid<=10?(x<.62?'M':x<.92?'S':'H'):(x<.45?'M':x<.75?'S':'H')}
-    c.used=[c.tyre];
+    const wst=!c.mine||R.auto&&!R.kept?startTy(R,c,gauss()*(112-teamOf(c).strat)/22):'D';if(wst!=='D')c.tyre=wst;else if(!c.mine){const x=rnd();c.tyre=TRACK.sp?(x<.55?'M':'S'):startPick(c,2.6)}
+    c.tyre=okTy(c,c.tyre);c.used=[c.tyre];c.wear=takeSet(c,c.tyre);c.hot=.75;
     const launch=(e.low-82)*.035+(d.df-85)*.02+(d.name==='少爺'?.5:0)+gauss()*.45;
     c.p=-(c.grid*.16-launch*.35*TRACK.lc)/TRACK.base;
     if(c.p>-.0005)c.p=-.0005-rnd()*.0008;
@@ -764,7 +809,7 @@ function startRace(R){
 }
 function setPlan(R,c){
   const d=DRIVERS[c.i],s=teamOf(c).strat,L=TRACK.laps-c.lap;
-  const b=plan(c.tyre,c.wear,c.used,L,wearF(d),TRACK.pit).best;
+  const b=plan(c.tyre,c.wear,c.used,L,wearF(d),TRACK.pit,c.sets).best;
   c.next=b.next||'H';
   c.wn=gauss()*(112-s)/22;if(wetTy(c.tyre)){c.target=999;return}
   c.target=b.k<0?999:clamp(c.lap+b.k+Math.round(gauss()*(112-s)/14),c.lap+4,TRACK.laps-5);
@@ -779,23 +824,24 @@ const ev=(R,type,x={})=>R.events.push({type,t:R.time,lap:R.lead,...x});
 function lapDelta(R,c){ // 目前每圈需要幾秒
   const d=DRIVERS[c.i];
   let t=TRACK.base+c.carD+(c.yr||0)+(97-(d.r>94?94+(d.r-94)*.25:d.r))*.028-d.era*.07+c.form+c.noise;
-  t+=tyreLoss(c.tyre,c.wear)+3*(TRACK.part||1)*(1-c.p/TRACK.laps);
+  t+=tyreLoss(c.tyre,c.wear)+coldOf(c)+3*(TRACK.part||1)*(1-c.p/TRACK.laps);
   if(R.wet>0)t+=9*R.wet+wetLoss(c.tyre,R.wet)+((86-d.wet)*.037+(c.wf??=gauss()*.3))*Math.min(1,R.wet*2);
   t+=c.mode==='push'?-.38:c.mode==='save'?.42:0;
   t+=c.ers==='att'&&c.bat>2?-.3:c.ers==='chg'?.34:0;
   return t;
 }
-function lossSC(R){return R.scp===2?(TRACK.pit+TRACK.pitSC)/2:R.sc?TRACK.pitSC:TRACK.pit}
+function lossSC(R){return R.vsc?TRACK.pitSC+(TRACK.pit-TRACK.pitSC)*.35:R.scp===2?(TRACK.pit+TRACK.pitSC)/2:R.sc?TRACK.pitSC:TRACK.pit}
 function reqPit(c,ty){c.pitReq=ty}
 
 function onLap(R,c){ // 每過一次終點線
   const d=DRIVERS[c.i],T=teamOf(c);
   c.lap++;c.noise=gauss()*(108-d.st)*.0065;
-  if(c.lap>1){c.last=c.xt-c.t0;if(c.last<c.best&&!R.sc)c.best=c.last}
+  if(c.lap>1){c.last=c.xt-c.t0;if(c.last<c.best&&!R.sc&&!c.nb)c.best=c.last}c.nb=0;
   c.t0=c.xt;c.age++;
-  if(!R.sc)c.wear+=wearF(d,c.mode)*(c.near?1.06:1)*(wetTy(c.tyre)?1+4*Math.max(0,.25-R.wet)/.25:R.wet>.15?.5:1);else c.wear+=.35;
+  if(R.vsc)c.wear+=.5;else if(!R.sc)c.wear+=wearF(d,c.mode)*(c.wk||1)*(c.near?1.06:1)*(wetTy(c.tyre)?1+4*Math.max(0,.25-R.wet)/.25:R.wet>.15?.5:1);else c.wear+=.35;
   c.hist.push(c.pos);
   if(c.pos===1||c.lap>R.lead){if(c.lap>R.lead){R.lead=c.lap;ev(R,'lead',{lap:c.lap});
+    if(R.rain>.8&&R.wet>.85&&!R.redN&&!R.sp&&R.lead<TRACK.laps-6&&rnd()<.12)R.redQ='rain';
     if(R.goLine&&R.lead>=R.goLine){R.goLine=0;ev(R,'scEnd',{c:c.i})}
     if(R.sc&&R.scp===1&&R.lead>=R.scEnd-1){R.scp=2;setGo(R,['early','mid','mid','late'][Math.floor(rnd()*4)]);ev(R,'scIn',{c:c.i})}}}
   if(c.lap>=TRACK.laps||R.flag){ // 完賽
@@ -804,13 +850,29 @@ function onLap(R,c){ // 每過一次終點線
     if(oneTy(c)){c.pen+=30;ev(R,'pen',{c:c.i})}
     return;
   }
-  if(c.lap===c.relLap){retire(R,c,'機械故障',.22);return}
-  if(c.lap===c.crashLap){retire(R,c,'撞車',.75);return}
-  if(R.wet>.1&&!R.sc&&rnd()<.0013*R.wet*(112-d.wet)/20*(!wetTy(c.tyre)&&R.wet>.25?7:1)*(c.mode==='push'?1.5:1)*TRACK.sc){retire(R,c,'撞車',.75);return}
+  if(c.lap===c.relLap){retire(R,c,'機械故障');return}
+  if(c.lap===c.crashLap){retire(R,c,'撞車');return}
+  if(R.wet>.1&&!R.sc&&!R.vsc&&rnd()<.0013*R.wet*(112-d.wet)/20*(!wetTy(c.tyre)&&R.wet>.25?7:1)*(c.mode==='push'?1.5:1)*TRACK.sc){retire(R,c,'撞車');return}
+  {const o=c.wear-lifeOf(c.tyre);if(o>0&&!c.punc&&!R.sc&&!R.vsc&&rnd()<puncP(o)*(c.mode==='push'?1.4:c.mode==='save'?.7:1))c.puncAt=c.lap+.05+rnd()*.85}
   if(!c.mine||R.auto)ai(R,c);
+  if(c.punc&&!c.pitReq)c.pitReq=pickPit(R,c);
   if(c.pitReq){doPit(R,c)}
 }
-function retire(R,c,why,p){c.out=true;c.why=why;ev(R,'out',{c:c.i,why});if(!R.sc&&R.lead<TRACK.laps-4&&rnd()<p)callSC(R)}
+// 事故的處理：撞車多半出安全車，嚴重時紅旗；拋錨多半用虛擬安全車
+function retire(R,c,why){c.out=true;c.why=why;ev(R,'out',{c:c.i,why});if(R.sc||R.redQ||R.lead>=TRACK.laps-4)return;const x=rnd(),[r,s,v]=why==='撞車'?[R.redN||R.sp||R.lead>=TRACK.laps-6?0:.22,.5,.15]:[0,.1,.26];if(x<r)R.redQ='crash';else if(x<r+s)callSC(R);else if(x<r+s+v&&!R.vsc)callVSC(R)}
+// 虛擬安全車：全場一起減速，差距不變，約一到兩圈
+function callVSC(R){R.vsc=1;R.vscN=(R.vscN||0)+1;R.vscEnd=R.time+TRACK.base*1.4*(1.05+rnd()*.8);ev(R,'vsc');scAI(R,lossSC(R))}
+// 紅旗：停在維修道，可以免費換胎，再用靜止起步重新開賽
+function redTy(R,c,ty){if(!wetTy(c.tyre))c.sets[c.tyre].unshift(c.wear);c.tyre=ty=okTy(c,ty);c.wear=takeSet(c,ty);c.used[c.used.length-1]=ty;c.log.at(-1).to=ty;setPlan(R,c)}
+function redPick(R,c,z=0){const d=DRIVERS[c.i],L=TRACK.laps-c.lap,l=R.time/TRACK.base;let b=null;const put=(t,x)=>{if(!b||x<b.x)b={t,x}};
+  if(R.wz||R.wet>.1||R.wx.ev.some(e=>e.e>l&&e.s<l+6))for(const t of['I','W',slickFor(L)])put(t,wetPlan(R,{i:c.i,sets:c.sets,tyre:t,wear:0,lap:c.lap},z).best.c);else for(const t of['S','M','H']){if(!c.sets[t].length)continue;const p=plan(t,c.sets[t][0],[...c.used,t],L,wearF(d),TRACK.pit+TRACK.pos,lessSet(c.sets,t)).best;if(p)put(t,p.cost+gauss()*z*.4)}return b?b.t:okTy(c,'M')}
+function doRed(R){const why=R.redQ,K=R.events.length;R.redQ=0;R.redN=(R.redN||0)+1;R.sc=R.scp=R.vsc=R.goLine=0;R.scx=-1;
+  let n=5+rnd()*8;for(let k=0;k<44&&(k<n*2||why==='rain'&&(R.rain>.55||R.wet>.7));k++){R.time+=TRACK.base/2;weather(R,TRACK.base/2)}R.events.splice(K);
+  rank(R);const L=R.order.map(i=>R.cars[i]).filter(c=>!c.out&&!c.done);R.rsLap=R.lead;R.redW=why;
+  L.forEach((c,k)=>{const d=DRIVERS[c.i];while(c.lap<R.lead){c.lap++;c.hist.push(k+1)}c.pitT=0;c.hold=0;c.pitReq=null;c.yield=false;c.bat=70;c.t0=R.time;c.nb=1;c.noise=0;
+    c.p=R.lead+Math.max(.0004,((L.length-k)*.16+((d.df-85)*.02+gauss()*.45)*.35*TRACK.lc)/TRACK.base);
+    const ty=redPick(R,c,c.mine&&!R.auto?0:gauss()*(112-teamOf(c).strat)/22);c.log.push({lap:c.lap,from:c.tyre,to:ty,pos:k+1,stop:0,red:1});c.used.push(ty);c.tyre=ty;c.wear=takeSet(c,ty);c.hot=.6;c.punc=c.puncAt=0;c.age=0;setPlan(R,c)});
+  rank(R);ev(R,'red',{why})}
 // 安全車離場：熄燈進站後由領先者控制速度，決定何時加速；過起終點線前不能超車
 const GO={early:.63,mid:.8,late:.95};
 function setGo(R,m){R.goS=m;R.goAt=R.lead+GO[m]+gauss()*.012}
@@ -819,21 +881,24 @@ function goRace(R,L){const st=DRIVERS[L.i].st,m=R.goS;let j;
   if(j<0)L.hold=1.3;let d=Math.max(.05,j)*2.5;
   for(const i of R.order){const c=R.cars[i];if(c===L||c.out||c.done||c.pitT>0)continue;c.hold=d;d+=Math.max(.05,(.1+gauss()*.05)*(m==='late'?1.7:1)-(DRIVERS[c.i].df-84)*.003)*2.5}
   R.sc=0;R.scp=0;R.scx=-1;R.goLine=R.lead+1;ev(R,'go',{c:L.i,j,m})}
-function callSC(R){R.sc=1;R.scp=1;R.scx=-1;R.scCount++;R.scEnd=R.lead+4;ev(R,'sc');
+function callSC(R){R.vsc=0;R.sc=1;R.scp=1;R.scx=-1;R.scCount++;R.scEnd=R.lead+4;ev(R,'sc');scAI(R,TRACK.pitSC)}
+function scAI(R,now0){
   for(const c of R.cars)if((!c.mine||R.auto)&&!c.out&&!c.done){ // AI 對安全車的反應
     const d=DRIVERS[c.i],L=TRACK.laps-c.lap-1;if(L<4||c.pitT>0)continue;
     if(wetOn(R,c)){const g=wetPlan(R,c,c.wn);if(g.best.k===0||g.now.c-g.best.c<1.5&&g.stay-g.now.c>1.5)c.pitReq=g.now.next;continue}
-    const P=plan(c.tyre,c.wear,c.used,L,wearF(d),TRACK.pitSC);
+    const P=plan(c.tyre,c.wear,c.used,L,wearF(d),now0,c.sets);if(!P.at[0])continue;
     const stay=P.at[-1]?P.at[-1].cost:1e9,now=P.at[0].cost,later=Math.min(stay,...Object.values(P.at).filter(x=>x.k>1).map(x=>x.cost));
     if(later-now>1.5+rnd()*(100-teamOf(c).strat)*.12)c.pitReq=P.at[0].next;
   }}
+// 現在就進站的話該換什麼
+function pickPit(R,c){if(wetOn(R,c))return wetPlan(R,c,0).now.next;const P=plan(c.tyre,c.wear,c.used,TRACK.laps-c.lap,wearF(DRIVERS[c.i]),lossSC(R),c.sets);return P.at[0]?P.at[0].next:okTy(c,'M')}
 function doPit(R,c){
   const T=teamOf(c),mate=R.cars.find(m=>m!==c&&DRIVERS[m.i].team===T.id);
   const slow=rnd()<(104-T.pit)*.0022?1.8+rnd()*4.5:0;
   let stop=Math.max(1.9,2.2+(100-T.pit)*.009+Math.abs(gauss())*.22+slow-(c.mine?(R.pitAdj||0)/100:0));
   const wait=mate.pitT>stop+1?Math.min(4,3):0;
   c.pitT=lossSC(R)-2.4+stop+wait;c.pit0=c.pitT;c.stopT=stop;
-  const from=c.tyre;c.tyre=c.pitReq;c.used.push(c.tyre);c.pitReq=null;c.wear=0;c.age=0;c.stops++;
+  const from=c.tyre;c.tyre=okTy(c,c.pitReq);c.used.push(c.tyre);c.pitReq=null;c.wear=takeSet(c,c.tyre);c.hot=0;c.punc=c.puncAt=0;c.age=0;c.stops++;
   c.log.push({lap:c.lap,from,to:c.tyre,pos:c.pos,stop});
   setPlan(R,c);
   ev(R,'pit',{c:c.i,stop,slow:slow>0,wait,to:c.tyre});
@@ -848,15 +913,16 @@ function ai(R,c){
   if(c.pitReq||L<4)return;
   if(wetOn(R,c)){const g=wetPlan(R,c,c.wn);if(g.best.k===0&&g.stay-g.best.c>1)c.pitReq=g.best.next;if(R.wet>.05||wetTy(c.tyre))return}
   const undercut=[a,b].some(x=>x&&x.pitT>0&&Math.abs(x.p-c.p)*TRACK.base<26)&&near<=5&&near>0&&rnd()*100<T.strat*.7;
-  if(c.lap>=c.target||undercut||(c.wear>TYRES[c.tyre].life+3&&L>7)){
-    const P=plan(c.tyre,c.wear,c.used,L,wearF(d),lossSC(R));
+  if(c.lap>=c.target||undercut||(c.wear>lifeOf(c.tyre)+1&&L>6)){
+    const P=plan(c.tyre,c.wear,c.used,L,wearF(d),lossSC(R),c.sets);if(!P.at[0])return;
     if(P.at[-1]&&P.at[-1].cost<P.at[0].cost){c.target=999;return}
     c.pitReq=P.at[0].next;
   }
 }
 // 主迴圈：dt 為比賽秒數
 function step(R,dt){
-  if(R.over)return;
+  if(R.over)return;if(R.redQ)doRed(R);
+  if(R.vsc&&R.time>R.vscEnd){R.vsc=0;ev(R,'vscEnd')}
   R.time+=dt;weather(R,dt);
   const o=R.order.map(i=>R.cars[i]);
   let prev=null;const K=TRACK.base/90;
@@ -867,23 +933,27 @@ function step(R,dt){
   for(const c of o){
     if(c.out||c.done)continue;
     if(c.pitT>0){c.pitT-=dt;if(c.pitT<=0){c.pitT=0;ev(R,'pitout',{c:c.i})}continue}
+    // 胎溫：跑起來變暖，安全車期間慢慢變冷
+    {const f=dt/TRACK.base,X=cmpOf(c.tyre);if(R.sc||R.vsc){const lo=R.sc?.45:.7;c.hot=c.hot>lo?Math.max(lo,c.hot-.28*f):Math.min(lo,c.hot+.5*f)}else if(c.hot<1)c.hot=Math.min(1,c.hot+f/X.warm/TRACK.cool*(c.mode==='push'?1.3:c.mode==='save'?.75:1))}
+    if(c.puncAt&&c.p>=c.puncAt){c.puncAt=0;c.punc=1;R.puncN=(R.puncN||0)+1;ev(R,'punc',{c:c.i});if(rnd()<.08){retire(R,c,'撞車');continue}}
     let t=lapDelta(R,c);
     c.lapT=t;c.near=false;
     // 電量
     c.bat=clamp(c.bat+(c.ers==='att'?-24:c.ers==='chg'?26:2)*dt/TRACK.base,0,100);
-    if(R.sc){
+    if(R.vsc)t=TRACK.base*1.4;else if(R.sc){
       const ahead=prev&&prev.pitT<=0?(prev.p-c.p)*TRACK.base:99;
       t=(!prev?(R.scp===2?152:R.scx-c.p>.024?100:140):ahead>.75?98:ahead<.45?158:R.scp===2?152:140)*K;c.bat=Math.min(100,c.bat+30*dt/TRACK.base);
-    }else if(prev&&prev.pitT<=0){
+    }else if(prev&&prev.pitT<=0&&!prev.punc&&!c.punc){
       const gap=(prev.p-c.p)*TRACK.base;
       if(gap<1.6)c.near=true;
       if(gap<.38&&t<prev.lapT)t=prev.lapT+(.38-gap)*.6;
       else if(gap<1.1&&t<prev.lapT)t+=.12;
     }
-    if(c.hold>0&&!R.sc){c.hold-=dt;t=Math.max(t,152*K)}
+    if(c.hold>0&&!R.sc&&!R.vsc){c.hold-=dt;t=Math.max(t,152*K)}
+    if(c.punc)t=Math.max(t,TRACK.base*1.6);
     const p0=c.p;c.p+=dt/t;
     // 超車區
-    if(!R.sc&&!(R.goLine&&c.p<R.goLine)&&prev&&prev.pitT<=0&&c.p<TRACK.laps)for(const z of TRACK.zones){
+    if(!R.sc&&!R.vsc&&!(R.goLine&&c.p<R.goLine)&&prev&&prev.pitT<=0&&!prev.punc&&!c.punc&&c.p<TRACK.laps)for(const z of TRACK.zones){
       const f0=p0-Math.floor(p0),f1=f0+(c.p-p0);
       if(f0<z&&f1>=z&&p0>.05){
         const gap=(prev.p-c.p)*TRACK.base;
@@ -891,7 +961,7 @@ function step(R,dt){
         if(mateYield&&gap<3){pass(R,c,prev);prev.yield=false;prev.p-=.6/TRACK.base;ev(R,'yielded',{c:prev.i,by:c.i});break}
         if(gap<.95){
           const D=DRIVERS[c.i],E=DRIVERS[prev.i];
-          let pr=-.05+(prev.lapT-lapDelta(R,c))*.24+(D.df-E.df)*.006+(c.ers==='att'&&c.bat>5?.1:0)-(prev.ers==='att'&&prev.bat>5?.09:0)+(prev.ers==='chg'?.12:0)+(c.p<1?.16:0);
+          let pr=-.05+(prev.lapT-lapDelta(R,c))*.24+(D.df-E.df)*.006+(c.ers==='att'&&c.bat>5?.1:0)-(prev.ers==='att'&&prev.bat>5?.09:0)+(prev.ers==='chg'?.12:0)+(c.p<1||R.rsLap&&c.p<R.rsLap+1?.16:0);
           if(DRIVERS[prev.i].team===D.team)pr+=.03;
           if(rnd()<clamp(pr*(1+R.wet*.4),.015,.8)*TRACK.ot)pass(R,c,prev);
           else if(rnd()<.35)c.p-=.25/TRACK.base;
@@ -899,7 +969,7 @@ function step(R,dt){
       }
     }
     if(Math.floor(c.p)>Math.floor(p0)&&c.p>=1){c.xt=R.time-(c.p-Math.floor(c.p))*t;onLap(R,c)}
-    if(!c.out&&!c.done&&c.pitT<=0)prev=c;
+    if(!c.out&&!c.done&&c.pitT<=0&&!c.punc)prev=c;
   }
   R.chk+=dt;if(R.chk>.9){R.chk=0;rank(R)}
   if(R.cars.every(c=>c.out||c.done)){rank(R);R.over=true;ev(R,'over')}
@@ -913,17 +983,17 @@ const refuseP=t=>t>=60?0:t>=40?.10:t>=20?.25:.45;
 function regret(R,c,ty){
   const d=DRIVERS[c.i],L=TRACK.laps-c.lap-1;if(L<2)return{r:20,best:{k:-1},now:{next:'M'}};
   if(wetOn(R,c)){const g=wetPlan(R,c,0,ty);return{r:Math.max(0,g.pick-g.best.c),best:g.best,now:g.now}}
-  const P=plan(c.tyre,c.wear+1,c.used,L,wearF(d),lossSC(R));
-  const now=P.at[0];let cost=now.cost;
+  const P=plan(c.tyre,c.wear+1,c.used,L,wearF(d),lossSC(R),c.sets);
+  const now=P.at[0]||{next:okTy(c,'M'),cost:P.best.cost+20};let cost=now.cost;if(ty)ty=okTy(c,ty);
   if(ty&&ty!==now.next){const w=wearF(d),u=[...c.used,ty];
-    const Q=plan(ty,0,u,L,w,TRACK.pit);cost=lossSC(R)+Q.best.cost}
+    const Q=plan(ty,wetTy(ty)?0:c.sets[ty][0]??8,u,L,w,TRACK.pit,lessSet(c.sets,ty));cost=lossSC(R)+warmC(ty)+(Q.best?Q.best.cost:P.best.cost+30)}
   return{r:cost-P.best.cost,best:P.best,now,stay:P.at[-1]};
 }
 // ===== 排位賽：Q1 18 分 22→16、Q2 15 分 16→10、Q3 13 分 =====
 const QSN=[null,{t:1080,keep:16},{t:900,keep:10},{t:780,keep:0}],QSS=[null,{t:720,keep:16},{t:600,keep:10},{t:480,keep:0}],QK=()=>TRACK.base/90;
 let QS=QSN; // 衝刺排位（QSS）12、10、8 分鐘；乾地 SQ1、SQ2 用中性胎，SQ3 用軟胎
 const QT={S:{n:'新軟胎',d:0,c:'S'},U:{n:'舊軟胎',d:.42,c:'S'},M:{n:'中性胎',d:.68,c:'M'},I:{n:'半雨胎',d:0,c:'I'},W:{n:'全雨胎',d:0,c:'W'}},RISK={safe:{n:'保守',d:.2,sd:.05,err:.012},norm:{n:'正常',d:0,sd:.09,err:.045},push:{n:'拼命',d:-.17,sd:.14,err:.14}};
-function newQuali(R){QS=R.sp?QSS:QSN;
+function newQuali(R){if(typeof skGo==='function')skGo(R);QS=R.sp?QSS:QSN;
   const Q={wet:R.qw[0],seg:1,t:QS[1].t,run:true,over:false,red:0,ev:[],best:[9e9,9e9,9e9],pb:9e9,
     cars:R.cars.map(c=>({i:c.i,mine:c.mine,base:TRACK.q+c.quali,q:0,st:'box',tt:0,tn:0,ty:'S',S:R.sp?2:5,U:0,risk:'norm',best:9e9,times:[null,9e9,9e9,9e9],sec:null,secs:null,pbs:[9e9,9e9,9e9],runs:0,out:0,wreck:false,go:[],note:''})),order:[]};
   qPlan(R,Q);qRank(Q);return Q}
@@ -938,7 +1008,7 @@ function qLap(R,Q,c){ // 決定這一圈
   const d=DRIVERS[c.i],k=RISK[c.risk],S=QS[Q.seg],prog=1-Math.max(0,Q.t)/S.t,busy=Q.cars.filter(x=>x!==c&&(x.st==='out'||x.st==='in')).length;
   let t=(Q.wet>0?9*Q.wet+wetLoss(QT[c.ty].c,Q.wet)+(86-d.wet)*.04*Math.min(1,Q.wet*2):0)+c.base-(Q.seg-1)*.32-.5*prog+QT[c.ty].d+k.d+gauss()*k.sd*(1+(90-d.st)*.012);c.note='';c.del=false;c.boom=false;
   if(busy>5&&rnd()<busy*.018){const x=.12+rnd()*.4;t+=x;c.note='塞車'}
-  const e=k.err*(1+(90-d.st)*.03)*(1+Q.wet*1.5);
+  const e=k.err*(1+(90-d.st)*.03)*(1+Q.wet*1.5)*(R.cars[c.i].em||1);
   if(rnd()<e){const x=rnd();if(x<.09&&c.risk!=='safe'){c.boom=true;c.note='撞車'}else if(x<.5){c.del=true;c.note='超出賽道，成績刪除'}else{t+=.35+rnd()*1.3;c.note='失誤'}}
   const a=.285+gauss()*.0012,b=.41+gauss()*.0012;c.cs=[t*a,t*b,t*(1-a-b)];c.tn=t;c.tt=0;c.sec=[0,0,0];c.si=0;c.boomAt=.2+rnd()*.7}
 function qStep(R,Q,dt,auto){
@@ -967,7 +1037,7 @@ function qStep(R,Q,dt,auto){
     if(K)o.filter(c=>!c.out).forEach(c=>{if(c.pos>K)c.out=Q.seg});E('end',{seg:Q.seg});if(!K){Q.over=true;qApply(R,Q)}}
 }
 function qNext(R,Q){Q.seg++;Q.t=QS[Q.seg].t;Q.run=true;Q.red=0;for(const c of Q.cars)if(c.out)c.st='box';qPlan(R,Q);for(const c of Q.cars)c.wreck&&!c.out&&(c.go=[-1,-1]);qRank(Q)}
-function qApply(R,Q){Q.order.forEach((c,i)=>{const r=R.cars[c.i];r.grid=r.pos=i+1;r.qt=c.times[c.out||3]<9e8?c.times[c.out||3]:0;r.qs=c.out||3});R.order=Q.order.map(c=>c.i)}
+function qApply(R,Q){Q.order.forEach((c,i)=>{const r=R.cars[c.i];r.grid=r.pos=i+1;r.qt=c.times[c.out||3]<9e8?c.times[c.out||3]:0;r.qs=c.out||3;r.sets.S=[...Array(c.S).fill(0),...Array(Math.min(4,c.U)).fill(2)]});R.order=Q.order.map(c=>c.i)}
 function qAuto(R,Q){let n=0;while(!Q.over&&n++<20000){if(!Q.run)qNext(R,Q);qStep(R,Q,1,true)}}
 // ===== 場外事件題庫 =====
 // 一則：[代號, 類別, 語氣 s寫實/l帶梗, 標題, 內文, [選項…], 出現條件?]
@@ -2310,7 +2380,7 @@ function worldInit(){return Object.fromEntries(TEAM0.map(t=>[t.id,{a:t.aero,c:t.
 function eoOf(S,t){const c=S&&S.ec&&S.ec[t.id];if(!c)return undefined;const nw=c.since===S.y?Math.max(.03,(c.own?.16:.25)*(1-Math.min(1,(S.r||0)/22*(.75+c.loy/200)))):0;return(c.own?c.built?Math.max(0,.2-.05*(S.y-c.since)):0:t.id==='fy'&&c.n==='紅日'?0:c.lock?.18:.28)+nw}
 // 引擎帳：客戶付鎖定的費用，製造商付開發營運費，賣給客戶能賺回三成
 const feeOf=S=>S.ec?S.ec[S.team].fee:engFee(S.team),sellOf=S=>{if(!S.ec)return 0;const c=S.ec[S.team];if(!c.own)return 0;return Math.round(Object.entries(S.ec).filter(([t,x])=>t!==S.team&&x.n===c.n).reduce((a,[,x])=>a+x.fee,0)*.3)};
-function applyW(S){regW(S);for(const t of TEAMS){const o=t0Of(t.id),w=S&&S.w&&S.w[t.id];t.aero=(w?w.a:o.aero)+(lpV(S,t.id)||0);t.chassis=w?w.c:o.chassis;t.pit=w?w.p:o.pit;t.base=w?w.b:o.base;t.strat=o.strat;t.engine=engOf(S,t.id);t.eo=eoOf(S,t);if(S&&S.co&&t.id===S.team){t.strat=clamp(o.strat+sfD(S,'st')+(S.dl&&S.dl.st||0),40,98);t.pit=clamp(t.pit+sfD(S,'pt')*.7,40,99)}}applyEn(S);applyGrid(S)}
+function applyW(S){regW(S);for(const t of TEAMS){const o=t0Of(t.id),w=S&&S.w&&S.w[t.id];t.aero=(w?w.a:o.aero)+(lpV(S,t.id)||0);t.chassis=w?w.c:o.chassis;t.pit=w?w.p:o.pit;t.base=w?w.b:o.base;t.strat=o.strat;t.engine=engOf(S,t.id);t.eo=eoOf(S,t);if(S&&S.co&&t.id===S.team){t.strat=clamp(o.strat+sfD(S,'st')+(S.dl&&S.dl.st||0),40,98);t.pit=clamp(t.pit+sfD(S,'pt')*.7,40,99)}}applyEn(S);applyGrid(S);applyRel(S)}
 const salary=d=>Math.round((300+Math.max(0,(d.q+d.r)/2-74)**2*9)/10)*10;
 const prizeOf=rk=>9000-(rk-1)*600,ownerOf=(id,B)=>Math.round(t0Of(id).money*90*(.92+(B??60)/750)),engFee=id=>{const t=t0Of(id);return t.name===t.engine?2600:id==='xn'?1700:id==='fy'?1500:2000};
 const LAST0={mg:1,sm:2,ym:4,dn:3,xn:6,fl:10,jx:8,sh:9,wl:5,fy:7,rw:11}; // 2025 年名次
@@ -2329,16 +2399,17 @@ function offers(S){const q=spQ(S.co.last,S.mt.F)+(fanAv(S)-62)*.004,pool=[...BRA
   S.co.of=SLOT.map((s,i)=>S.co.sp[i]?null:[0,1,2].map(k=>{const v=s[1]*q*(.92+rnd()*.16),b=pool.pop(),yr=1+Math.floor(rnd()*3);
     return k===0?{b,k,amt:r(v),yr,t:'固定金額，沒有額外條件'}:k===1?(ex<=4?{b,k,amt:r(v*.62),yr,on:'pod',bn:r(v*.034),t:'每次有車手站上頒獎台'}:{b,k,amt:r(v*.62),yr,on:'pts',bn:r(v*(ex<=7?.045:.075)),t:'每次拿到積分'}):{b,k,amt:r(v*1.28),yr,on:'fan',f:-1.2,t:'活動很多：車迷每站 −1，車手信任每 3 站 −1'}}))}
 // s＝投入程度 0–4，b＝大膽設計
-const estG=(S,k,s,b)=>{const P=PARTS[k],v=INV[s],f=facOf(S),t=S.w[S.team],dn=.8**(S.co.n[k]||0),q=v**.7*(b?1.5:1),e=1.1*q*(1+(f[0]-3)*(AERO(k)?.07:.02)+(AERO(k)?sfD(S,'ae')*.008:0))*dn,ct=s=>.2+(100-s)/37.5;return{a:P[3]*e*ct(t.a),c:P[4]*e*ct(t.c),r:P[5]*q*dn,risk:clamp(.16+P[6]+(b?.2:0)-(v-1)*.08-(f[0]-3)*.03-sfD(S,'td')*.004-(Object.values(S.pp).some(p=>p.t===S.team&&p.ro==='r')?.02:0),.03,.6),cost:Math.round((AERO(k)?170+160*v:340*v)*P[7]/10)*10,wk:Math.max(2,[2,2,3,4,5][s]+(k==='nx'?1:0)-(f[1]>=5?1:0)),h:AERO(k)?HRS[s]:0}};
+const estG=(S,k,s,b)=>{const P=PARTS[k],v=INV[s],f=facOf(S),t=S.w[S.team],dn=.8**(S.co.n[k]||0),q=v**.7*(b?1.5:1),e=1.1*q*(1+(f[0]-3)*(AERO(k)?.07:.02)+(AERO(k)?sfD(S,'ae')*.008:0))*dn,ct=s=>.2+(100-s)/37.5;return{a:P[3]*e*ct(t.a),c:P[4]*e*ct(t.c),r:P[5]*q*dn,risk:clamp(.16+P[6]+(b?.2:0)-(v-1)*.08-(f[0]-3)*.03-sfD(S,'td')*.004-(Object.values(S.pp).some(p=>p.t===S.team&&p.ro==='r')?.02:0)-(senior(S)?.02:0),.03,.6),cost:Math.round((AERO(k)?170+160*v:340*v)*P[7]/10)*10,wk:Math.max(2,[2,2,3,4,5][s]+(k==='nx'?1:0)-(f[1]>=5?1:0)),h:AERO(k)?HRS[s]:0}};
 const ptS=(a,c)=>(a*.0286+c*.0266)*BAL; // 點數換算成一般賽道每圈秒數
 const rdWhy=(S,k,s,b)=>{const g=estG(S,k,s,b),co=S.co;return co.pj.some(p=>p.k===k)?'這個部位正在開發':co.pj.length>=slots(S)?'工廠人手已滿':co.h<g.h?'風洞時數不夠':co.rdc+g.cost>RDCAP?'超過研發預算上限':S.mt.$<g.cost?'資金不足':''};
 function rdStart(S,k,s,b){if(rdWhy(S,k,s,b))return false;const g=estG(S,k,s,b),co=S.co;S.mt.$-=g.cost;co.rdc+=g.cost;co.led.rd=(co.led.rd||0)-g.cost;co.h-=g.h;co.pj.push({k,s,b:b?1:0,left:g.wk,all:g.wk});return true}
 // 技術總監代管：先用風洞時數，再做機械項目，手上留一點錢；季末改做明年新車
-function rdAuto(S){const co=S.co;let n=0;while(n++<5&&co.pj.length<slots(S)){const late=S.r>=17,K=(late?['nx']:['fl','su','fw','wt','sp','re','nx']).filter(k=>!co.pj.some(p=>p.k===k)&&(co.h>=50||!AERO(k))).sort((a,b)=>(co.n[a]||0)-(co.n[b]||0));if(!K.length||S.mt.$<estG(S,K[0],2,0).cost+400||!rdStart(S,K[0],2,0))break}
+function rdAuto(S){const co=S.co;let n=0,go=1;while(go&&n++<8&&co.pj.length<slots(S)){go=0;const by=(a,b)=>(co.n[a]||0)-(co.n[b]||0),all=['fl','su','fw','wt','sp','re'].sort(by),K=S.r>=19?['nx']:S.r>=17?['nx',...all]:[...all,'nx'];
+    for(const k of K){for(const s of[2,1])if(S.mt.$>=estG(S,k,s,0).cost+300&&rdStart(S,k,s,0)){go=1;break}if(go)break}}
   const m=enMine(S);if(m&&S.r>=15&&!(co.en2||[]).length&&S.mt.$>1500)co.en2=['p']}
 // 項目完成：成功、打折或失敗
 function rdDone(S,p){const co=S.co,g=estG(S,p.k,p.s,p.b),P=PARTS[p.k],t=S.w[S.team],z=rnd();let m;const iv=INV[p.s]**.7;co.n[p.k]=(co.n[p.k]||0)+iv;
-  if(z<g.risk){const bad=p.b&&rnd()<.35;m=bad?-.3:0;if(!bad&&p.k!=='nx')co.n[p.k]-=iv/2}else m=.75+rnd()*.5;const lk=S.adv&&S.adv.job==='rd'?1.08:1,a=g.a*m*lk,c=g.c*m*lk;
+  if(z<g.risk-(p.ts||0)){const bad=p.b&&rnd()<.35;m=bad?-.3:0;if(!bad&&p.k!=='nx')co.n[p.k]-=iv/2}else m=.75+rnd()*.5;const lk=S.adv&&S.adv.job==='rd'?1.08:1,a=g.a*m*lk,c=g.c*m*lk;
   if(p.k==='nx'){co.nx[0]+=a;co.nx[1]+=c}else{t.a=clamp(t.a+a,40,98);t.c=clamp(t.c+c,40,98)}if(m>0)co.rel=clamp(co.rel+g.r*m,-20,45);
   const s=ptS(a,c),nm=P[0];co.news.push({e:P[1],ok:m>0,t:p.k==='nx'?(m>0?`明年新車有進展，預估每圈快 ${s.toFixed(3)} 秒`:'明年新車的這個方向行不通，得重來'):p.k==='re'?(m>0?`可靠度改善完成，故障機率下降約 ${Math.round(g.r*m)}%`:'可靠度測試沒有找到問題的根源'):m>0?`新${nm}裝車，每圈快 ${s.toFixed(3)} 秒${m>1.1?'，比預期還好':''}`:m<0?`新${nm}裝車後反而慢了 ${(-s).toFixed(3)} 秒，數據對不上`:`新${nm}上賽道後沒有效果，退回舊版`})}
 // 每站結束：收支、研發進度、贊助條件
@@ -2357,7 +2428,7 @@ function worldNext(S,old,rk){const w=S.w,me=old.team,co=old.co;
 const sweep=v=>v>1500?Math.round((v-1500)*.6):0;
 // 其他隊也在進步：玩家的車每季會慢慢被追近，去年名次越好追得越兇
 const chase=S=>.045+(11-S.co.last)*.009+(S.co.last<=2?.055:0);
-function coNext(S,old,rk,msg){const co=old.co,last=rk[old.team],sw=sweep(S.mt.$);if(sw){S.mt.$-=sw;S.mt.B=clamp(S.mt.B+3,0,100);msg.push({e:'💼',ok:1,t:`上季結餘很漂亮，老闆收回 ${sw.toLocaleString()} 萬，並且對你更滿意`})}S.co={...co,last,h:hrsOf(last),hf:0,rdc:0,eu:null,en2:[],pj:[],n:{},rel:co.rel*.5,nx:[0,0],bd:co.bd&&co.bd.y>S.y?co.bd:null,sp:co.sp.map(s=>s&&s.yr>1?{...s,yr:s.yr-1}:null),led:{},news:msg};offers(S);if(S.co.auto)coAutoSp(S)}
+function coNext(S,old,rk,msg){const co=old.co,last=rk[old.team],sw=sweep(S.mt.$);if(sw){S.mt.$-=sw;S.mt.B=clamp(S.mt.B+3,0,100);msg.push({e:'💼',ok:1,t:`上季結餘很漂亮，老闆收回 ${sw.toLocaleString()} 萬，並且對你更滿意`})}S.co={...co,last,h:hrsOf(last),hf:0,rdc:0,eu:null,en2:[],pj:[],n:{},rel:co.rel*.5,nx:[0,0],bd:co.bd&&co.bd.y>S.y?co.bd:null,sp:co.sp.map(s=>s&&s.yr>1?{...s,yr:s.yr-1}:null),led:{},news:msg};offers(S);if(S.co.auto){coAutoSp(S);rdAuto(S)}}
 function coAutoSp(S){S.co.of?.forEach((o,i)=>{if(o&&!S.co.sp[i]){S.co.sp[i]=o[0];S.co.of[i]=null}})}
 // 老闆的期望：一半看去年期望，一半看去年成績；豪門不會低於前四
 const expNext=(id,e,r)=>clamp(Math.round((e+r)/2-.2),1,['sm','ym','dn','mg'].includes(id)?4:11);
@@ -2365,23 +2436,27 @@ const expNext=(id,e,r)=>clamp(Math.round((e+r)/2-.2),1,['sm','ym','dn','mg'].inc
 const STAR={
  sm:{td:['說書人','技術講解比比賽還精彩，影迷會等他開口',94],ae:['歐老爹','銀色王朝的車，多半是他畫的',89],st:['等一下','姓氏就叫等一下，進站卻從來不等','','f'],pt:['草原叔','管進站管了二十幾年，車庫裡沒人敢遲到','']},
  ym:{td:['沙拉','從銀色車隊跳來的底盤專家，最懂輪胎',89],ae:['通地哥','天天住在風洞裡',87],st:['確認哥','口頭禪：「我們正在確認。」',''],pt:['約老','從裝配工一路做到總監','']},
- dn:{td:['瓦學長','生物力學博士，討厭開會，喜歡快車',92],ae:['巴寶','接下鬼才留下的空力部門',91],st:['漢娜姐','巴西那次大膽進站，全世界都記得她','','f'],pt:['都知道','規則書倒背如流，裁判看到他就頭痛','']},
- mg:{td:['廟公','名字就是一座廟，專管賽車性能',91],ae:['普羅哥','鬼才的大弟子，空力圖紙堆成山',95],st:['奧利哥','每天被問：兩位車手到底公不公平',''],pt:['寇叔','從大牛挖來的，挖了一年多才到','']},
- xn:{td:['法老','從大牛出走，繞了一圈又回來',82],ae:['卡特蘭','安靜的副手，圖畫得比話多',80],st:['高斯','數學家的名字，做事也像',''],pt:['馬可佩','法恩扎老員工，義大利文罵人最快','']},
- fl:{td:['桑切絲','紅色和橘色車隊都待過，這次自己當家',83],ae:['米吉','每 0.01 秒都要跟人爭到底',79],st:['伊森','名字很像特務，任務是猜對輪胎',''],pt:['綠林哥','當過冰人的賽道工程師','']},
- jx:{td:['佐多','從義大利來，預算少也能變出東西',79],ae:['帕格尼尼','名字像小提琴家，前翼調得也很細',77],st:['卡琳姐','從小牛挖來的策略好手','','f'],pt:['馬克杯','永遠拿著一杯茶看進站','']},
+ dn:{td:['瓦學長','生物力學博士，討厭開會，喜歡快車',92],ae:['寶叔','接下鬼才留下的空力部門',91],st:['漢娜姐','巴西那次大膽進站，全世界都記得她','','f'],pt:['都知道','規則書倒背如流，裁判看到他就頭痛','']},
+ mg:{td:['廟公','名字就是一座廟，專管賽車性能',91],ae:['大弟子','跟在鬼才身邊學了十幾年，空力圖紙堆成山',95],st:['奧利哥','每天被問：兩位車手到底公不公平',''],pt:['寇叔','從大牛挖來的，挖了一年多才到','']},
+ xn:{td:['法老','從大牛出走，繞了一圈又回來',82],ae:['貓蘭哥','安靜的副手，圖畫得比話多',80],st:['數學哥','什麼都先列成方程式再說',''],pt:['馬可罵','法恩扎老員工，義大利文罵人最快','']},
+ fl:{td:['桑桑哥','紅色和橘色車隊都待過，這次自己當家',83],ae:['米粒哥','每 0.01 秒都要跟人爭到底',79],st:['特務哥','每站的任務，都是猜對輪胎',''],pt:['綠林哥','當過冰人的賽道工程師','']},
+ jx:{td:['佐料哥','從義大利來，預算少也能變出東西',79],ae:['小提琴','調前翼像在調琴弦，差一點都不行',77],st:['卡琳姐','從小牛挖來的策略好手','','f'],pt:['馬克杯','永遠拿著一杯茶看進站','']},
  sh:{td:['鑰匙哥','待過半個圍場，每支車隊的門都開過',84],ae:['鹽巴哥','什麼都要再加一點下壓力',80],st:['輪子哥','口袋裡隨時有 A 到 F 計畫',''],pt:['小李哥','暖胎圈撞壞的車，他在發車格修好過','']},
- wl:{td:['薯條哥','兩支冠軍車隊的老臣，說話像在喝下午茶',88],ae:['肯揚','專門幫直線減阻力',81],st:['弗羅倫','名字像城市，算起輪胎不浪漫',''],pt:['紅叔','車隊經理，鬍子和資歷一樣長','']},
+ wl:{td:['薯條哥','兩支冠軍車隊的老臣，說話像在喝下午茶',88],ae:['小羊哥','專門幫直線減阻力',81],st:['翡冷翠','名字像花都，算起輪胎一點也不浪漫',''],pt:['紅叔','車隊經理，鬍子和資歷一樣長','']},
  fy:{td:['紐鬼才','拿著筆記本在發車格看別人的車，冠軍車畫了一整排',97],ae:['布丁','名字很甜，風洞報告很酸',87],st:['大廳哥','會議開在大廳，結論也在大廳',''],pt:['安迪叔','從車隊第一天就在，換了五個隊名都沒走','']},
- rw:{td:['起司哥','老雷諾的冠軍班底，新車隊從零開始',79],ae:['湯姆林','待過的車隊名單比簡歷還長',76],st:['席老','退休好幾次，每次都被叫回來',''],pt:['可羅拉','穩定、耐用、從不拋錨','']}};
+ rw:{td:['起司哥','老雷諾的冠軍班底，新車隊從零開始',79],ae:['湯姆貓','待過的車隊名單比簡歷還長',76],st:['席老','退休好幾次，每次都被叫回來',''],pt:['可羅拉','穩定、耐用、從不拋錨','']}};
 // 賽道工程師跟著車手走
-const RENG={'太子':['波諾','帶過兩位七冠王，聲音一出來車手就安心',95],'皇帝':['杜大力','話不多，每句都有用',85],'摩納哥王子':['包子','從實習生做到王子的工程師',86],'老漢':['米格','春天才上任，還在學他的語氣',79],'潘子':['GP哥','全圍場最敢回嘴的工程師，兩人像老夫老妻',96],'哈甲':['胡迪','帶過三位車手，都坐在最難坐的那張椅子',80],'牛奶仔':['威爾叔','一起從新人走到冠軍',91],'陳皮':['划船哥','奧運划船銀牌，壓力再大也不急',89],'超商':['伊里亞','希臘人，以前是做輪胎的',77],'林北':['吹笛手','名字來自吹笛人的城市，專門帶新人',80],'瓦斯':['口袋哥','在匈牙利帶人贏過一場冷門冠軍',84],'可樂瓶':['巴洛克','贏過利曼，現在負責讓他冷靜',78],'松鼠':['勞拉姐','F1 第一位女性正賽工程師，墨爾本有個彎用她命名',82,'f'],'熊男':['野兔哥','北愛爾蘭口音，語速比車快',80],'豪肯伯':['派翠克','美國人，牛津畢業，等到他第一座獎盃',82],'嘎比':['荷西','西班牙人，喊加油特別大聲',79],'卡肉':['加湯哥','法國人，跟他一樣愛討論策略',82],'阿邦':['你會贏','名字唸起來就是一句加油',83],'頭哥':['巫師','名字只差一個字母就是巫師',80],'少爺':['加農砲','美國人，從耐力賽一路打到 F1',79],'國防部長':['帕斯塔','他第一座冠軍，就是這位在耳機裡喊的',82],'單車哥':['霍華哥','在同一座工廠待了快十六年才跳槽',80]};
-const FREE={td:[['艾略特','從空力主任一路做到技術長，現在想換個地方',86],['老布朗','退休去釣魚了，電話還是會接',93]],ae:[['啤酒哥','名字裡就有啤酒，風洞經驗二十年',78],['維利','每次新規則都說自己早就想到了',74]],st:[['露絲姐','策略做得好，電視講評更有名','','f'],['馬丁叔','寫過第一代策略模擬程式','']],pt:[['小麥叔','帶出過最快換胎紀錄，剛離開上一份工作',''],['節拍哥','在同一支車隊待了三十年，進站像打節拍','']],re:[['里奇','帶過兩位冠軍，最近剛離開紅色車隊',82],['微笑哥','無線電金句王，現在是電視名嘴',81]]};
+const RENG={'太子':['波諾','帶過兩位七冠王，聲音一出來車手就安心',95],'皇帝':['杜大力','話不多，每句都有用',85],'摩納哥王子':['包子','從實習生做到王子的工程師',86],'老漢':['新耳機','春天才上任，還在學他的語氣',79],'潘子':['GP哥','全圍場最敢回嘴的工程師，兩人像老夫老妻',96],'哈甲':['牛仔哥','帶過三位車手，都坐在最難坐的那張椅子',80],'牛奶仔':['威爾叔','一起從新人走到冠軍',91],'陳皮':['划船哥','奧運划船銀牌，壓力再大也不急',89],'超商':['輪胎神','希臘人，以前是做輪胎的',77],'林北':['吹笛手','名字來自吹笛人的城市，專門帶新人',80],'瓦斯':['口袋哥','在匈牙利帶人贏過一場冷門冠軍',84],'可樂瓶':['巴洛克','贏過利曼，現在負責讓他冷靜',78],'松鼠':['勞拉姐','F1 第一位女性正賽工程師，墨爾本有個彎用她命名',82,'f'],'熊男':['野兔哥','北愛爾蘭口音，語速比車快',80],'豪肯伯':['牛津哥','美國人，牛津畢業，等到他第一座獎盃',82],'嘎比':['加油哥','西班牙人，喊加油特別大聲',79],'卡肉':['加湯哥','法國人，跟他一樣愛討論策略',82],'阿邦':['你會贏','名字唸起來就是一句加油',83],'頭哥':['巫師','名字只差一個字母就是巫師',80],'少爺':['加農砲','美國人，從耐力賽一路打到 F1',79],'國防部長':['帕斯塔','他第一座冠軍，就是這位在耳機裡喊的',82],'單車哥':['霍華哥','在同一座工廠待了快十六年才跳槽',80]};
+const FREE={td:[['詩人哥','從空力主任一路做到技術長，現在想換個地方',86],['老布朗','退休去釣魚了，電話還是會接',93]],ae:[['啤酒哥','名字裡就有啤酒，風洞經驗二十年',78],['早知道','每次新規則出來，都說自己早就想到了',74]],st:[['露絲姐','策略做得好，電視講評更有名','','f'],['馬丁叔','寫過第一代策略模擬程式','']],pt:[['小麥叔','帶出過最快換胎紀錄，剛離開上一份工作',''],['節拍哥','在同一支車隊待了三十年，進站像打節拍','']],re:[['雙冠叔','帶過兩位冠軍，最近剛離開紅色車隊',82],['微笑哥','無線電金句王，現在是電視名嘴',81]]};
 const PINFO={};for(const T of Object.values(STAR))for(const x of Object.values(T))PINFO[x[0]]=x;for(const x of Object.values(RENG))PINFO[x[0]]=x;for(const L of Object.values(FREE))for(const x of L)PINFO[x[0]]=x;
 const her=n=>PINFO[n]&&PINFO[n][3]==='f',sheTxt=(n,t)=>her(n)?t.replace(/(?<!其)他(?!們)/g,'她'):t;
 // 各隊領隊：玩家接手哪一隊，就取代哪一位
-const BOSS={sm:'托托',ym:'瓦叔',dn:'麥基',mg:'史特拉',xn:'派曼',fl:'布老大',jx:'小松哥',sh:'比諾托',wl:'母音哥',fy:'大老爺',rw:'撈登'};
-const PAGE={'紐鬼才':68,'老布朗':72,'薯條哥':62,'說書人':58,'席老':73,'鑰匙哥':54,'普羅哥':57,'波諾':51,'GP哥':46,'草原叔':61,'安迪叔':56,'划船哥':48,'綠林哥':49,'小麥叔':59,'節拍哥':60,'微笑哥':53,'漢娜姐':41,'廟公':50};
+const BOSS={sm:'托托',ym:'瓦叔',dn:'麥老師',mg:'星星哥',xn:'老派哥',fl:'布老大',jx:'小松哥',sh:'黑框叔',wl:'母音哥',fy:'大老爺',rw:'撈登'};
+const PAGE={'紐鬼才':68,'老布朗':72,'薯條哥':62,'說書人':58,'席老':73,'鑰匙哥':54,'大弟子':57,'波諾':51,'GP哥':46,'草原叔':61,'安迪叔':56,'划船哥':48,'綠林哥':49,'小麥叔':59,'節拍哥':60,'微笑哥':53,'漢娜姐':41,'廟公':50};
+
+// 1.0.2 改過的暱稱：舊存檔載入時一起換
+const RENM={"史特拉":"星星哥","派曼":"老派哥","麥基":"麥老師","比諾托":"黑框叔","卡特蘭":"貓蘭哥","桑切絲":"桑桑哥","佐多":"佐料哥","肯揚":"小羊哥","艾略特":"詩人哥","伊森":"特務哥","湯姆林":"湯姆貓","馬可佩":"馬可罵","米吉":"米粒哥","弗羅倫":"翡冷翠","維利":"早知道","里奇":"雙冠叔","米格":"新耳機","派翠克":"牛津哥","荷西":"加油哥","伊里亞":"輪胎神","帕格尼尼":"小提琴","高斯":"數學哥","胡迪":"牛仔哥","巴寶":"寶叔","普羅哥":"大弟子"};
+function nameFix(S){if(S.nm2||!S.sf)return 0;S.nm2=1;const f=n=>RENM[n]||n;for(const T of Object.values(S.sf))for(const x of Object.values(T))x.n=f(x.n);for(const x of S.sff||[])x.n=f(x.n);if(S.mk){for(const L of[S.mk.cs,S.mk.sg,S.mk.go])for(const x of L||[])if(x&&x.n)x.n=f(x.n);if(S.mk.let)for(const k in RENM)if(S.mk.let[k]!=null){S.mk.let[RENM[k]]=S.mk.let[k];delete S.mk.let[k]}}return 1}
 // ===== 車手與人員市場（規則與對話，不碰畫面）=====
 // S.pp＝所有車手 {名字:{...能力, t 車隊, ro 'd'正式/'r'儲備/''自由, y 合約到哪一年, sal, ag 經紀人, ty2 在意什麼, nt/ny/nsal/nro 已談好的下一季}}
 // S.gd＝目前 22 個席位的名字（順序同 TEAMS×2）；S.sf＝{車隊:{職位:人}}，S.sff＝沒有工作的人員
@@ -2424,6 +2499,27 @@ function sfFix(S){if(!S.sf||S.sf[TEAM0[0].id].r2)return 0;const used=new Set([..
 const sf0Of=S=>Object.fromEntries(SFK.map(k=>[k,S.sf[S.team][k].v])),sfPay=S=>Object.values(S.sf[S.team]).reduce((a,x)=>a+x.sal,0);
 // ---- 偏好值 ----
 const teamRk=(S,t)=>S.rkN&&S.rkN[t]||LAST0[t];
+// ---- 車手的身價與底線：有實績的車手會挑車隊 ----
+// 2026 開季時的生涯勝場；之後每季累加到 p.wn，冠軍次數在 p.ch
+const WN0={老漢:105,潘子:70,頭哥:32,牛奶仔:11,陳皮:9,摩納哥王子:8,皇帝:5,太子:5,單車哥:10,國防部長:6,卡肉:4,瓦斯:1,可樂瓶:0},wnOf=p=>p.wn??WN0[p.n]??0;
+// 3 頂級、2 強手、1 一般、0 新人與老將
+const tierOf=p=>{const a=avg(p);return a>=92||a>=88&&wnOf(p)>=5?3:a>=88?2:a>=84&&p.age>21?1:0};
+// 車隊現在的地位：去年名次和今年積分榜各一半。0 前段、1 中段、2 後段
+function nowRk(S,t){const l=teamRk(S,t),g=S.log&&S.log[S.r-1];if(!g||!g.tp||S.r<6)return l;const i=TEAM0.findIndex(x=>x.id===t);return(l+1+g.tp.filter(v=>v>g.tp[i]).length)/2}
+const clsOf=(S,t)=>{const r=nowRk(S,t);return r<=4.5?0:r<=7.5?1:2};
+const ACP=[[1,1,1,1],[1,1,.15,.02],[1,.3,.03,.002]];
+// 願意加盟的機率和最主要的理由。seat＝強隊已經沒有位子
+function accP(S,p,t,seat){const k=tierOf(p),c=clsOf(S,t),from=p.t||p.lt||'';if(from===t)return[1,''];if(t==='xn'&&(k>=2||wnOf(p)>0&&p.age>23)&&from!=='dn')return[0,''];let v=ACP[c][k],w='';if(c===0||v>=1)return[1,''];const M=[];
+  if(wishOf(p)===t)M.push([5,'wish']);if(natFit(p,t)>=1)M.push([2,'nat']);if(p.age>=38)M.push([8,'age']);else if(p.age>=32&&k===2)M.push([4,'age']);if(teamRk(S,t)-nowRk(S,t)>=1.4)M.push([2.5,'up']);if(seat)M.push([k===3?12:6,'seat']);
+  for(const x of M)v*=x[0];if(M.length)w=M.sort((a,b)=>b[0]-a[0])[0][1];return[Math.min(v,k===3&&c===2?.06:.6),w]}
+// 每位車手對每支車隊，一年只決定一次，不會每站重抽
+function acc(S,p,t,seat){const A=S.mk.ac??={},id=p.n+'|'+t+(seat?'|s':'');if(A[id]==null){const[v,w]=accP(S,p,t,seat);A[id]=rnd()<v?1:0;if(A[id]&&tierOf(p)>=2&&clsOf(S,t))(S.mk.why??={})[p.n+'|'+t]=w||'odd'}return A[id]}
+// 玩家挖角時的扣分：車隊地位配不上他的身價
+function tierGap(S,p){const k=tierOf(p),t=S.team;if(p.t===t)return 0;if(t==='xn'&&k>=2&&p.t!=='dn')return-55;const v=[[0,0,0,0],[0,0,-14,-32],[0,-8,-34,-62]][clsOf(S,t)][k];return Math.round(v*(wishOf(p)===t||p.age>=38?.5:1)*(p.t?1:.7))}
+// 第 9 站後，各隊先跟自己的主力談續約
+// 震撼轉會：大約二三十年一次，頂級車手選了一支沒人想到的車隊
+function shockMove(S){if(rnd()>.05)return;const D=Object.values(S.pp).filter(p=>p.ro==='d'&&p.t!==S.team&&p.y<=S.y&&!p.nt&&!p.out&&p.age<38&&tierOf(p)===3),L=[];for(const p of D)for(const t of TEAM0)if(t.id!==S.team&&t.id!==p.t&&t.id!=='xn'&&clsOf(S,t.id)&&seatsNext(S,t.id)<2&&!(REL[p.n]&&REL[p.n][3].includes(t.id))){const w=accP(S,p,t.id)[1];L.push([p,t.id,w||'odd',(w?3:1)*(clsOf(S,t.id)===1?2:1)])}if(!L.length)return;let z=rnd()*L.reduce((a,x)=>a+x[3],0);const x=L.find(x=>(z-=x[3])<=0)||L[0];(S.mk.why??={})[x[0].n+'|'+x[1]]=x[2];aiSign(S,x[0],x[1])}
+function keepRound(S){shockMove(S);const ord=Object.values(S.pp).filter(x=>x.ro==='d').sort((a,b)=>avg(b)-avg(a));for(const p of ord){const t=p.t;if(t===S.team||p.y>S.y||p.nt||p.out)continue;const k=tierOf(p),c=clsOf(S,t),want=Math.ceil((ord.indexOf(p)+1)/2),R=REL[p.n]||[[],[],[],[]];let v=c===0?(k===3?.78:k===2?.55:.2):c===1?[.2,.25,.25,.2][k]:[.2,.2,.2,.15][k];if(want>nowRk(S,t)+3)v*=.35;if(R[3].includes(t))v*=.6;if(nowRk(S,t)-teamRk(S,t)>=2)v*=.7;if(wishOf(p)===t)v=Math.min(.97,v*1.2);if(p.age>=40)v*=.6;if(rnd()<v)aiSign(S,p,t)}}
 function mates(S,rep){ // 下一季會同隊的車手
   const p=Object.values(S.pp),stay=p.filter(x=>x.nt?x.nt===S.team&&x.nro==='d':x.t===S.team&&x.ro==='d'&&(x.y>S.y||x.n!==rep));return stay.filter(x=>x.n!==rep).map(x=>x.n)}
 function satis(S,p){if(p.ro!=='d')return p.ro==='r'?24:15;const L=Object.values(S.pp).filter(x=>x.ro==='d').sort((a,b)=>avg(b)-avg(a)),want=Math.ceil((L.indexOf(p)+1)/2),d=teamRk(S,p.t)-want,m=L.find(x=>x.t===p.t&&x!==p),pt=n=>S.d[n]?.p||0;let v=62-d*5;if(m&&S.r>=6&&pt(m.n)>20&&pt(p.n)<pt(m.n)*.55)v-=14;if(m&&REL[p.n]&&REL[p.n][1].includes(m.n))v-=9;return clamp(v,5,95)}
@@ -2435,7 +2531,7 @@ function interest(S,p,rep){const me=S.team,F=[],add=(t,v)=>{if(Math.abs(v)>=1)F.
     if(p.ro==='r')add('他等一個正式席位很久了',24);else if(!p.ro)add('他目前沒有車隊',26);else add(s<48?'他在現在的車隊並不開心':'他對現在的車隊算滿意',(52-s)*.55);
     if(p.ro==='d'&&p.y>S.y)add('他還有合約在身',-6*(p.y-S.y))}
   for(const n of M){if(R[0].includes(n))add(`${n}是他的好朋友`,13);if(R[1].includes(n)||REL[n]&&REL[n][1].includes(p.n))add(`他不想和${n}同隊`,-34)}
-  if(R[2].includes(me))add('他對你們有舊情',16);if(R[3].includes(me)||(p.hx||[]).includes(me))add((p.hx||[]).includes(me)?'你們在合約走完前換掉過他':'他和你們有舊怨',-20);homeAdd(S,p,add);add('車迷氣氛',(S.mt.F-50)*.12);if(p.ag!=null)add('你和經紀人的交情',(S.mk.ag[p.ag]-50)*.25);
+  if(R[2].includes(me))add('他對你們有舊情',16);if(R[3].includes(me)||(p.hx||[]).includes(me))add((p.hx||[]).includes(me)?'你們在合約走完前換掉過他':'他和你們有舊怨',-20);{const g=tierGap(S,p);if(g)add(S.team==='xn'&&tierOf(p)>=2?'他不想待在二隊':tierOf(p)===3?'他只考慮能爭冠的車隊':'他想去更前面的車隊',g)}homeAdd(S,p,add);add('車迷氣氛',(S.mt.F-50)*.12);if(p.ag!=null)add('你和經紀人的交情',(S.mk.ag[p.ag]-50)*.25);
   return[Math.round(clamp(50+F.reduce((a,x)=>a+x[1],0),2,98)),F.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))]}
 function sfInterest(S,x){const F=[],add=(t,v)=>{if(Math.abs(v)>=1)F.push([t,Math.round(v)])};if(x.t===S.team){add('已經熟悉這裡',18)}else if(!x.t)add('他正在找工作',26);else{add(teamRk(S,x.t)>teamRk(S,S.team)?'你們比他現在的車隊快':'他現在的車隊比較快',(teamRk(S,x.t)-teamRk(S,S.team))*3);if(x.y>S.y)add('他還有合約在身',-5*(x.y-S.y))}if(x.t!==S.team)add('他習慣待在最頂尖的團隊',-Math.max(0,x.v-80)*Math.max(0,teamRk(S,S.team)-3)*.35);add('工廠士氣',(S.mt.M-50)*.35);return[Math.round(clamp(50+F.reduce((a,v)=>a+v[1],0),5,95)),F]}
 // ---- 案子 ---- st：1 電話 2 接觸 3 談判 4 發布會 9 結束
@@ -2476,10 +2572,10 @@ function talkEnd(S,c){const V=VENUE[c.ve],lk=rnd()<V[4]+c.heat/200;c.lk=lk;const
   const ok=v>=(c.k==='s'?46:50);if(ok){c.st=3;c.at=S.r+1}else c.st=9;return{ok,lk}}
 // ---- 正式談判 ----
 function terms(S,c){const p=c.k==='s'?sfFind(S,c.n):S.pp[c.n],[v]=cInt(S,c),base=c.k==='s'?sfSal(p.v):mkSal({...p,ro:'d'}),ask=Math.round((p.pk&&p.pay?.6:1)*base*(c.own?1.12-(v-50)/260:1.1+(60-v)/170)*(c.pm.includes('pay')?1.1:1)/10)*10,want=c.k==='s'?2:p.age>=36?1:p.care==='money'?3:2;
-  const buy=c.own||!p.t||p.y<=S.y?0:Math.round(p.sal*(p.y-S.y)*(c.k==='s'?.8:.6)/10)*10;return{ask,want,buy,base:Math.max(40,base)}}
+  const buy=c.own||!p.t||p.t===S.team||p.y<=S.y?0:Math.round(p.sal*(p.y-S.y)*(c.k==='s'?.8:.6)/10)*10;return{ask,want,buy,base:Math.max(40,base)}}
 // f＝{sal 年薪, yr 年數, ro 1 一號/0 平等/2 二號/3 儲備, ex 成績離隊條款, bn 頒獎台獎金, now 立即到職}
 function offer(S,c,f){const p=c.k==='s'?sfFind(S,c.n):S.pp[c.n],T=terms(S,c),[v]=cInt(S,c),A=T.ask*(f.ro===3?.4:1),P=[];P.push(['sal',(f.sal/A-1)*130]);P.push(['yr',-7*Math.abs(f.yr-T.want)]);
-  if(c.k!=='s'){P.push(['ro',f.ro===1?(p.care==='role'?18:9):f.ro===0?(c.pm.includes('n1')?-16:0):f.ro===2?(p.ro==='d'?p.care==='role'?-26:-15:-3):p.ro==='r'&&avg(p)<79?-6:-60]);P.push(['ex',f.ex?p.care==='win'?10:6:0]);P.push(['bn',f.bn?p.care==='money'?9:5:0])}
+  if(c.k!=='s'){P.push(['ro',f.ro===1?(p.care==='role'?18:9):f.ro===0?(c.pm.includes('n1')?-16:0):f.ro===2?(p.ro==='d'?p.care==='role'?-26:-15:-3):avg(p)>=82&&p.age<36?-60:p.ro==='d'?-60:avg(p)<79?0:-6]);P.push(['ex',f.ex?p.care==='win'?10:6:0]);P.push(['bn',f.bn?p.care==='money'?9:5:0])}
   const s=P.reduce((a,x)=>a+x[1],0)+(v-56)*.5;if(s>=0)return{ok:1};const w=P.sort((a,b)=>a[1]-b[1])[0];c.pa--;let tx;
   if(w[0]==='sal'&&w[1]<-4)tx=`「年薪跟我們想的有差距。${s>-12?'差得不多，':''}至少要 ${(Math.ceil(Math.min(A*1.25,f.sal+(-s/130)*A)/10)*10).toLocaleString()} 萬才談得下去。」`;else if(w[0]==='ro'&&w[1]<-4)tx=f.ro===3?'「我不是來當備胎的。」':c.pm.includes('n1')?'「你上次說我是一號。合約上怎麼沒有？」':'「二號車手這幾個字，我不會簽。」';else if(w[0]==='yr'&&w[1]<0)tx=T.want===1?'「一年就好，我想看看身體怎麼說。」':T.want===3?'「我要三年，生活需要穩定。」':'「兩年比較合理，對大家都好。」';else tx=`「還差一點。${!f.ex&&c.k!=='s'?'如果成績不好，我想要有離開的權利。':'薪水再往上一點，我現在就簽。'}」`;
   if(c.pa<=0){c.st=9;tx=pick(['對方闔上資料夾：「我想今天就到這裡吧。」','經紀人站起來，扣上西裝外套：「謝謝你們的咖啡。」'])}return{ok:0,tx,s}}
@@ -2487,6 +2583,7 @@ function offer(S,c,f){const p=c.k==='s'?sfFind(S,c.n):S.pp[c.n],T=terms(S,c),[v]
 const repPay=(S,q)=>q&&(q.nt===S.team||q.y>S.y)?Math.round((q.nt===S.team?q.nsal:q.sal)*.4/10)*10:0;
 function signDo(S,c,f){const T=terms(S,c),L=S.co.led;if(c.k==='s'){S.mt.$-=T.buy;if(T.buy)L.buy=(L.buy||0)-T.buy}else dealPay(S,c,f);
   if(c.k==='s'){const x=sfFind(S,c.n);if(c.own){x.y=Math.max(x.y,S.y)+f.yr;x.sal=f.sal}else{const at=f.now?S.r+1:S.r+3+Math.ceil(x.v/20);if(f.now&&x.t){S.mt.$-=200;L.buy=(L.buy||0)-200}S.mk.sg.push({n:x.n,k:x.k==='re'&&f.sl?'r2':x.k,y:S.y+f.yr,sal:f.sal,at:S.y*100+at})}}
+  else if(f.ro===3&&(!S.pp[c.n].t||S.pp[c.n].t===S.team)){const p=S.pp[c.n];if(!p.t)p.fa=S.team;p.y=(p.t===S.team?Math.max(p.y,S.y):S.y)+f.yr;p.t=S.team;p.ro='r';p.sal=f.sal;p.pos=0;S.mk.nw.unshift({y:S.y,r:S.r,t:`${p.n}加入${idT(S.team).name}儲備車手`});c.st=9;c.f=f;return}
   else{const p=S.pp[c.n];if(!p.t)p.fa=S.team;p.nt=S.team;p.ny=(c.own?Math.max(p.y,S.y):S.y)+f.yr;p.nsal=f.sal;p.nro=f.ro===3?'r':'d';p.pos=f.ro;p.ex=f.ex?1:0;p.bn=f.bn?1:0;p.pm=c.pm;if(c.rep){const q=S.pp[c.rep];if(q){spend(S,repPay(S,q))}if(q){if(q.nt===S.team){delete q.nt;delete q.ny;delete q.nsal;delete q.nro;if(q.ag!=null)S.mk.ag[q.ag]=clamp(S.mk.ag[q.ag]-15,0,100)}if(q.t===S.team&&q.ro==='d')q.out=1}}
     c.sr=S.r;c.n1=f.ro===1}
   if(S.pp[c.n]&&S.pp[c.n].ag!=null)S.mk.ag[S.pp[c.n].ag]=clamp(S.mk.ag[S.pp[c.n].ag]+6,0,100);c.st=4;c.f=f}
@@ -2502,14 +2599,21 @@ function announce(S,c,leak){const out=[];for(const[n,early]of hurt(S,c)){const v
   const p=S.pp[c.n];S.mk.nw.unshift({y:S.y,r:S.r,t:c.own?`${p.n}和${idT(S.team).name}續約到 ${p.ny||p.y}`:c.sw&&c.to?`${c.sw}和${p.n}互換車隊，明年生效`:`${p.n}明年加盟${idT(S.team).name}`});if(c.sw&&c.to){const q=c.sw,v=Math.max(3,Math.round((trOf(S,q)??60)*.12));if(seatI(S,q)>=0){trAdd(S,q,-v);out.push([q,v,false,1])}}c.st=9;return out}
 const leakP=c=>Math.min(.4,.05+(c.told?.07:0)+c.heat/300);
 // ---- 其他車隊的市場動作：第 10 站以後，合約將滿的席位陸續定案 ----
+// 隊內地位：一季可以調整一次。n＝指定的一號車手，空字串＝兩人平等
+function setPos(S,n){const L=S.gd.filter(q=>S.pp[q].t===S.team),out=[];for(const q of L){const p=S.pp[q],was=p.pos||0,to=n?(q===n?1:2):0;if(was===to)continue;const v=to===1?3:to===2?(was===1?-12:p.care==='role'?-10:-5):was===1?-6:was===2?3:0;p.pos=to;if(v){trAdd(S,q,v);out.push([q,v])}}S.mk.py=S.y;return out}
+const rsvs=S=>Object.values(S.pp).filter(p=>p.nt?p.nt===S.team&&p.nro==='r':p.t===S.team&&p.ro==='r');
+// 直接簽為儲備：自由身馬上報到，自家儲備原地續約，別隊合約到期的儲備明年加入
+const rsvNo=(S,p)=>p.nt?'明年已經有去處':p.ro==='d'?'':avg(p)>=82&&p.age<36?'他想找正式席位，不當儲備':p.t&&p.t!==S.team&&p.y>S.y?'他和現在的車隊還有合約':p.t!==S.team&&rsvs(S).length>=2?'儲備已經有兩位了':'',rsvSal=p=>mkSal({...p,ro:'r'});
+function rsvSign(S,p){const tx=`${p.n}${p.t===S.team?'續任':'加入'}${idT(S.team).name}儲備車手`;if(p.t&&p.t!==S.team){p.nt=S.team;p.nro='r';p.ny=S.y+2;p.nsal=rsvSal(p)}else{p.y=p.t===S.team?Math.max(p.y,S.y)+1:S.y+1;p.sal=rsvSal(p);if(!p.t)p.fa=S.team;p.t=S.team;p.ro='r'}p.pos=0;S.mk.nw.unshift({y:S.y,r:S.r,t:tx})}
 const seatsNext=(S,t)=>Object.values(S.pp).filter(p=>(p.nt?p.nt===t&&p.nro==='d':p.t===t&&p.ro==='d'&&p.y>S.y&&!p.out)).length;
-function bestFor(S,t){const L=Object.values(S.pp).filter(p=>!p.nt&&(p.ro!=='d'||p.y<=S.y||p.out)&&!(p.t===S.team&&p.ro==='d'&&!p.out&&S.r<16)),rk=teamRk(S,t),ord=Object.values(S.pp).filter(x=>x.ro==='d').sort((a,b)=>avg(b)-avg(a));let b=null,m=-1e9;for(const p of L){const want=Math.ceil((ord.indexOf(p)+1||24)/2);if(p.t!==t&&rk>want+3&&S.r<21)continue;const R=REL[p.n]||[[],[],[],[]],mate=Object.values(S.pp).find(x=>x!==p&&(x.nt?x.nt===t&&x.nro==='d':x.t===t&&x.ro==='d'&&x.y>S.y));if(mate&&R[1].includes(mate.n))continue;const v=avg(p)*1.1+(p.t===t&&p.ro==='d'?satis(S,p)>45?9:3:0)+(p.age<24?2:p.age>37?-4:0)+(R[2].includes(t)?2:0)-(R[3].includes(t)?6:0)-Math.max(0,avg(p)-82)*(rk>6?.9:0)+homeAI(p,t)+gauss()*2;if(v>m){m=v;b=p}}return b}
+function bestFor(S,t){const L=Object.values(S.pp).filter(p=>!p.nt&&(p.ro!=='d'||p.y<=S.y||p.out)&&!(p.t===S.team&&p.ro==='d'&&!p.out&&S.r<16)),rk=teamRk(S,t),ord=Object.values(S.pp).filter(x=>x.ro==='d').sort((a,b)=>avg(b)-avg(a));let b=null,m=-1e9;for(const p of L){const want=Math.ceil((ord.indexOf(p)+1||24)/2);if(p.t!==t&&(rk>want+3&&S.r<21&&!tierOf(p)||!acc(S,p,t)))continue;const R=REL[p.n]||[[],[],[],[]],mate=Object.values(S.pp).find(x=>x!==p&&(x.nt?x.nt===t&&x.nro==='d':x.t===t&&x.ro==='d'&&x.y>S.y));if(mate&&R[1].includes(mate.n))continue;const v=avg(p)*1.1+(p.t===t&&p.ro==='d'?tierOf(p)>=2?8:satis(S,p)>55?4:0:0)+(p.age<24?2:p.age>37?-4:0)+(R[2].includes(t)?2:0)-(R[3].includes(t)?6:0)-Math.max(0,avg(p)-82)*(rk>6?.9:0)+homeAI(p,t)+gauss()*2;if(v>m){m=v;b=p}}return b}
 function aiSign(S,p,t){const old=p.t;p.nt=t;p.ny=S.y+1+Math.floor(rnd()*3);p.nsal=mkSal({...p,ro:'d'});p.nro='d';const nm=idT(t).name,mine=old===S.team&&p.ro==='d',c=S.mk.cs.find(c=>c.n===p.n&&c.y===S.y&&c.st<9);if(c)c.st=9;const tx=old===t?`${p.n}和${nm}續約到 ${p.ny}`:`${p.n}明年加盟${nm}`;S.mk.nw.unshift({y:S.y,r:S.r,t:tx});if(mine||c||(avg(p)>=86&&old!==t))S.co.news.push({e:'📰',ok:!(mine||c),t:mine?`${p.n}決定離開，明年加盟${wishOf(p)===t?'兒時夢想的':''}${nm}`:c?`被搶先一步，${tx}`:tx})}
 function mkRound(S){const k=S.mk;for(const c of k.cs)if(c.st===4&&c.y===S.y){if(c.k==='s'||!S.pp[c.n]||S.pp[c.n].nt!==S.team){c.st=9;continue}if(rnd()<leakP(c)){const o=announce(S,c,true);S.mt.F=clamp(S.mt.F-2,0,100);S.co.news.push({e:'📸',ok:0,t:`${c.n}${c.own?'續約':'加盟'}的消息走漏了${o.length?`，${o.map(x=>`${x[0]}${c.told?'不想再面對記者':'是看新聞才知道的'}，信任 −${x[1]}`).join('、')}`:''}`})}else if(S.r>=21)S.co.news.push({e:'🎤',ok:1,t:`${c.n}的合約還沒公布，季末會自動發新聞稿`})}
   for(const g of[...k.sg])if(g.at<=S.y*100+S.r)sfArrive(S,g);
   for(const s of['re','r2']){k[s]=(k[s]||0)+sfD(S,s)*.03;const n=Math.trunc(k[s]),i=S.gd.indexOf(seatOf(S,s));if(n){k[s]-=n;S.tr[i]=clamp(S.tr[i]+n,0,100)}}S.tr=S.tr.map(Math.round);
   if(S.r===9||S.r===15||S.r===20){const L=Object.values(S.pp).filter(p=>p.t===S.team&&p.ro==='d'&&p.y<=S.y&&!p.nt);if(L.length)S.co.news.push({e:'✍️',ok:0,t:S.r===20?L.map(p=>`${p.n}今年到期，${keepOf(S,p.n,'d')?'季末由副領隊談續約':'沒續約的話季末離隊'}`).join('；'):`${L.map(p=>p.n).join('、')}今年合約到期，${S.r===9?'其他車隊下一站開始可以接觸他':'再不續約就可能被搶走'}`})}
-  if(S.r>=10)for(const t of TEAM0){if(t.id===S.team)continue;if(seatsNext(S,t.id)<2&&rnd()<(S.r>=18?.34:.15)){const p=bestFor(S,t.id);if(p)aiSign(S,p,t.id)}}
+  if(S.r===9)keepRound(S);
+  if(S.r>=10)for(const t of [...TEAM0].sort((a,b)=>nowRk(S,a.id)-nowRk(S,b.id))){if(t.id===S.team)continue;if(seatsNext(S,t.id)<2&&rnd()<(S.r>=18?.34:.15)){const p=bestFor(S,t.id);if(p)aiSign(S,p,t.id)}}
   k.nw=k.nw.slice(0,14)}
 function sfArrive(S,g){const x=sfFind(S,g.n);S.mk.sg=S.mk.sg.filter(q=>q!==g);if(!x)return;const T=S.sf[S.team],old=T[g.k];if(x.t&&x.t!==S.team){const v=Math.round(clamp(x.v-6-rnd()*6,48,95));S.sf[x.t][slotOf(S.sf[x.t],x)]={...x,n:pick(SFN.filter(n=>!sfFind(S,n)))||'代理',v,t:x.t,y:S.y+2,sal:sfSal(v)};const w=S.w[x.t];if(x.k==='ae'||x.k==='td')w.a=clamp(w.a-1.2,40,98)}else S.sff=S.sff.filter(q=>q!==x);old.t='';old.y=S.y;S.sff.push(old);T[g.k]={...x,t:S.team,y:g.y,sal:g.sal};S.co.news.push({e:JOB[x.k][1],ok:1,t:`新任${JOB[x.k][0]}${x.n}今天報到${isRe(g.k)?`，負責${seatOf(S,g.k)}的車`:''}`})}
 // ---- 換季 ----
@@ -2518,16 +2622,19 @@ const RETP=a=>a<35?.01:a<38?.05:a<41?.15:a<44?.3:.45;
 const keepOf=(S,n,k)=>{const v=S.mk.let&&S.mk.let[n];return v?v===2:k==='s'||!!(S.co&&S.co.auto)};
 function mkNext(S,old,rk,left){ // left＝玩家換隊時的舊車隊
   subTick(old,1);old.pend=null;
-  const P=S.pp=old.pp,y=S.y,me=S.team,om=old.team,nw=[],tr=Object.fromEntries(old.gd.map((n,i)=>[n,old.tr[i]]));S.mk={...old.mk,told:[],cs:[],let:{},nw:old.mk.nw.slice(0,6),sg:left?[]:old.mk.sg};S.sf=old.sf;S.sff=old.sff;S.star=old.star;S.pt=old.pt||{};S.rkN=rk;
+  const P=S.pp=old.pp,y=S.y,me=S.team,om=old.team,nw=[],tr=Object.fromEntries(old.gd.map((n,i)=>[n,old.tr[i]]));S.mk={...old.mk,told:[],cs:[],let:{},ac:{},nw:old.mk.nw.slice(0,6),sg:left?[]:old.mk.sg};S.sf=old.sf;S.sff=old.sff;S.star=old.star;S.pt=old.pt||{};S.rkN=rk;
   // 承諾檢查
   if(!left)for(const n of old.gd){const p=P[n];if(p.t!==om||!p.pm)continue;if(p.pm.includes('pod')&&!(old.st&&old.st[n]?.pd)){tr[n]=clamp(tr[n]-12,0,100);nw.push({e:'🤝',ok:0,t:`你答應過${n}會站上頒獎台，他沒有忘記`})}p.pm=null}
-  const gone=new Set();for(const p of Object.values(P)){p.age++;const g=p.age<=22?1.3:p.age<=25?.7:p.age<=33?0:p.age<=36?-.3:p.age<=39?-.9:-1.5,cap=p.age<=25?93:98;for(const k of['q','r','ty','df','wet','st'])p[k]=Math.round(clamp(p[k]+g*(!left&&old.adv&&old.adv.job==='yt'&&p.t===om&&p.age<=25?1.6:1)*(.5+rnd())+gauss()*.4,60,Math.max(cap,p[k])));if(p.n in tr&&rnd()<RETP(p.age)&&p.ny==null&&(p.y<y||p.age>=38)||p.ro!=='d'&&p.age>=38){gone.add(p.n);if(p.ro==='d')nw.push({e:'👋',ok:1,t:`${p.n}宣布退休，圍場為他起立鼓掌`})}}
+  const MT=Object.fromEntries(old.gd.map(n=>[n,mentor(old,n)]));nw.push(...duoYear(S,old,left));skYear(P,y);
+  const gone=new Set();for(const p of Object.values(P)){p.age++;const g=p.age<=22?1.3:p.age<=25?.7:p.age<=33?0:p.age<=36?-.3:p.age<=39?-.9:-1.5,cap=p.age<=25?93:98;for(const k of['q','r','ty','df','wet','st'])p[k]=Math.round(clamp(p[k]+g*(!left&&old.adv&&old.adv.job==='yt'&&p.t===om&&p.age<=25?1.6:1)*(g>0&&MT[p.n]?1+MT[p.n].g:1)*(.5+rnd())+gauss()*.4,60,Math.max(cap,p[k])));if(p.n in tr&&rnd()<RETP(p.age)&&p.ny==null&&(p.y<y||p.age>=38)||p.ro!=='d'&&p.age>=38){gone.add(p.n);if(p.ro==='d')nw.push({e:'👋',ok:1,t:`${p.n}宣布退休，圍場為他起立鼓掌`})}}
   nw.push(...starYear(S,old,left));
   for(const n of gone){const p0=P[n],wd=p0.ro==='d'||p0.t===om?p0.t===om&&!left:0,tx=p0.ro==='d'||wd?lgAdd(S,p0,wd):'';if(tx)nw.push({e:'🔁',ok:1,t:tx});if(P[n].pk)(S.pyg=S.pyg||[...(old.pyg||[])]).push(n);delete P[n]}S.pyg=S.pyg||old.pyg||[];
   if(!left)for(const p of Object.values(P))if(p.pk&&p.pay&&p.t===om&&p.ro==='d'&&rnd()<.05){p.pay=0;nw.push({e:'💸',ok:0,t:`${p.n}的金主撤資了，合約還在，錢沒有了`})}
   if(!left)for(const n of old.gd){const p=P[n];if(p&&p.t===om&&p.ex&&rk[om]>old.exp&&p.y>=y&&!p.nt&&tr[n]<70){p.y=y-1;if(tr[n]<58)tr[n]=40;nw.push({e:'📄',ok:0,t:`${n}啟動了合約裡的成績離隊條款`})}}
-  // 生效：談好的合約、到期的人離隊
+  // 生效：談好的合約、到期的人離隊。lt＝去年待的車隊
+  for(const p of Object.values(P)){delete p.lt;if(p.ro==='d')p.lt=p.t}
   for(const p of Object.values(P)){if(p.nt){p.t=p.nt;p.ro=p.nro;p.y=p.ny;p.sal=p.nsal}else if(p.out||p.y<y){if(!(p.t===me&&!left&&p.ro==='d'&&!p.out)){p.t='';p.ro=''}else p.exp=1}delete p.nt;delete p.ny;delete p.nsal;delete p.nro;delete p.out}
+  if(!left)for(const p of Object.values(P))if(!p.ro&&old.pp&&p.fa===me&&p.y===y-1&&!old.gd.includes(p.n))nw.push({e:'👋',ok:0,t:`儲備車手${p.n}合約到期，離開車隊`});
   // 新秀
   addRook(P,y,9);
   const on=t=>Object.values(P).filter(p=>p.t===t&&p.ro==='d'),put=(p,t,ro='d')=>{p.t=t;p.ro=ro;p.y=y+Math.floor(rnd()*3);p.sal=mkSal(p);delete p.exp};
@@ -2536,9 +2643,21 @@ function mkNext(S,old,rk,left){ // left＝玩家換隊時的舊車隊
   if(!left)for(const p of on(me).filter(p=>p.exp).sort((a,b)=>tr[b.n]-tr[a.n])){if(keepOf(old,p.n,'d')&&tr[p.n]>=45&&on(me).filter(q=>!q.exp).length<2){put(p,me);nw.push({e:'✍️',ok:1,t:`副領隊趕在最後一天，和${p.n}續約到 ${p.y}`})}else{p.t='';p.ro='';delete p.exp;bye.add(p.n);nw.push({e:'👋',ok:0,t:`${p.n}合約到期，離開車隊`})}}
   const order=[...TEAM0].sort((a,b)=>rk[a.id]-rk[b.id]);
   for(const t of order)while(on(t.id).length>2){const p=on(t.id).sort((a,b)=>avg(a)-avg(b))[0];p.t='';p.ro=''}
-  for(const t of order)while(on(t.id).length<2){const mate=on(t.id)[0],C=Object.values(P).filter(p=>p.ro!=='d'&&!(t.id===me&&bye.has(p.n))&&!(p.ro==='r'&&p.t===me&&t.id!==me&&!left)&&!(mate&&REL[p.n]&&REL[p.n][1].includes(mate.n))).sort((a,b)=>avg(b)+(b.t===t.id?3:0)-avg(a)-(a.t===t.id?3:0)),p=C[0];put(p,t.id);nw.length<6&&(t.id===me||avg(p)>=82)&&nw.push({e:'📰',ok:1,t:t.id===me?`副領隊幫你簽下${p.n}，補上空出來的席位`:`${p.n}加盟${t.name}`})}
+  const okm=(p,t)=>{const mate=on(t)[0];return!(mate&&(REL[p.n]&&REL[p.n][1].includes(mate.n)||REL[mate.n]&&REL[mate.n][1].includes(p.n)))},mine=p=>p.ro==='r'&&p.t===me&&!left;
+  const say=(p,t)=>nw.length<6&&(t.id===me||avg(p)>=82)&&nw.push({e:'📰',ok:1,t:t.id===me?`副領隊幫你簽下${p.n}，補上空出來的席位`:`${p.n}加盟${t.name}`});
+  // 有實績的車手先找位子：前段車隊有空就去，沒空就看能不能擠掉比較弱的車手
+  for(const p of Object.values(P).filter(p=>p.ro!=='d'&&tierOf(p)>=2&&!mine(p)).sort((a,b)=>avg(b)-avg(a))){const G=order.filter(t=>t.id!==me&&!(t.id==='xn'&&p.lt!=='dn')&&okm(p,t.id)&&!(REL[p.n]&&REL[p.n][3].includes(t.id)));let t=G.find(t=>on(t.id).length<2&&(p.lt===t.id||clsOf(S,t.id)===0));
+    if(!t){for(const x of G.filter(t=>clsOf(S,t.id)===0||p.lt===t.id)){const w=on(x.id).filter(q=>avg(q)<avg(p)-(tierOf(q)<2?2:3.5)).sort((a,b)=>avg(a)-avg(b))[0];if(w){w.t='';w.ro='';t=x;break}}}
+    if(!t)t=G.find(t=>on(t.id).length<2&&acc(S,p,t.id,1));
+    if(!t)for(const x of G.filter(t=>clsOf(S,t.id)===1)){const w=on(x.id).filter(q=>tierOf(q)<2&&avg(q)<avg(p)-4).sort((a,b)=>avg(a)-avg(b))[0];if(w){w.t='';w.ro='';t=x;(S.mk.why??={})[p.n+'|'+x.id]='seat';break}}
+    if(!t){const lp=order.find(t=>t.id===p.lt&&t.id!==me),L=(lp?[lp]:[]).concat(p.age>=32||tierOf(p)===2?G.filter(t=>clsOf(S,t.id)>0).reverse():[]);for(const x of L){if(!okm(p,x.id))continue;const w=on(x.id).filter(q=>tierOf(q)<2&&avg(q)<avg(p)-1).sort((a,b)=>avg(a)-avg(b))[0];if(on(x.id).length>=2&&!w)continue;if(on(x.id).length>=2){w.t='';w.ro=''}t=x;if(x.id!==p.lt)(S.mk.why??={})[p.n+'|'+x.id]='seat';break}}
+    if(t){put(p,t.id);say(p,t)}}
+  for(const t of order)while(on(t.id).length<2){const all=Object.values(P).filter(p=>p.ro!=='d'&&!(t.id===me&&bye.has(p.n))&&!(mine(p)&&t.id!==me)&&okm(p,t.id)),C=all.filter(p=>acc(S,p,t.id));if(!C.length)C.push(...all.filter(p=>tierOf(p)<2));if(!C.length)C.push(...Object.values(P).filter(p=>p.ro!=='d'));C.sort((a,b)=>avg(b)+(b.t===t.id?3:0)+(b.lt===t.id?4:0)-avg(a)-(a.t===t.id?3:0)-(a.lt===t.id?4:0));put(C[0],t.id);say(C[0],t)}
   for(const t of TEAM0)if(t.id!==me&&!Object.values(P).some(p=>p.t===t.id&&p.ro==='r')){const p=Object.values(P).filter(p=>!p.ro).sort((a,b)=>avg(b)+(a.age-b.age)*.3-avg(a))[0];if(p)put(p,t.id,'r')}
-  S.gd=TEAM0.flatMap(t=>on(t.id).sort((a,b)=>(a.pos===1?-1:0)-(b.pos===1?-1:0)||avg(b)-avg(a)).map(p=>p.n));
+  // 自己的車隊：合約寫明一號的人排前面，其他人照原本的順序，新人排後面。一隊只會有一位一號
+  const was=n=>{const i=old.gd.indexOf(n);return!left&&i>=0&&TEAM0[i>>1].id===me};if(!left){const M=on(me),nu=M.find(p=>p.pos===1&&!was(p.n))||M.find(p=>p.pos===1);for(const p of M)if(p!==nu&&p.pos===1){p.pos=0;const v=p.care==='role'?10:5;if(was(p.n))tr[p.n]=clamp(tr[p.n]-v,0,100);nw.push({e:'🥇',ok:0,t:`${nu.n}是合約上的一號車手，${p.n}信任 −${v}`})}}
+  const od=p=>was(p.n)?old.gd.indexOf(p.n):99;
+  S.gd=TEAM0.flatMap(t=>on(t.id).sort((a,b)=>(a.pos===1?-1:0)-(b.pos===1?-1:0)||(t.id===me&&!left?od(a)-od(b):0)||avg(b)-avg(a)).map(p=>p.n));
   S.tr=S.gd.map(n=>tr[n]!=null&&P[n].t===(left?P[n].t:me)&&old.gd.includes(n)&&old.gd.indexOf(n)>>1===TEAM0.findIndex(t=>t.id===P[n].t)?tr[n]:P[n].t===me?P[n].t0||62:60);for(const n of S.gd)delete P[n].t0;
   for(let i=0;i<22;i+=2){const t=TEAM0[i>>1].id,T=S.sf[t];if(S.gd[i]===old.gd[i+1]||S.gd[i+1]===old.gd[i]){[T.re,T.r2]=[T.r2,T.re];if(t!==me||left)continue;[S.mk.re,S.mk.r2]=[S.mk.r2,S.mk.re];for(const g of S.mk.sg)if(isRe(g.k))g.k=g.k==='re'?'r2':'re'}}
   // 交換談好的總監：去對方車隊，自己的位子由副手接任
@@ -2684,6 +2803,7 @@ const swapList=S=>Object.values(S.pp).filter(q=>q.t===S.team&&q.ro&&!q.nt&&!q.ou
 // 被交換的人願不願意去
 function swapWill(S,q,t){const F=[],add=(x,v)=>{if(v)F.push([x,v])},R=REL[q.n]||[[],[],[],[]];add('那邊的車比較慢',(teamRk(S,S.team)-teamRk(S,t))*5);if(q.ro==='r')add('有正式席位',28);else add((trOf(S,q.n)??60)>55?'想留在這裡':'想離開',(55-(trOf(S,q.n)??60))*.5);if(R[2].includes(t))add('舊情',14);if(R[3].includes(t))add('他和那支車隊有舊怨',-22);if(wishOf(q)===t)add('兒時夢想',18);
   for(const m of Object.values(S.pp))if(m.t===t&&m.ro==='d'&&!m.nt&&(R[1].includes(m.n)||REL[m.n]&&REL[m.n][1].includes(q.n)))add(`他不想和${m.n}同隊`,-34);
+  if(q.ro==='d'&&!acc(S,q,t))add(`他不想去${idT(t).name}這樣的車隊`,-70);
   const v=50+F.reduce((a,x)=>a+x[1],0),w=F.sort((a,b)=>a[1]-b[1])[0];return{ok:v>=40,why:w&&w[1]<0?w[0]:'他不想換環境'}}
 // 買斷的總帳：need 要付的補償金（負數＝對方補差額），now 簽約當下付，per 之後每季付
 function dealBuy(S,c,f){const T=terms(S,c),p=c.k==='s'?null:S.pp[c.n],o={base:T.buy,need:T.buy,now:T.buy,per:0,n:1,ok:true,tx:''};if(!p||!T.buy)return o;
@@ -2936,10 +3056,144 @@ const lgFix=S=>{if(S.lg)return 0;S.lg=[{n:'教頭',age:52,nat:'英國',k:80},{n:
 function lgAdd(S,p,me){if(!S.lg)S.lg=[];if(avg(p)<74&&!me)return'';if(S.sff&&rnd()<.3){const k=pick(['pt','st']),v=Math.round(68+rnd()*16);S.sff.push({n:p.n,k,v,t:'',y:S.y+2,sal:sfSal(v),care:p.care||'home',age:p.age});return`${p.n}轉行當${JOB[k][0]}，現在就能去人員市場找他`}S.lg.unshift({n:p.n,age:p.age,nat:p.nat,k:Math.round(avg(p)),me:me?1:0});S.lg=S.lg.slice(0,6);return''}
 function lgHire(S,i,job){const x=S.lg[i];S.adv={n:x.n,age:x.age,nat:x.nat,k:x.k,me:x.me,job,sal:lgSal(S,x)};S.lg=S.lg.filter(q=>q!==x);S.mt.$-=60;S.co.led.sal=(S.co.led.sal||0)-60}
 function lgFire(S){const x=S.adv;S.adv=null;S.lg.unshift({n:x.n,age:x.age,nat:x.nat,k:x.k,me:x.me})}
+// ===== 季前準備（純規則）：冬季頭條、新車發表、季前測試、戰力評估 =====
+// S.ps＝{L 要看的頁, i 看到第幾頁, hd 頭條資料, de 開季宣言, te 測試重點與結果, n 媒體預測的車隊順序, o 去年排名, en 引擎榜, eo 去年引擎榜}
+const WTF=[['⏱️','衝單圈','換上最軟的輪胎，看看極限在哪裡。','q'],['🛞','跑長距離','一次跑滿一場正賽，慢慢收集數據。','l'],['🔩','測可靠度','能跑多久就跑多久，看哪個零件先投降。','r']];
+const WDE=[['🏆','放話爭冠','「今年我們是來贏的。」','車迷和士氣上升，老闆期望提高一名'],['📋','穩紮穩打','「我們會一站一站來。」','沒有加成，也沒有額外壓力'],['🤫','壓低期待','「今年是學習的一年。」','老闆期望降低一名，車迷會有點失望']];
+// 有實績的車手去中後段車隊，頭條會說明原因
+const WHY={wish:'他小時候的房間裡，貼的就是這支車隊的海報。這次他沒有問薪水。',nat:'代表自己國家的車隊出賽，他說這件事不能只用名次來算。',age:'他說想在最後幾季，做一件比名次更有意思的事。',up:'他看過他們的數據，說這支車隊再兩年就會嚇到所有人。',seat:'前段車隊沒有空位了。他不想坐在家裡看轉播。',odd:'沒有人看得懂這筆轉會，連他的隊友都是看新聞才知道的。'};
+// 換季前先記下去年的樣子
+function winSnap(old){const gd=[...old.gd];for(const n in old.aw||{}){const i=gd.indexOf(old.aw[n].s);if(i>=0&&!gd.includes(n))gd[i]=n}applyEn(old);
+  return{gd,av:Object.fromEntries(gd.map(n=>[n,old.pp[n]?Math.round(avg(old.pp[n])):70])),ec:Object.fromEntries(TEAM0.map(t=>[t.id,old.ec[t.id].n])),eo:winEng(old),mk:Object.keys(old.en)}}
+const winEng=S=>Object.keys(S.en).sort((a,b)=>ENGINES[a].t-ENGINES[b].t);
+// 整體實力：賽車加上兩位車手，數字越小越快
+function winPow(S){applyW(S);applyEn(S);return Object.fromEntries(TEAMS.map((t,i)=>{const e=ENGINES[t.engine],car=((91-t.aero)*TRACKS.gb.w[0]*RG[0]+(94-t.chassis)*TRACKS.gb.w[1]*RG[1]+e.t*TRACKS.gb.w[2]*RG[2]+(t.eo||0))*BAL+(ADJ[t.id]||0),dr=[0,1].reduce((a,k)=>{const p=S.pp[S.gd[i*2+k]];return a+(p?(97-p.r)*.028-(p.era||0)*.07:.5)},0)/2;return[t.id,car+dr]}))}
+// 媒體預測：看得準不準，取決於測試時收集了什麼
+function winRank(S,sd){const v=winPow(S);for(const k in v)v[k]+=gauss()*sd;if(S.ps.o){const K=Object.keys(v).filter(k=>k!==S.team);v[pick(K)]+=sd*2.6;v[pick(K)]-=sd*2.6} /* 有人藏實力，有人演過頭 */S.ps.n=Object.keys(v).sort((a,b)=>v[a]-v[b]);S.ps.en=winEng(S)}
+// 開新的一季時呼叫。A＝去年的快照，rk＝去年排名；第一季沒有這兩個，只看戰力評估
+function winNew(S,A,rk,moved,nw){
+  if(!A){S.ps={L:['rk'],i:0};winRank(S,.05);return}
+  const P=S.pp,at=n=>TEAM0[A.gd.indexOf(n)>>1].id,nt=n=>TEAM0[S.gd.indexOf(n)>>1].id,now=new Set(S.gd),H=[],mv=[],rt=[],out=[],inn=[];
+  for(const n of A.gd){if(!P[n])rt.push([n,at(n),A.av[n]]);else if(!now.has(n))out.push([n,at(n),A.av[n]]);else if(at(n)!==nt(n))mv.push([n,at(n),nt(n),A.av[n]])}
+  for(const n of S.gd)if(!A.gd.includes(n))inn.push([n,nt(n),P[n].age]);
+  mv.sort((a,b)=>b[3]-a[3]);const ec=TEAM0.filter(t=>S.ec[t.id].n!==A.ec[t.id]).map(t=>[t.id,A.ec[t.id],S.ec[t.id].n,S.ec[t.id].own?1:0]);
+  // 每則候選頭條有一個份量，最大的上封面
+  const me=S.team,T=id=>idT(id).name,ch=TEAM0.find(t=>rk[t.id]===1).id,add=(w,k,t,h,s,n)=>H.push({w,k,t,h,s,n});
+  if(moved)add(95,'me',me,`${T(me)}換了新領隊`,`沒錯，就是你。員工正在打聽你喜歡喝什麼咖啡。`);
+  if(S.rt&&S.rt.big)add(92,'rg',S.rt.n[0],RGB[S.rt.id][0],`規則大改，11 支車隊全部從白紙開始畫。去年的冠軍，今年也只是其中一隊。`);
+  for(const[n,t,a]of rt)add(a>=88?90+(a-88)*.3:58,'rt',t,`${n}退休`,a>=88?`一個時代結束了。最後一次走出${T(t)}的車庫時，全場起立。`:`他把安全帽放進箱子，說以後星期天終於可以睡晚一點。`,n);
+  for(const[n,f,t,a]of mv)add(52+(a-80)*2.2+(t===me||f===me?6:0),'mv',t,`${n}加盟${T(t)}`,WHY[(S.mk.why||{})[n+'|'+t]]||(a>=90?`整個冬天最大的轉會。${T(f)}的車庫裡，還留著他的水壺。`:`他離開${T(f)}，說想找一個新的開始。`),n);
+  for(const[t,a,b,o]of ec)add(o?74:46,'ec',t,o?`${T(t)}自己造引擎`:`${T(t)}換上${b}引擎`,o?`他們不想再看別人的臉色。圍場裡多了一家引擎製造商。`:`合作多年的${a}成為過去，工程師整個冬天都在改管線。`);
+  add(40,'ch',ch,`${T(ch)}準備衛冕`,`其他十隊整個冬天只在討論一件事：怎麼把他們拉下來。`);
+  H.sort((a,b)=>b.w-a.w);const c=S.chg;if(S.mk)delete S.mk.why;
+  S.ps={L:['hd','ca','te','rk'],i:0,o:TEAM0.map(t=>t.id).sort((a,b)=>rk[a]-rk[b]),eo:A.eo,hd:{c:H[0],b:H.slice(1).filter(h=>h.w>45&&h.n!==H[0].n).slice(0,2).map(h=>h.h),mv,rt,out,inn,ec,nw:nw.slice(0,24)}}}
+function winDe(S,i){const p=S.ps,sg=(k,v)=>{const o=S.mt[k];S.mt[k]=clamp(o+v,0,100);return S.mt[k]-o},o=[];if(p.de!=null)return p.do;p.de=i;S.x0=S.exp;
+  if(i===0){S.exp=Math.max(1,S.exp-1);o.push(['📣 車迷',sg('F',7)],['🔧 士氣',sg('M',6)])}else if(i===2){S.exp=Math.min(11,S.exp+1);o.push(['📣 車迷',sg('F',-6)])}
+  return p.do=o}
+// 測試結果：g 1 順利、0 普通、-1 出狀況；名次是衝單圈的速度，看看就好
+function winTe(S,i){const p=S.ps;if(p.te)return p.te;const z=rnd(),bad=.2-(S.mt.M-50)*.002,g=z<bad?-1:z<bad+.3?1:0,E=[['c',30,2],['c',15,5],['r',12,6]][i],v=Math.round(E[1]*(g>0?1.5:g<0?.4:1)/(E[0]==='c'?5:2))*(E[0]==='c'?5:2);
+  S.ev.fx.push({k:E[0],v,n:E[2],t:''});const L=[[118,96,131],[152,168,171],[139,174,186]][i].map((x,d)=>Math.round((x+(rnd()-.5)*22)*(g<0&&d===1?.35:1)));winRank(S,[.17,.1,.25][i]);
+  const v0=winPow(S),q=Object.keys(v0).map(k=>[k,v0[k]+gauss()*.22-(k===S.team&&i===0?.25:0)+(k===S.team&&i!==0?.18:0)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+  return p.te={i,g,L,fx:S.ev.fx.at(-1),q:q.indexOf(S.team)+1,top:q[0]}}
+// 季末對答案
+const winMy=S=>S.ps&&S.ps.n?S.ps.n.indexOf(S.team)+1:0;
+function winEnd(S,r){if(!S.ps||S.ps.de!==0||S.ps.ok!=null)return;const ok=r<=S.exp;S.ps.ok=ok?1:0;S.mt.B=clamp(S.mt.B+(ok?4:-8),0,100);S.mt.F=clamp(S.mt.F+(ok?4:-3),0,100)}
+// ===== 賽道熟練度、拿手賽道、前輩帶領、練習賽（規則，不碰畫面）=====
+// 開局點數＝到 2025 年底為止，在那條賽道跑過的正賽次數，最多 10。資料整理自 F1DB（CC BY 4.0）
+const EXP0={
+'頭哥':'au10 my10 br10 im9 es10 at10 mc10 ca10 gb10 hk10 hu10 be10 it10 jp10 bh10 cn10 tr8 sg10 ae10 cota10 mx9 az8 pr3 pt1 nl5 qa4 sa5 us4 lv3',
+'老漢':'au10 my10 bh10 es10 mc10 ca10 gb10 hu10 tr7 it10 be10 cn10 br10 hk7 sg10 jp10 ae10 cota10 at10 mx10 az9 pr4 pt2 im5 nl5 qa4 sa5 us4 lv3',
+'豪肯伯':'bh10 au10 my7 cn10 es10 mc10 tr1 ca10 gb10 hk6 hu10 be10 it10 sg10 jp10 br10 ae10 cota10 at9 mx8 az7 pr2 sa4 us3 nl3 qa3 lv3 im2',
+'國防部長':'au10 my7 cn10 tr3 es10 mc10 gb10 hu10 be10 it10 sg10 jp10 ae10 br10 bh10 ca10 hk5 cota10 at10 mx9 az8 pr4 pt2 im4 nl4 qa3 sa4 us3 lv2',
+'單車哥':'au10 my5 cn8 bh10 es10 mc10 ca10 gb10 hu10 be10 it10 sg10 jp10 ae10 cota10 br10 at10 hk4 mx9 az8 pr4 pt2 im4 tr2 nl4 qa3 sa4 us3 lv2',
+'卡肉':'au9 my3 cn7 bh10 es10 mc10 ca9 at10 gb10 hu10 be10 it10 sg9 jp9 cota10 mx10 br10 ae10 az9 hk3 pr4 pt2 im5 tr2 nl5 qa4 sa4 us4 lv3',
+'潘子':'au9 my3 cn7 bh10 es10 mc10 ca9 at10 gb10 hu10 be10 it10 sg9 jp9 cota10 mx10 br10 ae10 az9 hk3 pr4 pt2 im5 tr2 nl5 qa4 sa5 us4 lv3',
+'松鼠':'be9 it9 sg7 my2 jp7 cota8 mx8 br8 ae8 au6 cn4 bh9 es8 mc7 ca6 az7 at10 gb9 hu8 pr3 hk1 pt2 im5 tr2 nl5 qa4 sa5 us4 lv3',
+'喬哥':'au2 cn2 bh4 az2 es3 mc2 ca1 pr2 at5 gb4 hk1 hu3 be3 it3 sg1 jp1 mx2 cota2 br2 ae3 pt2 im2 tr2 nl1 qa1 sa1',
+'少爺':'au7 cn5 bh10 es9 mc8 ca7 az8 at10 gb10 hu9 be9 it9 sg7 my1 jp7 cota8 mx8 br8 ae9 pr4 hk2 pt2 im5 tr2 nl5 qa4 sa5 us4 lv3',
+'瓦斯':'my1 jp7 mx8 br8 ae9 au6 bh9 cn4 az7 es8 mc7 ca6 pr4 at10 gb9 hk2 hu8 be8 it8 sg6 cota7 pt2 im5 tr2 nl5 qa4 sa5 us4 lv3',
+'摩納哥王子':'au6 bh9 cn4 az7 es8 mc7 ca6 pr4 at10 gb9 hk2 hu8 be8 it8 sg6 jp6 cota7 mx7 br7 ae8 pt2 im5 tr2 nl5 qa4 sa5 us4 lv3',
+'牛奶仔':'au5 bh8 cn3 az6 es7 mc6 ca5 pr3 at9 gb8 hk1 hu7 be7 it7 sg5 jp5 mx6 cota6 br6 ae7 pt2 im5 tr2 nl5 qa4 sa5 us4 lv3',
+'阿邦':'au5 bh7 cn3 az5 es6 mc5 ca5 pr2 at7 gb7 hk1 hu6 be6 it5 sg5 jp5 mx5 cota5 br5 ae6 pt1 im4 tr1 sa4 us4 nl4 qa3 lv3',
+'皇帝':'au5 bh8 cn3 az6 es7 mc6 ca5 pr3 at9 gb8 hk1 hu7 be7 it7 sg5 jp5 mx6 cota6 br6 ae7 pt2 im5 tr2 nl5 qa4 sa5 us4 lv3',
+'十一郎':'bh5 im4 pt1 es5 mc5 az5 pr2 at6 gb5 hu5 be5 nl5 it5 tr1 cota5 mx5 br5 qa4 sa5 ae5 au4 us4 ca4 sg4 jp4 lv3 cn2',
+'關羽':'bh3 sa3 au3 im2 us3 es3 mc3 az3 ca3 gb3 at3 pr1 hu3 be3 nl3 it3 sg3 jp3 cota3 mx3 br3 ae3 qa2 lv2 cn1',
+'陳皮':'bh3 sa3 au3 az3 us3 mc3 es3 ca3 at3 gb3 hu3 be3 nl3 it3 sg3 jp3 qa3 cota3 mx3 br3 lv3 ae3 cn2 im2',
+'超商':'nl2 it2 sg2 jp2 qa3 cota2 mx2 br2 lv2 ae2 au1 cn1 bh1 sa1 us1 im1 mc1 es1 ca1 at1 gb1 be1 hu1 az1',
+'熊男':'sa2 az2 br2 au1 cn1 jp1 bh1 us1 im1 mc1 es1 ca1 at1 gb1 be1 hu1 nl1 it1 sg1 cota1 mx1 lv1 qa1 ae1',
+'可樂瓶':'it2 az2 sg2 cota2 mx2 br2 lv2 qa2 ae2 im1 mc1 es1 ca1 at1 gb1 be1 hu1 nl1',
+'機車二代':'ae1 au1 cn1 jp1 bh1 sa1 us1',
+'太子':'au1 cn1 jp1 bh1 sa1 us1 im1 mc1 es1 ca1 at1 gb1 be1 hu1 nl1 it1 az1 sg1 cota1 mx1 br1 lv1 qa1 ae1',
+'嘎比':'au1 cn1 jp1 bh1 sa1 us1 im1 mc1 es1 ca1 at1 gb1 be1 hu1 nl1 it1 az1 sg1 cota1 mx1 br1 lv1 qa1 ae1',
+'哈甲':'au1 cn1 jp1 bh1 sa1 us1 im1 mc1 es1 ca1 at1 gb1 be1 hu1 nl1 it1 az1 sg1 cota1 mx1 br1 lv1 qa1 ae1',
+'林北':''};
+const FAV0={'老漢':'gb hu','潘子':'mx nl','摩納哥王子':'it az','頭哥':'my hk','牛奶仔':'sg at','陳皮':'hu qa','皇帝':'ca lv','卡肉':'sg mc','國防部長':'az sa','單車哥':'at','瓦斯':'it br','松鼠':'hu','豪肯伯':'gb br','少爺':'tr','哈甲':'nl','熊男':'mx','太子':'ca'};
+const STP=[0,1,2.5,4.5,7,10],STREET=['mc','sg','az','sa','lv'],NSTAR=n=>STP.filter((v,i)=>i&&n>=v).length;
+// p.k＝{賽道:點數}、p.kl＝{賽道:最後一次跑的年份}、p.fv＝[拿手賽道]
+const skP=p=>{if(!p.k){p.k={};for(const x of(EXP0[p.n]||'').split(' ')){const m=x.match(/^([a-z]+)(\d+)$/);if(m)p.k[m[1]]=+m[2]}p.kl={};p.fv=(FAV0[p.n]||'').split(' ').filter(Boolean)}return p},
+starOf=(p,t)=>NSTAR(skP(p).k[t]||0),isFav=(p,t)=>skP(p).fv.includes(t),addK=(p,t,v)=>{skP(p);p.k[t]=Math.round(clamp((p.k[t]||0)+v,0,10)*100)/100};
+// 舊存檔：過了幾季，就當作每年都跑過當季賽曆
+function skFix(S){let c=0;if(!S.pp)return 0;for(const p of Object.values(S.pp))if(!p.k){skP(p);c=1;if(S.y>2026&&p.ro==='d')for(const x of calS(S))addK(p,x.k,Math.min(S.y-2026,Math.max(0,p.age-18)))}return c}
+// ---- 前輩帶領 ---- 25 歲以下年輕、28 起成熟、35 起資深
+const ageK=a=>a<=25?'y':a<=27?'m':a<=34?'a':'s',AGEN={y:'年輕車手',m:'車手',a:'成熟車手',s:'資深車手'},GROW={y:-.15,m:0,a:.3,s:.45},FAMI={y:-.15,m:0,a:.25,s:.5};
+const REL0=JSON.stringify(REL);
+function applyRel(S){const b=JSON.parse(REL0);for(const k in REL)delete REL[k];Object.assign(REL,b);if(S&&S.rl)for(const[a,c,v]of S.rl)for(const[x,y]of[[a,c],[c,a]]){const r=REL[x]??=[[],[],[],[]];r[1]=r[1].filter(n=>n!==y);if(v&&!r[0].includes(y))r[0]=[...r[0],y]}}
+const relOf=(a,b)=>{const h=(x,y,k)=>REL[x]&&REL[x][k].includes(y);return h(a,b,1)||h(b,a,1)?0:h(a,b,0)||h(b,a,0)?1.3:1};
+// 這位年輕車手的隊友能帶他多少。g 成長、f 熟悉賽道
+function mentor(S,n){const p=S.pp[n],i=S.gd.indexOf(n);if(!p||i<0||p.age>25)return null;const m=S.pp[S.gd[i^1]];if(!m)return null;const k=ageK(m.age),r=k==='y'||k==='m'?1:relOf(n,m.n);return{m:m.n,k,r,g:GROW[k]*r,f:FAMI[k]*r}}
+const senior=S=>S.gd.some((n,i)=>TEAM0[i>>1].id===S.team&&S.pp[n]&&S.pp[n].age>=35);
+// 搭檔兩季以上，前輩和年輕車手的關係會變好
+const duoK=(a,b)=>[a,b].sort().join('|');
+function duoYear(S,old,left){const D={},nw=[];S.rl=old.rl||[];for(let i=0;i<22;i+=2){const[a,b]=[old.gd[i],old.gd[i+1]],k=duoK(a,b),n=((old.duo||{})[k]||0)+1;D[k]=n;const p=old.pp[a],q=old.pp[b];if(n<2||!p||!q||Math.min(p.age,q.age)>25||Math.max(p.age,q.age)<28)continue;
+    const r=relOf(a,b),me=TEAM0[i>>1].id===old.team&&!left,ok=me?Math.min(old.tr[i],old.tr[i+1])>=60:rnd()<.5;if(r===1.3||r===0&&!ok||rnd()>=(r?.35:.3))continue;
+    S.rl=[...S.rl.filter(x=>duoK(x[0],x[1])!==k),[a,b,r?1:0]];if(me)nw.push({e:'🤝',ok:1,t:r?`${a}和${b}一起待久了，現在是好朋友`:`${a}和${b}終於和解，不再互相躲著走`})}
+  S.duo=D;applyRel(S);return nw}
+// 連續三年沒跑掉一星，最低留兩星
+function skYear(P,y){for(const p of Object.values(P)){skP(p);for(const t in p.k){const g=y-1-(p.kl[t]??2025),s=NSTAR(p.k[t]);if(g>0&&g%3===0&&s>2)p.k[t]=STP[s-1]}}}
+// ---- 練習賽 ----
+const PRA={long:['🛞','長距離測試','正賽輪胎磨損少 4%，進站估算更準'],lap:['⏱️','單圈測試','排位每圈快 0.07 秒'],fam:['🗺️','熟悉賽道','三星以下的車手，這週末多一星'],part:['🔬','測試新零件','開發中的零件，失敗率少 12%']},
+praTx=(k,sp)=>sp?PRA[k][2].replace(' 4%',' 2.4%').replace('0.07','0.04').replace('12%','8%'):PRA[k][2];
+const praNo=(S,k,W)=>k==='part'&&!(S.co&&S.co.pj.length)?'目前沒有開發中的零件':k==='fam'&&!S.gd.some((n,i)=>TEAM0[i>>1].id===S.team&&starOf(S.pp[n],W.trk)<=3)?'兩位車手都很熟了':'';
+function praPick(S,W){const L=S.gd.filter((n,i)=>TEAM0[i>>1].id===S.team).map(n=>starOf(S.pp[n],W.trk)),T=TRACKS[W.trk];return Math.min(...L)<=1?'fam':S.co&&S.co.pj.some(p=>!p.ts)&&S.r%3===1?'part':STREET.includes(W.trk)||T.ot<.8?'lap':'long'}
+var skCtx=null; // 畫面那邊提供：()=>[週末, 賽季, 存檔, 進站估算誤差]
+// 把熟練度和練習賽套進這一場。由 newQuali 呼叫，每場只算一次
+function skGo(R){if(!skCtx)return;const[W,S,put,hint]=skCtx();if(!W||W.ex||!S||!S.pp||R.skd)return;R.skd=1;const t=TRACK.id,sp=W.S.length>2,z=sp?.6:1,st=STREET.includes(t)?1.5:1;
+  if(!W.pr)W.pr=praPick(S,W);if(praNo(S,W.pr,W))W.pr='long';
+  if(!W.ap){W.ap={};for(let i=0;i<22;i+=2){const id=TEAM0[i>>1].id,m=Math.min(...[0,1].map(j=>starOf(S.pp[S.gd[i+j]]||{n:''},t)));W.ap[id]=m<=1&&rnd()<.6?'fam':rnd()<.5?'long':'lap'}
+    if(W.pr==='part')for(const p of S.co.pj)p.ts=Math.min(.2,(p.ts||0)+(sp?.08:.12));S.we=W;put(S)}
+  for(const c of R.cars){const d=DRIVERS[c.i],p=S.pp[d.name];if(!p)continue;const k=c.mine?W.pr:W.ap[d.team];let s=starOf(p,t);if(k==='fam'&&s<=3)s++;c.sk=s;c.fav=isFav(p,t);const e=s-3,M=mentor(S,p.n);
+    c.quali+=-e*.03*st-(c.fav?.04:0)-(k==='lap'?.07*z:0);c.yr=(c.yr||0)+(e<0?-e*.0133:-e*.015)*st;c.em=Math.max(.6,(1-e*.1)*(M&&M.k==='y'?1.1:1));if(k==='long')c.wk=1-.04*z;
+    if(c.em>1){if(!c.crashLap&&rnd()<(103-d.st)*.0011*TRACK.sc*(TRACK.part||1)*(c.em-1))c.crashLap=1+Math.floor(rnd()*(TRACK.laps-2))}else if(c.crashLap&&rnd()<1-c.em)c.crashLap=0}
+  if(W.pr==='long')for(const c of R.cars)if(c.mine)hint[c.i]=Math.round((hint[c.i]||0)*.5)}
+// 跑完一場：累積熟練度，偶爾開發出新的拿手賽道
+function skRound(S,R,o,W){const t=TRACK.id,sp=R.sp,x=[...R.cars].sort((a,b)=>a.quali-b.quali);
+  o.forEach((c,i)=>{const n=DRIVERS[c.i].name,p=S.pp[n];if(!p)return;const s0=starOf(p,t);if(sp){addK(p,t,.15);return}
+    const M=mentor(S,n);addK(p,t,(c.out?.5:1)+(M?M.f:0)+((c.mine?W.pr:W.ap&&W.ap[TEAM0[c.i>>1].id])==='fam'?.3:0));p.kl[t]=S.y;const s1=starOf(p,t);
+    if(c.mine&&s1>s0&&s1===5)S.co.news.push({e:'🗺️',ok:1,t:`${n}已經把${TRACKS[t].n}摸透了，熟悉度滿星`});
+    if(c.out||s1<2||p.fv.length>1||p.fv.includes(t))return;const up=x.indexOf(c)-i;
+    if(rnd()<(i===0?.22:i<3?.1:up>=6?.1:0)){p.fv.push(t);if(c.mine||avg(p)>=84)S.co.news.push({e:'💫',ok:c.mine?1:0,t:`${TRACKS[t].n}成了${n}的拿手賽道`})}})}
 </script><script>
 // ===== 更新日誌：最新的放最上面，遊戲內和 README 都從這裡產生 =====
 // [版本, 日期, 一句話, [[圖示, 標題, 說明], …]]
 const LOG=[
+['1.1.0','2026-12-31','賽道會記得誰跑過它',[
+['🗺️','賽道熟練度','車手對每條賽道有 0 到 5 星，開局照真實資歷。越熟越快，也越少失誤，街道賽差距最大。'],
+['💫','拿手賽道','每位車手最多兩條。新人可以靠好成績，在生涯中開發出來。'],
+['🤝','前輩帶領','28 歲以上的隊友能讓年輕車手成長更快，35 歲以上效果更好。兩個人的關係也有影響。'],
+['⏱️','練習賽','每個週末選一個重點：長距離、單圈、熟悉賽道或測試新零件。也可以照工程師的建議。'],
+['⚠️','虛擬安全車','小事故時全場減速一到兩圈，差距不變，進站比較省。'],
+['🟥','正賽紅旗','嚴重事故或大雨會中斷比賽。可以免費換胎，再重新亮燈起跑。'],
+['🛞','輪胎大改版','每條賽道有自己的配方（C1 到 C5），各站策略不一樣。新胎要先暖胎，正賽套數有限，用過頭還會爆胎。'],
+['📰','冬季頭條','每季開始前先看《圍場週報》：誰換隊、誰退休、誰拿到席位，還有引擎和賽曆的變動。'],
+['🏎️','新車發表','兩位車手亮相，由你決定要放話爭冠、穩紮穩打，還是壓低期待。老闆會記得你說過什麼。'],
+['⏱️','季前測試','三天只能做好一件事。測試重點會影響開季幾站，也決定媒體看得準不準。'],
+['📊','戰力評估','媒體預測 11 隊和引擎製造商的排名，季末再回頭對答案。'],
+['🏆','新成就','季末名次比媒體預測高 4 名以上，就能拿到「打臉專家」。'],
+['🥇','車手地位','新簽的車手不再自動排到第一位。總部的人員頁可以指定一號車手，或讓兩人平等。'],
+['🔁','轉會更合理','有實績的車手會挑車隊，強隊也會先留住主力。頂級車手去後段車隊變得極為罕見，真的發生時，頭條會寫原因。'],
+['🪑','儲備車手','自由身和到期的儲備可以直接簽，不用再跑完整套談判；自家儲備也能續約。'],
+['🛠️','修正','技術總監代管在新賽季會馬上開工，開新賽季前也會先問清楚，並更換一批人物暱稱。'],
+['🎵','新音樂','季前準備有自己的配樂。']]],
 ['1.0.1','2026-12-31','每條賽道都有自己的聲音',[
 ['🎵','新增 14 首原創配樂','總部、談判、排位和頒獎都有自己的音樂。'],
 ['🌏','當地曲風','正賽先播符合當地風格的曲子，例如鈴鹿的三味線、聖保羅的森巴，再和其他曲子輪播。'],
@@ -3038,7 +3292,7 @@ pr:{pts:[[498.8,338.7],[632.8,440.6],[636.7,442.4],[640.8,441.6],[643.1,438.2],[
 hk:{pts:[[166.2,425.0],[131.8,363.7],[97.8,307.8],[96.5,303.2],[97.4,298.5],[115.8,251.0],[122.1,237.9],[136.5,215.5],[149.9,198.3],[264.4,66.6],[266.1,64.9],[270.4,62.8],[275.1,62.0],[279.6,63.9],[283.3,67.0],[289.0,74.7],[293.7,85.9],[295.1,105.2],[297.9,117.0],[302.7,125.4],[307.6,130.7],[315.8,135.9],[337.1,147.4],[361.0,159.2],[410.1,179.9],[428.4,186.4],[449.4,192.4],[470.7,197.1],[489.8,200.6],[516.2,203.9],[552.5,205.8],[571.9,205.1],[591.2,203.1],[615.1,199.4],[636.3,194.1],[659.4,186.8],[704.5,169.0],[851.0,104.8],[855.7,103.7],[860.3,105.0],[862.9,109.0],[863.5,111.3],[862.9,113.7],[860.1,117.5],[791.6,167.6],[690.0,242.1],[681.3,246.4],[669.4,248.0],[538.8,238.7],[534.0,238.9],[531.9,239.7],[528.8,243.3],[527.1,250.4],[527.2,262.5],[529.2,276.9],[533.5,288.2],[539.9,298.5],[547.7,307.8],[551.5,313.9],[553.1,321.0],[553.3,325.9],[551.5,332.9],[548.7,339.6],[544.8,345.7],[538.4,353.0],[527.5,362.6],[467.2,407.4],[392.6,461.4],[386.3,465.1],[379.5,467.7],[372.4,468.8],[357.9,467.4],[351.1,465.0],[344.8,461.4],[337.1,455.4],[255.5,369.2],[251.6,366.3],[245.0,363.3],[232.9,364.0],[228.7,366.2],[223.6,371.4],[221.1,375.5],[219.1,382.5],[219.2,387.3],[221.2,396.7],[233.4,428.4],[235.8,432.6],[241.7,440.2],[247.6,444.4],[268.2,451.7],[274.7,455.0],[280.2,459.7],[303.2,487.8],[308.3,498.7],[308.5,503.5],[307.2,510.6],[302.9,516.4],[272.8,540.9],[264.6,546.0],[257.6,547.7],[252.7,548.0],[243.2,546.5],[236.9,543.0],[229.6,536.6],[218.4,520.8]],line:[166,425],pin:[225,531],pout:[118,341],off:16,lab:[["Nordkurve",[108,324],1],["Einfahrt",[277,63],1],["Spitzkehre",[863,111],1],["Sachskurve",[220,380],-1],["Südkurve",[255,548],1]]}});
 // ===== 聲音：原創配樂，以 MuseScore MS Basic 樂器庫（MIT）演奏後錄成 =====
 const AU=(()=>{
-  let rg=null,x=null,mus,sfx,lp,nb,scene='menu',cur=null,B={};const on={m:'auto',s:true},RACE=['rock','dnb','night','orc'],LEN={rock:80.96386,dnb:77.24138,menu:58.18182,hq:92.30769,ng:62.60870,quali:76.8,night:96,orc:86.15385,win:64,med:64,eu:69.56522,des:69.56522,jp:61.53846,cn:71.64179,sea:56.47059,us:64.86486,lat:70.58824};let pre=null,ge=RACE[Math.floor(Math.random()*4)],rn=ge,fast=false;
+  let rg=null,x=null,mus,sfx,lp,nb,scene='menu',cur=null,B={};const on={m:'auto',s:true},RACE=['rock','dnb','night','orc'],LEN={rock:80.96386,dnb:77.24138,menu:58.18182,hq:92.30769,ng:62.60870,quali:76.8,night:96,orc:86.15385,win:64,ps:66.20690,med:64,eu:69.56522,des:69.56522,jp:61.53846,cn:71.64179,sea:56.47059,us:64.86486,lat:70.58824};let pre=null,ge=RACE[Math.floor(Math.random()*4)],rn=ge,fast=false;
   // 賽道的當地曲風；沒列的賽道只播通用曲
   const LOC={},LO={med:'es ma pt it im mc pr',eu:'gb be nl at hu hk',des:'bh sa qa ae az tr',jp:'jp',cn:'cn',sea:'sg my bkk hn',us:'us cota lv nj ca',lat:'mx br'};for(const k in LO)for(const t of LO[k].split(' '))LOC[t]=k;
   // 每場輪換：先播當地曲，播完接通用曲，之後兩邊輪流
@@ -3077,6 +3331,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const NS='pitwall.v1',load=()=>{try{return JSON.parse(localStorage.getItem(NS))||{}}catch{return{}}},save=o=>{try{localStorage.setItem(NS,JSON.stringify({...load(),...o}))}catch{}};
 const DESC={"sm": "重返王座的霸主，賽車和引擎都是頂級。拿不到冠軍就算失敗，引擎偶爾會出事。", "ym": "太久沒贏的豪門。底盤和起步一流，但策略組常出包，車迷和董事會都沒耐心了。", "dn": "進站和策略都是頂尖水準。自己做引擎才剛起步，賽車脾氣也比較難捉摸。", "mg": "沒有自家引擎的衛冕冠軍，買三芒星的引擎來打三芒星。", "xn": "車好開、進站快，專門培養新人。跟大牛是一家人，有靠山也有束縛。", "fl": "換上頂級引擎重新出發。賽車還差一截，但隨時可能往上衝。", "jx": "預算最少的實在派。進站全場最慢，要靠策略搶分。", "sh": "資金雄厚的新車廠，什麼都自己做，引擎還很容易故障。", "wl": "昔日的冠軍老店。賽車偏重，正在一步步重建。", "fy": "設施最新、口袋很深，但紅日引擎每圈慢一秒，成長空間也最大。", "rw": "全新車隊，什麼都從零開始，拿到第一分就是奇蹟。"};
 const HARD={sm:'壓力最大',ym:'期待很高',dn:'爭冠',mg:'爭勝',xn:'適合新手',fl:'搶分',jx:'搶分',sh:'搶分',wl:'困難',fy:'非常困難',rw:'地獄'};
+// 某台車某種胎的庫存，例如「新 2 舊 1」
+const setTx=(c,t)=>{if(wetTy(t))return'';const n=c.sets[t].filter(x=>!x).length,o=c.sets[t].length-n;return n||o?[n?`新 ${n}`:'',o?`舊 ${o}`:''].filter(Boolean).join(' '):'用完'};
 const TY=t=>`<span class="ty" style="border-color:${TYRES[t].color}" title="${TYRES[t].n}">${t}</span>`;
 const LOGO=window.LOGO,badge=t=>`<i class="tg tg-${t.id}"></i>`;{const s=document.createElement('style');s.textContent=Object.entries(LOGO).map(([k,v])=>`.tg-${k}{background-image:url(${v.i})}`).join('');document.head.append(s)}
 const hex=t=>{const K=[['空力',t.aero],['底盤',t.chassis],['進站',t.pit],['策略',t.strat],['財力',t.money],['底蘊',t.base]],P=(i,r)=>{const a=-Math.PI/2+i*Math.PI/3;return[120+Math.cos(a)*r,112+Math.sin(a)*r]},poly=f=>K.map((k,i)=>P(i,f(k)).map(v=>v.toFixed(1)).join()).join(' ');
@@ -3086,7 +3342,7 @@ let sel=load().team||'xn',R=null,speed=1,last=0,evI=0,ask=null,real=!!load().rea
 // 電腦版：整頁剛好一個畫面，依視窗大小等比縮放
 let dk=false;function fit(){const w=innerWidth,h=innerHeight,on=w>=1000&&h>=520,z=on?Math.max(.7,Math.min(2,h/720,w/1240)):1,E=document.documentElement,ch=on!==dk;dk=on;E.classList.toggle('dk',on);E.style.setProperty('--z',z);E.style.setProperty('--h',h/z+'px');if(ch&&screen==='res'&&RS)rTabTo(+($('#rTabs [aria-pressed=true]')?.dataset.i||0))}
 addEventListener('resize',()=>{fit();mbFit()});
-const show=s=>{screen=s;if(s!=='cal'&&s!=='hq')$('#tst').hidden=true;setBg(s);for(const i of['home','info','pick','cal','ev','hq','ng','fin','reg','wk','pre','race','res'])$('#'+i).hidden=i!==s;scrollTo(0,0);coach(s)};
+const show=s=>{screen=s;if(s!=='cal'&&s!=='hq')$('#tst').hidden=true;setBg(s);for(const i of['home','info','pick','cal','ev','hq','ng','fin','reg','ps','wk','pre','race','res'])$('#'+i).hidden=i!==s;scrollTo(0,0);coach(s)};
 // 背景：目前賽道的輪廓，上面有幾台車在跑。比賽、首頁、選隊和頒獎典禮不顯示
 function setBg(s){const e=$('#bg');if(!e)return;const off=s==='home'||s==='race'||s==='pick'||s==='fin';e.hidden=off;if(off)return;const d=outline(TRACK.id),k=TRACK.id+sel;if(e.dataset.k===k)return;e.dataset.k=k;
   const me=LOGO[sel].bg,T=TEAMS.filter(t=>t.id!==sel).slice(0,7).map(t=>LOGO[t.id].bg),v=26,g=GEOD[TRACK.id].line;
@@ -3101,7 +3357,7 @@ function goHome(){finRun++;$('#cf').hidden=true;AU.rain(0);R=null;ask=null;AU.se
 let HT=TRACKS.gb,liveT=0,trk='gb',WE=null;
 function drawHome(){{const L=load(),n=L.lv!==VER&&(L.season||L.hist),b=$('#hV');b.className=n?'new':'';b.innerHTML=`${n?'<i>新</i>':''}${VER} 更新日誌`}{const T=Object.values(TRACKS);HT=T[Math.floor(Math.random()*T.length)];setTrack(HT.id)}$('#hT').textContent=`${HT.f} ${HT.n}，${HT.km} 公里，${HT.laps} 圈`;
   const S=season(),go=S&&S.r<calS(S).length,nx=go&&calS(S)[S.r],st=S&&TEAMS.find(t=>t.id===S.team);
-  const m=[...(S?[['cont','🏁',go?`繼續 ${S.y} 賽季`:`${S.y} 賽季總結`,go?`${st.name}，第 ${nx.r} 站 ${TRACKS[nx.k].n}`:`${st.name}，準備 ${S.y+1} 賽季`],['pick','🆕','開新賽季','重新選一支車隊']]:[['pick','🏁','開始賽季','挑一支車隊，跑完整個 2026']]),['gal','🗺️','賽道圖鑑',`${Object.keys(TRACKS).length} 條，可以試跑`],['me','🪪','個人檔案',`成就 ${Object.keys(load().ach||{}).length} / 45`],['hist','📊','比賽紀錄','最近 20 場'],['help','📖','怎麼玩','3 分鐘上手'],['save','💾','存檔','匯出與匯入'],['rep','💬','回報問題','複製版本資訊']];
+  const m=[...(S?[['cont','🏁',go?`繼續 ${S.y} 賽季`:`${S.y} 賽季總結`,go?`${st.name}，第 ${nx.r} 站 ${TRACKS[nx.k].n}`:`${st.name}，準備 ${S.y+1} 賽季`],['pick','🆕','開新賽季','重新選一支車隊']]:[['pick','🏁','開始賽季','挑一支車隊，跑完整個 2026']]),['gal','🗺️','賽道圖鑑',`${Object.keys(TRACKS).length} 條，可以試跑`],['me','🪪','個人檔案',`成就 ${Object.keys(load().ach||{}).length} / ${ACH.length}`],['hist','📊','比賽紀錄','最近 20 場'],['help','📖','怎麼玩','3 分鐘上手'],['save','💾','存檔','匯出與匯入'],['rep','💬','回報問題','複製版本資訊']];
   $('#menu').innerHTML=m.map((x,i)=>`<button ${i?'':'class="main"'} style="--i:${i}" ${x[0]?`data-m="${x[0]}"`:'disabled'}><span aria-hidden="true">${x[1]}</span><span>${x[2]}<small>${x[3]}</small></span></button>`).join('');
   const s=c=>TEAMS.map(t=>`<button data-t="${t.id}" ${c?'tabindex="-1" aria-hidden="true"':`aria-label="選擇${t.name}"`} style="--b:${LOGO[t.id].bg}"><img src="${LOGO[t.id].l}" alt=""></button>`).join('');
   if(!$('#strip button'))$('#strip>div').innerHTML=s(0)+s(1);
@@ -3142,7 +3398,7 @@ $('#iB').addEventListener('change',async e=>{if(e.target.id!=='svF')return;const
 $('#menu').onclick=e=>{const m=e.target.closest('button')?.dataset.m;if(m==='pick'){AU.fx.ok();drawPick();show('pick')}else if(m==='cont'){AU.fx.ok();toCal()}else if(m==='gal'){AU.fx.ok();toGal()}else if(m)info(m)};
 $('#strip').onclick=e=>{const b=e.target.closest('button');if(b){show('pick');choose(b.dataset.t)}};
 document.addEventListener('click',e=>{if(e.target.closest('[data-go=home]'))goHome()});
-let iTab=0;const HGRP=[['比賽',['一場比賽的流程','排位','正賽','衝刺賽','天氣']],['經營',['車隊總部','引擎合約與自研','車隊難題']],['車手',['車手與人員','人氣、金主與老將','信任']],['事件',['規則週期','受傷、處罰與決裂','主場與夢想','場外事件與記者會']],['其他',['成就與圖片卡','音樂','電腦快捷鍵','製作與授權']]];
+let iTab=0;const HGRP=[['比賽',['一場比賽的流程','練習賽','排位','正賽','輪胎','衝刺賽','天氣']],['經營',['車隊總部','引擎合約與自研','車隊難題']],['車手',['車手與人員','賽道熟練度','前輩帶領','人氣、金主與老將','信任']],['事件',['季前準備','規則週期','受傷、處罰與決裂','主場與夢想','場外事件與記者會']],['其他',['成就與圖片卡','音樂','電腦快捷鍵','製作與授權']]];
 function helpTab(i){iTab=i;for(const b of $$('#iT button'))b.setAttribute('aria-pressed',+b.dataset.i===i);for(const s of $$('.cols section'))s.hidden=!HGRP[i][1].includes(s.firstChild.textContent)}
 // 更新日誌
 let lgI=0;function logPage(i=0){lgI=i;const[v,d,s,x]=LOG[i];$('#iH').textContent='更新日誌';save({lv:VER});
@@ -3151,24 +3407,29 @@ $('#iB').addEventListener('click',e=>{const b=e.target.closest("[data-lv]");if(!
 $('#hV').onclick=()=>{AU.fx.ok();logPage()};
 function info(m){if(m==='rep'){repPage();return}if(m==='me'){mePage(0);return}const h=load().hist||[];$('#iH').textContent=m==='hist'?'比賽紀錄':m==='save'?'存檔':'怎麼玩';if(m==='save'){svIn=null;svDraw();show('info');return}
   $('#iB').innerHTML=m==='hist'?(h.length?`<div class="hs"><div><table><tr><th>日期</th><th>賽道</th><th>車隊</th><th>名次</th><th>積分</th></tr>${h.map(x=>`<tr><td class="n">${x.d}</td><td>${(TRACKS[x.k]||TRACKS.gb).n}${x.s?'衝刺':''}</td><td><i class="tg tg-${x.t}"></i>${TEAMS.find(t=>t.id===x.t).name}</td><td>${x.c.map(c=>`${c[0]} ${c[1]?'P'+c[1]:'退賽'}`).join('、')}</td><td class="n">${x.p}</td></tr>`).join('')}</table><p class="dim" style="margin-top:12px">保留最近 20 場，只存在這個瀏覽器。</p></div>`+((load().past||[]).length?`<div><h2>歷年成績</h2><ul>${load().past.map(x=>`<li>${x.y}：${TEAMS.find(t=>t.id===x.t).name}車隊榜第 ${x.p}。車手冠軍是${x.d}，車隊冠軍是${TEAMS.find(t=>t.id===x.c).name}</li>`).join('')}</ul></div>`:'')+'</div>':'<p>還沒有紀錄。跑完一場正賽，成績就會出現在這裡。</p>')
-  :`<div class="cols"><h2>一場比賽的流程</h2><p>選一支車隊，開季會公布整年賽曆，之後照順序一站一站跑。每一站先看天氣預報，跑排位、選起步輪胎，再跑正賽。衝刺週末會先多跑衝刺排位和衝刺賽。車手的信任會延續整季。</p>
+  :`<div class="cols"><h2>一場比賽的流程</h2><p>選一支車隊，開季會公布整年賽曆，之後照順序一站一站跑。每一站先看天氣預報，安排練習賽，再跑排位、選起步輪胎，再跑正賽。衝刺週末會先多跑衝刺排位和衝刺賽。車手的信任會延續整季。</p>
   <h2>排位</h2><ul><li>分 Q1、Q2、Q3，前兩節各淘汰最慢的 6 台。</li><li>每台車只有 5 套新軟胎，三節要分著用。</li><li>越晚出場賽道越快，但可能塞車或遇到紅旗。</li></ul>
-  <h2>正賽</h2><ul><li>推進比較快，但輪胎掉得也快；保胎相反。</li><li>電能用攻擊模式比較好超車，電量不夠就切充電。</li><li>一定要用過兩種輪胎，否則加罰 30 秒。</li><li>平常進站約損失 20 秒，安全車期間只要一半左右。</li><li>安全車熄燈進站後，由領先者決定何時加速。過起終點線前不能超車。</li></ul>
+  <h2>正賽</h2><ul><li>推進比較快，但輪胎掉得也快；保胎相反。</li><li>電能用攻擊模式比較好超車，電量不夠就切充電。</li><li>一定要用過兩種輪胎，否則加罰 30 秒。</li><li>平常進站約損失 20 秒，安全車期間只要一半左右。</li><li>小事故會用虛擬安全車：全場減速一到兩圈，差距不變，進站也比較省。</li><li>嚴重事故或雨太大會出紅旗。比賽中斷，可以免費換胎，再重新起跑。</li><li>安全車熄燈進站後，由領先者決定何時加速。過起終點線前不能超車。</li></ul>
+  <h2>練習賽</h2><ul><li>每個週末選一個重點：長距離、單圈、熟悉賽道或測試新零件。</li><li>工程師會先選好建議的項目，不想管可以直接去排位。</li><li>衝刺週末練習時間短，效果比較小。</li></ul>
+  <h2>輪胎</h2><ul><li>乾胎分 C1 到 C5，C1 最硬、最耐跑，C5 最軟、最快。每站從中選三種當硬胎、中性胎和軟胎，週末頁看得到。</li><li>剛換上的胎是冷的，頭一兩圈比較慢，越硬暖得越久。推進暖得快，安全車期間會變冷。</li><li>正賽的套數有限。排位用過的軟胎只剩舊的，早淘汰的車手反而留著新胎。</li><li>超過壽命還硬撐，每圈都可能爆胎，得慢慢開回維修站。</li></ul>
   <h2>衝刺賽</h2><ul><li>約 100 公里，不強制換胎，前八名得 8、7、6、5、4、3、2、1 分。</li><li>衝刺排位較短，乾地時 SQ1、SQ2 限用中性胎，SQ3 用軟胎。</li><li>衝刺賽名次不影響正賽起跑位置。</li></ul>
   <h2>天氣</h2><ul><li>每一場都有自己的降雨預報，越接近開賽越準，策略能力高的車隊誤差較小。</li><li>起步可以選乾胎或雨胎。雨快到時，用半雨胎起步能省一次進站，但雨沒來會慢很多。</li><li>賽道濕度超過 20% 左右，換半雨胎比較快；超過 75% 左右換全雨胎。</li><li>賽道變乾時，雨胎會快速過熱磨損，要抓準時機換回乾胎。</li><li>雨天沒有兩種輪胎的規定，但比較容易撞車。乾胎硬撐最危險。</li></ul>
   <h2>車隊總部</h2><ul><li>從賽曆頁進入。每季先簽贊助，再安排研發。</li><li>前翼、底板、側箱和明年新車要用風洞時數，名次越後面時數越多，6 月底重算。懸吊、減重和可靠度只花錢。</li><li>FIA 每季評估三次引擎，落後的廠商可以多升級。</li><li>設施要一季以上才完工，但效果永久。</li><li>懶得管可以交給技術總監代管。</li></ul><h2>引擎合約與自研</h2><ul><li>客戶車隊向原廠買引擎，合約 1 到 3 季，價格在簽約時鎖定。上一季戰績越好的引擎越貴，合作越久折扣越多。</li><li>2029 年底以前每家最多供應 4 隊，2030 年起剩 2 隊。第 12 站後，其他車隊會開始搶名額。</li><li>換新引擎的第一季要磨合，季初每圈多慢約 0.25 秒。</li><li>除了小牛，客戶車隊都能自己造引擎，要 2 到 3 季，期間照付客戶費。</li></ul>
   <h2>車手與人員</h2><ul><li>車手合約到期又沒續約，季末就會離隊。想留人可以自己談，或在他的頁面交給副領隊。人員預設由副領隊續約，也能改成離隊。</li><li>買斷費可以分期，或拿自己的車手去換。</li><li>一年可以申請一次特別預算，條件沒做到可能被撤換。</li><li>先打電話給經紀人，再私下見面，最後到辦公室談合約。每一步至少隔一站。</li><li>當二號或儲備的車手比較願意跳槽；隊上有他不合的人，多半會被拒絕。</li><li>第 10 站以後，其他車隊會開始搶人，也包括你的車手。</li><li>簽約後可以先保密，自己選時間公布。被取代的車手會大受打擊，信任低於 40 的車手也會開得比較慢。</li><li>每位車手都有自己的賽道工程師。工程師越好，那位車手的信任上升越快；也可以對調兩人的搭配。</li></ul>
+  <h2>賽道熟練度</h2><ul><li>車手對每條賽道有 0 到 5 星。越熟，排位和正賽越快，也越不容易失誤。街道賽的差距更大。</li><li>每跑完一次就會累積，沒人帶大約 10 年滿星。連續三年沒跑會掉一星，最低留兩星。</li><li>拿手賽道每人最多兩條，會更快，信任也升得更多。新人可以靠好成績開發出來。</li></ul>
+  <h2>前輩帶領</h2><ul><li>25 歲以下的年輕車手，隊友是 28 歲以上成長快 30%，35 歲以上快 45%，熟悉賽道也更快。</li><li>兩位都是年輕車手，成長會慢 15%，失誤也多一點。</li><li>好朋友效果更好，不合就沒有幫助。同隊兩季以上，關係可能變好。</li><li>隊上有 35 歲以上的車手，研發失敗率少 2%。</li></ul>
   <h2>人氣、金主與老將</h2><ul><li>帶資車手速度普通，但坐上正式席位，每季都會帶錢進來。金主有滿意度，太低會撤資，滿意會加碼。叫他讓車、拒絕要求都會扣分。</li><li>車手有自己的車迷熱度，越紅的車手帶來越多周邊和贊助收入。叫人氣高的車手讓車，車迷會不高興。</li><li>退休的老將可以請來當青訓教官、車手教練或研發顧問，也可能轉行當總監。</li></ul>
   <h2>受傷、處罰與決裂</h2><ul><li>撞車或意外可能讓車手缺席 1 到 5 站，要從儲備、自由身或姊妹隊找人代打。</li><li>裁判會記處罰分，12 個月內滿 12 點要禁賽一站。常超車又不穩定的車手風險最高。</li><li>信任低於 15 又再惡化，車手可能季中就離開。他拿過的積分仍算車隊的。</li></ul>
   <h2>主場與夢想</h2><ul><li>車手看國籍，車隊看國籍，兩者都有主場。主場的好成績和壞成績都會放大；不穩定的車手在家鄉更容易失誤。</li><li>車手比較想去同國籍的車隊，也可能有一支兒時夢想的車隊，打過電話才會知道。</li></ul>
   <h2>信任</h2><p>進站時機抓得準、採納好建議，車手會更信任你。信任太低，他可能拒絕進站或讓車。</p>
   <h2>場外事件與記者會</h2><ul><li>兩站之間會發生一件事，選完才知道結果。有些事之後還有後續。</li><li>董事會太低會被撤換，車迷影響每站收入，士氣影響換胎速度。</li><li>記者會有話題才開。一直打太極，車迷會膩。</li><li>跟對手結怨太深，他們會找你麻煩。</li></ul>
   <h2>車隊難題</h2><ul><li>每支車隊都有自己的難題，會分四章，在接手後的三年內陸續發生，第四年有結局。</li><li>選擇和每年的作風會推動一個指標。結局有三種，沒有標準答案，都會永久改變車隊。</li><li>總部的「難題」頁看得到目前進度和走過的選擇。</li></ul>
+  <h2>季前準備</h2><ul><li>每季開始前，會看到冬季頭條、新車發表、季前測試和戰力評估。不想看可以交給副領隊。</li><li>放話爭冠會提高老闆期望，做到了加分，沒做到季末多扣信任。</li><li>測試重點會影響開季幾站，也決定媒體預測準不準。</li></ul>
   <h2>規則週期</h2><ul><li>2030 年開始，每 5 季規則大改一次，大改後第 3 季會小改。前一年開季就會公布。</li><li>大改時所有賽車重新設計，引擎實力和潛力重抽，車手對新車的適應也不同。強隊可能跌下來。</li><li>大改前一年的第 10 站後，要替新車選一個方向：求穩、押寶，或專攻一項。</li><li>新規則的第一年，常有車隊找到漏洞。可以抗議、照著做，或不管它。FIA 會在第 9 站後裁定。</li></ul>
-  <h2>成就與圖片卡</h2><ul><li>成就共 45 個，每隊 3 個，再加 12 個通用成就。換隊或開新賽季都不會消失，也不影響比賽。</li><li>同一隊完成 1、2、3 個，分別拿到銅、銀、金徽章和稱號。</li><li>在首頁的個人檔案，可以做圍場通行證和車手卡，存成圖片分享。</li></ul>
+  <h2>成就與圖片卡</h2><ul><li>成就共 46 個，每隊 3 個，再加 13 個通用成就。換隊或開新賽季都不會消失，也不影響比賽。</li><li>同一隊完成 1、2、3 個，分別拿到銅、銀、金徽章和稱號。</li><li>在首頁的個人檔案，可以做圍場通行證和車手卡，存成圖片分享。</li></ul>
   <h2>電腦快捷鍵</h2><p>空白鍵暫停或繼續；選車隊時用左右方向鍵切換；場外事件按數字鍵選擇。</p>
   <h2>音樂</h2><p>正賽會先播符合當地曲風的音樂，再輪流播其他曲子，最後幾圈會加快。按右上角的音符可以試聽、指定曲目或關掉。</p>
-  <h2>製作與授權</h2><p class="dim"><small>賽道輪廓改作自 bacinger/f1-circuits，MIT License，© 2019–2025 Tomislav Bacinger。河內賽道座標來自 © OpenStreetMap 貢獻者（ODbL），經 huypham85/final-lap（MIT License，© 2026 huypham85）整理。伊戈拉、曼谷、紐澤西依公開配置圖描繪，僅供參考。隊名與隊徽為虛構，配樂為本遊戲原創，樂器取樣來自 MuseScore_General 音色庫（MIT License，© 2000–2002 Frank Wen、2014–2017 Michael Cowgill、2018–2020 S. Christian Collins）。非官方作品，與任何賽事或車隊無關。</small></p></div>`;if(m!=='hist'){const C=$('.cols'),out=[];let s;for(const x of[...C.children]){if(x.tagName==='H2'){s=document.createElement('section');out.push(s)}s.append(x)}C.replaceChildren(...out);C.insertAdjacentHTML('beforebegin',`<div id="iT">${HGRP.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join('')}</div>`);$('#iT').onclick=e=>{const b=e.target.closest('button');if(b){AU.fx.sel(4);helpTab(+b.dataset.i)}};helpTab(iTab);$('#iT').insertAdjacentHTML('afterend','<button id="tutR">🎓 再看一次新手引導</button>');$('#tutR').onclick=e=>{e.stopPropagation();save({tut:{}});e.currentTarget.textContent='✓ 回到遊戲就會出現'}}show('info')}
+  <h2>製作與授權</h2><p class="dim"><small>賽道輪廓改作自 bacinger/f1-circuits，MIT License，© 2019–2025 Tomislav Bacinger。車手的賽道資歷整理自 F1DB（CC BY 4.0）。河內賽道座標來自 © OpenStreetMap 貢獻者（ODbL），經 huypham85/final-lap（MIT License，© 2026 huypham85）整理。伊戈拉、曼谷、紐澤西依公開配置圖描繪，僅供參考。隊名與隊徽為虛構，配樂為本遊戲原創，樂器取樣來自 MuseScore_General 音色庫（MIT License，© 2000–2002 Frank Wen、2014–2017 Michael Cowgill、2018–2020 S. Christian Collins）。非官方作品，與任何賽事或車隊無關。</small></p></div>`;if(m!=='hist'){const C=$('.cols'),out=[];let s;for(const x of[...C.children]){if(x.tagName==='H2'){s=document.createElement('section');out.push(s)}s.append(x)}C.replaceChildren(...out);C.insertAdjacentHTML('beforebegin',`<div id="iT">${HGRP.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join('')}</div>`);$('#iT').onclick=e=>{const b=e.target.closest('button');if(b){AU.fx.sel(4);helpTab(+b.dataset.i)}};helpTab(iTab);$('#iT').insertAdjacentHTML('afterend','<button id="tutR">🎓 再看一次新手引導</button>');$('#tutR').onclick=e=>{e.stopPropagation();save({tut:{}});e.currentTarget.textContent='✓ 回到遊戲就會出現'}}show('info')}
 // ---- 選隊 ----
 const AB=[['空力','aero'],['底盤','chassis'],['進站','pit'],['策略','strat'],['財力','money'],['底蘊','base']],rk=(t,k)=>1+TEAMS.filter(x=>x[k]>t[k]).length;
 const ix=id=>TEAMS.findIndex(t=>t.id===id),buzz=n=>{try{navigator.vibrate?.(n)}catch{}};
@@ -3184,13 +3445,14 @@ function drawPick(old,dir=1){theme();applyW(null);$('#stage').style.background=L
 }
 $('#rail').onclick=e=>{const b=e.target.closest('button');if(b)choose(b.dataset.t)};
 const turn=d=>choose(TEAMS[(ix(sel)+d+11)%11].id,d);
-$('#stage').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='bGo'){const S=season();if(S&&S.r&&S.r<calS(S).length&&!b.dataset.ok){b.dataset.ok=1;b.textContent=`會放棄 ${S.y} 賽季進度，再按一次確定`;return}goPrep()}else turn(+b.dataset.d)};
+$('#stage').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='bGo'){const S=season();if(S&&(S.r||S.y>2026)){dialog('要開始新的生涯嗎？',`目前的進度是${tById(S.team).name}，${S.y} 賽季第 ${Math.min(S.r+1,calS(S).length)} 站。開新賽季會蓋掉它，成就和圍場通行證不受影響。`,[['先去備份','到存檔頁，匯出目前的進度',()=>info('save')],[`用${tById(sel).name}重新開始`,'舊的進度會消失',goPrep],['取消','回去繼續選車隊',()=>{}]],2);$('#cd').hidden=true;return}goPrep()}else turn(+b.dataset.d)};
 addEventListener('keydown',e=>{if(screen==='pick'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();turn(e.key==='ArrowLeft'?-1:1)}});
 function prep(){theme();startSeason(2026)}
 // ---- 賽季與賽曆 ----
 const NS2=(y,t)=>({y,team:t,r:0,n:0,d:{},pit:{},log:[],we:null,tr:null,dev:newDev()}),season=()=>{const s=load().season;return s&&s.y?s:null};
 const calS=S=>S.cal?parCal(S.cal):calOf(S.y);
-function startSeason(y,tr,old,mv){const S=NS2(y,sel);S.tr=tr||null;let nw=[];if(old&&mv){const rk=mv.rk;coEnsure(old);S.w=old.w;S.en=old.en;nw=worldNext(S,old,rk);enYear(S,old);S.dl=old.dl;nw.push(...supplyNext(S,old,rk,!!mv.team));S.pp=old.pp;const rgS=mv.team||S.team;S.team=rgS;nw.push(...regNext(S,old,rk,!!mv.team));nw.push(...dlYear(S,old,rk,!!mv.team));if(mv.team){sel=S.team=mv.team;evInit(S);S.ev.h=old.ev.h;S.exp=clamp(rk[S.team],1,11);const w2=mkNext(S,old,rk,true);applyGrid(S);coInit(S,rk[S.team]);S.co.news=[...nw,...w2]}else{evInit(S,old);S.exp=expNext(S.team,old.exp,rk[S.team]);nw.push(...mkNext(S,old,rk,false));nw.push(...dealNext(S,old));coNext(S,old,rk,nw)}achYear(S,old,!!mv.team)}else evInit(S,old);coEnsure(S);if(y>2027){const c=nextCal(old&&old.cal||CAL[2027],y,old&&old.chg);S.cal=c.cal;S.chg=[c.inn,c.out,c.join]}save({season:S});toCal()}
+function startSeason(y,tr,old,mv){const S=NS2(y,sel);S.tr=tr||null;let nw=[],wA=null;if(old&&mv){const rk=mv.rk;coEnsure(old);wA=winSnap(old);if(old.st)for(const n in old.st){const p=old.pp[n];if(p&&old.st[n].w)p.wn=wnOf(p)+old.st[n].w}{const c=old.pp[DRIVERS[rankD(old)[0].i].name];if(c)c.ch=(c.ch||0)+1}S.w=old.w;S.en=old.en;nw=worldNext(S,old,rk);enYear(S,old);S.dl=old.dl;nw.push(...supplyNext(S,old,rk,!!mv.team));S.pp=old.pp;const rgS=mv.team||S.team;S.team=rgS;nw.push(...regNext(S,old,rk,!!mv.team));nw.push(...dlYear(S,old,rk,!!mv.team));if(mv.team){sel=S.team=mv.team;evInit(S);S.ev.h=old.ev.h;S.exp=clamp(rk[S.team],1,11);const w2=mkNext(S,old,rk,true);applyGrid(S);coInit(S,rk[S.team]);S.co.news=[...nw,...w2]}else{evInit(S,old);S.exp=expNext(S.team,old.x0??old.exp,rk[S.team]);nw.push(...mkNext(S,old,rk,false));nw.push(...dealNext(S,old));coNext(S,old,rk,nw)}achYear(S,old,!!mv.team)}else evInit(S,old);coEnsure(S);if(y>2027){const c=nextCal(old&&old.cal||CAL[2027],y,old&&old.chg);S.cal=c.cal;S.chg=[c.inn,c.out,c.join]}
+  if(wA){const q=S.co.news;S.co.news=[];S.co.log=[...q.slice().reverse(),...(S.co.log||[])].slice(0,12);winNew(S,wA,mv.rk,!!mv.team,q)}else winNew(S);save({season:S});toCal()}
 const outline=id=>{const p=GEOD[id].pts;return'M'+p.map(a=>a.map(v=>Math.round(v)).join()).join('L')+'Z'},shape=(id,w)=>{const g=GEOD[id];return`<svg viewBox="40 0 880 610" aria-hidden="true"><path d="${outline(id)}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linejoin="round"/><circle cx="${g.line[0]}" cy="${g.line[1]}" r="${w*1.15}" fill="#e10600" stroke="#fff" stroke-width="${w*.3}"/></svg>`};
 const bars=t=>t.v.map(v=>`<div class="st1"><span>${v[0]}</span><i><u style="width:${v[1]}%"></u></i><span class="n">${v[1]}</span></div>`).join('');
 let calSel=0,galK='hn',galT=0,inGal=false;
@@ -3204,7 +3466,7 @@ function drawGal(){const k=TRACKS[galK],t=TEAMS.find(t=>t.id===sel);$('#cH').tex
   $('#bRound').textContent=`試跑${k.n} →`;$('#bFast').hidden=$('#bHq').hidden=true;
   $('#cL').innerHTML=`<div class="gt">${['夢幻與候補賽道',`${(season()||{y:2026}).y} 賽曆`].map((n,i)=>`<button data-g="${i}" aria-pressed="${i===galT}">${n}</button>`).join('')}</div>`+GAL().map(g=>`<div class="gg g${g[1]} ${g[1]===galT?'':'off'}" style="--r:${Math.ceil(g[2].length/4)}"><h3>${KN[g[0]]}<small>${g[2].length} 條，${KD[g[0]]}</small></h3>`+g[2].map(i=>{const k=TRACKS[i];return`<button data-k="${i}" aria-pressed="${i===galK}" class="g"><span class="n"></span>${shape(i,26)}<span><b>${k.f} ${k.n}</b><small>${g[1]?k.gp:k.tag||'曾經舉辦'}</small></span></button>`}).join('')+'</div>').join('');$('#cL').className='gal'}
 function openTrial(){trk=galK;WE=newWeekend(trk);WE.ex=1;mkRace();drawWk();show('wk')}
-function toCal(){inGal=false;const S=season();if(!S){goHome();return}if(!S.mt||!S.ev)evInit(S);if(coEnsure(S))save({season:S});if(S.r>=calS(S).length){toFin();return}if(S.pend){toSub();return}if(!S.mt||!S.ev){evInit(S);save({season:S})}if(coEnsure(S))save({season:S});{const k=regDue(S)||dlDue(S);if(k){toReg(k);return}}if(evDue(S)){toEv();return}sel=S.team;theme();R=null;WE=null;ask=null;AU.rain(0);AU.set('hq');calSel=Math.min(S.r,calS(S).length-1);setTrack(calS(S)[calSel].k);drawCal(1);show('cal');coNews(S)}
+function toCal(){inGal=false;const S=season();if(!S){goHome();return}if(!S.mt||!S.ev)evInit(S);if(coEnsure(S))save({season:S});if(S.r>=calS(S).length){toFin();return}if(S.pend){toSub();return}if(!S.mt||!S.ev){evInit(S);save({season:S})}if(coEnsure(S))save({season:S});if(S.co.auto&&!S.co.pj.length&&S.r<19){rdAuto(S);if(S.co.pj.length)save({season:S})}if(psOn(S)){toPs();return}{const k=regDue(S)||dlDue(S);if(k){toReg(k);return}}if(evDue(S)){toEv();return}sel=S.team;theme();R=null;WE=null;ask=null;AU.rain(0);AU.set('hq');calSel=Math.min(S.r,calS(S).length-1);setTrack(calS(S)[calSel].k);drawCal(1);show('cal');coNews(S)}
 function drawCal(fresh){const S=season(),C=calS(S),end=S.r>=C.length,t=TEAMS.find(t=>t.id===sel),d=rankD(S),T=rankT(S,d),tp=T.findIndex(x=>x.id===sel),N=C[S.r];
   $('#cH').textContent=`${S.y} 賽季`;
   $('#cS').innerHTML=`<i class="tg tg-${sel}"></i><div><b>${t.name}</b><p>${S.n||S.any?`車隊榜第 ${tp+1}，${T[tp].p} 分。${rankA(S).map((x,i)=>[x,i]).filter(x=>x[0].t===sel&&(!x[0].off||S.aw&&S.aw[x[0].n])).map(([x,i])=>`${x.n}第 ${i+1}`).join('、')}`:`賽曆公布了，全季 ${C.length} 站、${C.filter(c=>c.s).length} 個衝刺週末${S.chg?`。新加入：${S.chg[0].map(k=>TRACKS[k].n).join('、')}；離開：${S.chg[1].map(k=>TRACKS[k].n).join('、')}`:''}`}</p></div><span class="n">${S.r}<small> / ${C.length} 站</small></span><i class="pr"><u style="width:${S.r/C.length*100}%"></u></i>`;
@@ -3241,7 +3503,7 @@ function toFin(){const S=season(),C=calS(S),d=rankD(S),T=rankT(S,d),P=rankP(S),s
   const M=DRIVERS.filter(x=>x.team===sel).map(x=>x.i),df=(S.exp||EXP[sel])-(my+1),V=W?['世界冠軍，是你們！','董事會終於不問預算花到哪去了。']:df>=3?['奇蹟賽季','老闆把這張積分榜裱起來，掛在大廳正中間。']:df>0?['超出預期','老闆難得主動請大家喝咖啡。']:df===0?['交出該有的成績','老闆點了點頭，沒有多說什麼。']:df>-3?['老闆皺眉了','年終檢討會的時間，比平常多排了一小時。']:['老闆想找你談談','只約了你一個人，沒說要談什麼。'];
   let h=[0,0],bs=null,wr=null,out=0,pdm=0,win=0;S.log.forEach((g,k)=>{if(!g)return;const q=g.x?M.map(i=>g.x[i]):g.m;if(g.x){const a=q[0]||99,b=q[1]||99;if(a<b)h[0]++;else if(b<a)h[1]++}out+=q.filter(p=>!p).length;pdm+=q.filter(p=>p&&p<4).length;win+=q.filter(p=>p===1).length;if(!bs||g.p>bs.p)bs={p:g.p,k};if(!wr||g.p<wr.p)wr={p:g.p,k}});
   const race=(x,t)=>`<div class="rc">${shape(C[x.k].k,20)}<p>${t}<b>${TRACKS[C[x.k].k].n}</b><span class="n">+${x.p} 分</span></p></div>`,H=Math.max(1,h[0]+h[1]);
-  $('#fMe').innerHTML=`<div class="vd"><i class="tg tg-${sel}"></i><p>${tn(sel)}，車隊榜第 <b class="n">${my+1}</b>，<span class="n">${T[my].p}</span> 分</p><h2>${V[0]}</h2><p>${V[1]}</p></div><div class="nm3">${[['冠軍',win],['頒獎台',pdm],['退賽',out]].map(x=>`<p><b class="n">${x[1]}</b>${x[0]}</p>`).join('')}</div>${h[0]+h[1]?`<div class="hh"><p>隊友對決，誰先衝線</p><div><b>${nm(M[0])}</b><span class="n">${h[0]}</span><i><u style="width:${h[0]/H*100}%"></u></i><span class="n">${h[1]}</span><b>${nm(M[1])}</b></div></div>`:''}${bs?`<div class="rr">${race(bs,'最棒的一站')}${race(wr,'最慘的一站')}</div>`:''}`;
+  $('#fMe').innerHTML=`<div class="vd"><i class="tg tg-${sel}"></i><p>${tn(sel)}，車隊榜第 <b class="n">${my+1}</b>，<span class="n">${T[my].p}</span> 分</p><h2>${V[0]}</h2><p>${V[1]}</p>${winMy(S)?`<p class="prd">📰 媒體賽前看你第 <b class="n">${winMy(S)}</b>，你拿了第 <b class="n">${my+1}</b>${winMy(S)-my-1>=3?'，賽評們正在刪文。':winMy(S)-my-1>0?'，比預期好。':winMy(S)===my+1?'，被他們猜中了。':'，他們說早就看出來了。'}${S.ps.de===0?my+1<=S.exp?'開季放的話，你做到了。':'開季放的話，沒有做到。':''}</p>`:''}</div><div class="nm3">${[['冠軍',win],['頒獎台',pdm],['退賽',out]].map(x=>`<p><b class="n">${x[1]}</b>${x[0]}</p>`).join('')}</div>${h[0]+h[1]?`<div class="hh"><p>隊友對決，誰先衝線</p><div><b>${nm(M[0])}</b><span class="n">${h[0]}</span><i><u style="width:${h[0]/H*100}%"></u></i><span class="n">${h[1]}</span><b>${nm(M[1])}</b></div></div>`:''}${bs?`<div class="rr">${race(bs,'最棒的一站')}${race(wr,'最慘的一站')}</div>`:''}`;
   // 年度之最
   const top=(f,m)=>{const a=d.map(x=>[x.i,f(st(x.i))]).sort((a,b)=>b[1]-a[1])[0];return a&&a[1]>0?[a[0],m(a[1])]:null},A=[['竿位王',top(x=>x.po,v=>v+' 次')],['最快圈王',top(x=>x.fl,v=>v+' 次')],['最會搶位',top(x=>x.g,v=>`總共前進 ${v} 名`)],['年度最衰',top(x=>x.dnf,v=>`退賽 ${v} 次`)]].filter(x=>x[1]);
   $('#fAw').innerHTML='<h2>年度之最</h2><dl>'+A.map(x=>`<dt>${x[0]}</dt><dd><i class="tg tg-${DRIVERS[x[1][0]].team}"></i><b>${nm(x[1][0])}</b><span>${x[1][1]}</span></dd>`).join('')+`<dt>最速換胎獎</dt><dd><i class="tg tg-${P[0].id}"></i><b>${tn(P[0].id)}</b><span>${P[0].p} 分</span></dd></dl>`;
@@ -3259,15 +3521,18 @@ function confetti(col){const v=$('#cf');if(still){v.hidden=true;return}const id=
   (function f(n){if(id!==finRun)return;const dt=Math.min(.05,(n-t0)/1000);t0=n;g.clearRect(0,0,W,H);let on=0;for(const q of p){q.y+=q.v*dt;q.a+=q.r*dt;q.w+=dt*2;q.x+=Math.sin(q.w)*26*dpr*dt;if(q.y<H+20)on++;g.save();g.translate(q.x,q.y);g.rotate(q.a);g.scale(1,Math.cos(q.w*2.300));g.fillStyle=q.c;g.fillRect(-q.s/2,-q.s*.3,q.s,q.s*.6);g.restore()}if(on)requestAnimationFrame(f);else v.hidden=true})(t0)}
 $('#bFinC').onclick=async()=>{const S=season(),d=rankD(S),T=rankT(S,d),t=[`《圍場人生》${S.y} 賽季`,`車手冠軍：${DRIVERS[d[0].i].name} ${d[0].p} 分`,`車隊冠軍：${TEAMS.find(x=>x.id===T[0].id).name} ${T[0].p} 分`,`我帶${TEAMS.find(x=>x.id===S.team).name}拿下第 ${T.findIndex(x=>x.id===S.team)+1}`].join('\n');try{await navigator.clipboard.writeText(t);$('#bFinC').textContent='已複製'}catch{$('#bFinC').textContent='無法複製'}setTimeout(()=>$('#bFinC').textContent='複製戰報',1500)};
 function openRound(){const S=season(),c=calS(S)[S.r];trk=c.k;WE=S.we&&S.we.trk===trk?S.we:newWeekend(trk,'',c.s);if(!WE.trust)WE.trust=S.tr;S.we=WE;save({season:S});mkRace()}
+// 車手頁：拿手、最熟、還不熟的賽道，和帶他的前輩
+const skRow=(S,p)=>{skP(p);const C=[...new Set(calS(S).map(c=>c.k))],nm=k=>TRACKS[k].n,s=C.map(k=>[k,starOf(p,k),p.k[k]||0]).sort((a,b)=>b[2]-a[2]),lo=s.filter(x=>x[1]<=1).map(x=>nm(x[0])),M=mentor(S,p.n),pc=v=>`${v>0?'快':'慢'} ${Math.round(Math.abs(v)*100)}%`;
+  return`${p.fv.length?`<dt>拿手賽道</dt><dd>${p.fv.map(nm).join('、')}</dd>`:''}<dt>最熟悉</dt><dd>${s[0][1]?`${nm(s[0][0])} ${skSt({...p,fv:[]},s[0][0])}`:'還沒跑過任何一條'}</dd><dt>還不熟</dt><dd>${lo.length?lo.length>3?`${lo.length} 條賽道`:lo.join('、'):'沒有'}</dd>${M?`<dt>隊友帶領</dt><dd class="${M.g<0?'dn':M.g?'up':''}">${M.g<0?`${M.m}也年輕，成長${pc(M.g)}`:M.r===0?`和${M.m}不合，沒有幫助`:M.g?`${M.m}，成長${pc(M.g)}`:`${M.m}，沒有特別影響`}</dd>`:''}`};
 const homeTxt=k=>{const h=homeWho(k),L=[...h.t,...h.d];return L.length?`<p class="hmx">🏠 主場：${L.length>4?`${h.t.length} 隊、${h.d.length} 位車手`:L.join('、')}</p>`:''};
 function drawWk(){const S=season(),c=WE.ex?null:calS(S)[S.r],k=TRACKS[trk];$('#bWkBack').textContent=c?'看賽曆':'回賽道圖鑑';$('#wkL').src=LOGO[sel].l;setTrack(trk,R.sp);
   $('#wkH').textContent=c?`第 ${c.r} 站 ${k.gp}`:`試跑：${k.gp}`;$('#wkT').textContent=`${k.f} ${k.n}`;
-  $('#trks').innerHTML=shape(trk,13);$('#trkI').innerHTML=`<p>${k.t}</p>${homeTxt(trk)}${bars(k)}<p class="dim">一圈 ${k.km} 公里，正賽 ${k.laps} 圈。進站約損失 ${k.pit} 秒。</p>`;
+  $('#trks').innerHTML=shape(trk,13);$('#trkI').innerHTML=`<p>${k.t}</p>${homeTxt(trk)}${WE.ex?'':skTx(trk)}${bars(k)}<p class="dim">一圈 ${k.km} 公里，正賽 ${k.laps} 圈。進站約損失 ${k.pit} 秒。</p><p class="cmp"><span>輪胎配方</span>${['H','M','S'].map((t,i)=>`<span>${TY(t)}C${k.c3[i]}</span>`).join('')}<small>${k.c3[0]<2?k.c3[1]>2?'硬胎和中性胎差很多':'傷胎，用偏硬的配方':k.c3[2]>4?'不傷胎，用偏軟的配方':'一般配方'}</small></p>`;
   $('#fmt').textContent=WE.S.length>2?'🏃 衝刺週末':'標準週末';
   {const F=S&&!WE.ex?S.ev.fx:[];$('#wkF').innerHTML=F.length?'<b>📌 場外影響</b>'+F.map(f=>`<span>${fxTxt(f)}</span>`).join(''):'';$('#wkF').hidden=!F.length}
   $('#fcs').innerHTML=WE.S.map((s,j)=>fcCard(j)).join('');
-  const q=WE.S[WE.i].k,sq=q==='sq';$('#wkN').textContent=`下一場：${SES[q][0]}`;
-  $('#wkO').innerHTML=[1,2,3].map(n=>`<li><b class="n">${QN()}${n}</b><span>${QS[n].t/60} 分鐘，${n===1?'22 台車，最慢 6 台淘汰':n===2?'16 台車，再淘汰 6 台':'前十名爭竿位'}${sq?n<3?'。乾地限用中性胎':'。乾地用軟胎':''}</span></li>`).join('');
+  const q=WE.S[WE.i].k,sq=q==='sq',pr=S&&!WE.ex&&!WE.i;$('#wkN').textContent=pr?'練習賽要做什麼？':`下一場：${SES[q][0]}`;$('#wkO').className=pr?'pr':'';$('#wkP').hidden=!pr;
+  if(pr)prDraw(S);else $('#wkO').innerHTML=[1,2,3].map(n=>`<li><b class="n">${QN()}${n}</b><span>${QS[n].t/60} 分鐘，${n===1?'22 台車，最慢 6 台淘汰':n===2?'16 台車，再淘汰 6 台':'前十名爭竿位'}${sq?n<3?'。乾地限用中性胎':'。乾地用軟胎':''}</span></li>`).join('');
   $('#bQ').textContent=`指揮${SES[q][0]} ⏱️`;$('#bSp').hidden=!sq}
 const fcI=p=>p<.2?'☀️':p<.4?'🌤️':p<.6?'🌦️':p<.8?'🌧️':'⛈️',fcOf=j=>forecast(WE,j,TEAMS.find(t=>t.id===sel).strat);
 // 預報說明文字
@@ -3277,6 +3542,13 @@ function fcT(j){const f=fcOf(j),k=WE.S[j].k,n=f.i>.7?'大雨':f.i>.45?'中雨':'
   return`${n}，${f.a?`約第 ${f.a} 到 ${f.b} 圈`:`起跑就下，約到第 ${f.b} 圈`}${f.n>1?'，之後可能再下':''}`}
 function fcCard(j){const s=WE.S[j],f=fcOf(j),on=j===WE.i;return`<div class="fc ${s.done?'ok':on?'on':''}"><span aria-hidden="true">${s.done?'🏁':fcI(f.p)}</span><div><small>${SES[s.k][1]}</small><b>${SES[s.k][0]}</b><p>${s.done||fcT(j)}</p></div>${s.done?'':`<span class="pc n">${Math.round(f.p*100)}%<small>降雨</small></span>`}</div>`}
 // 衝刺排位＋衝刺賽共用一場 R，排位賽＋正賽再開一場；信任和車況手感整個週末延續
+skCtx=()=>[WE,season(),S=>save({season:S}),hintOff];
+// 練習賽：先幫玩家選好工程師的建議，想換再點
+const skSt=(p,t)=>{const s=starOf(p,t);return`<span class="skS" role="img" aria-label="${s} 星"><b>${'★'.repeat(s)}</b>${'★'.repeat(5-s)}</span>${isFav(p,t)?'<i class="skF">拿手</i>':''}`};
+const skTx=t=>{const S=season();return S&&S.pp?`<p class="skx"><span>熟悉度</span>${S.gd.filter((n,i)=>TEAM0[i>>1].id===S.team).map(n=>`<span>${n} ${skSt(S.pp[n],t)}</span>`).join('')}</p>`:''};
+function prDraw(S){const b=praPick(S,WE),on=WE.pr||b,sp=WE.S.length>2;$('#wkP').textContent=`工程師建議${PRA[b][1]}。直接開始排位，就照選好的項目跑。`;
+  $('#wkO').innerHTML=Object.entries(PRA).map(([k,x])=>{const no=praNo(S,k,WE);return`<li><button data-pr="${k}" aria-pressed="${k===on}" ${no?'disabled':''}><b>${x[0]} ${x[1]}${k===b?'<i>建議</i>':''}</b><span>${no||praTx(k,sp)}</span></button></li>`}).join('')}
+$('#wkO').onclick=e=>{const b=e.target.closest('[data-pr]');if(!b)return;WE.pr=b.dataset.pr;const S=season();S.we=WE;save({season:S});prDraw(S);$(`#wkO [data-pr="${WE.pr}"]`).focus({preventScroll:true})};
 function mkRace(){{const s=season();if(s){coEnsure(s)}else applyW(null)}const S=WE.S,i=WE.i,sp=S[i].k==='sq';setTrack(trk,sp);{const Z=WE.ex?null:season();if(Z&&(!Z.mt||!Z.ev||!Z.co)){evInit(Z);coEnsure(Z);save({season:Z})}if(Z&&!Z.dev){Z.dev=newDev();save({season:Z})}R=newRace(sel,{wx:S[i+1].w,qw:S[i].w,dev:Z?devAt(Z.dev,Z.r,calS(Z).length):null,own:Z?evOwn(Z):null})}
   for(const c of R.cars){if(WE.trust)c.trust=c.trust0=Math.round(WE.trust[c.i]);if(WE.form)c.form=WE.form[c.i]}
   if(!WE.ex)homeRace(R);
@@ -3287,7 +3559,7 @@ function toWk(){theme();AU.set('hq');mkRace();drawWk();show('wk')}
 // 罰退：場外事件或規則處分，只用在正賽
 function gridPen(){const S=season(),F=S&&!WE.ex&&!R.sp?S.ev.fx.filter(f=>f.k==='g'):[];if(!F.length)return;let o=[...R.order];for(const c of mine()){const f=F.filter(f=>f.i===c.i||f.i<0).reduce((a,f)=>a+f.v,0);if(!f)continue;const k=o.indexOf(c.i);o.splice(k,1);o.splice(Math.min(o.length,k+f),0,c.i);c.penG=f}R.order=o;o.forEach((i,k)=>{R.cars[i].grid=R.cars[i].pos=k+1})}
 function toGrid(){AU.rain(0);R.phase='pre';gridPen();{const p=R.cars[R.order[0]];nextSes(`🏆 竿位 ${D(p).name}。你的車：${mine().sort((a,b)=>a.grid-b.grid).map(c=>'P'+c.grid).join('、')}`)}
-  for(const c of mine()){const t=startTy(R,c,hintOff[c.i]/4);c.sug=t;c.tyre=t==='D'?(R.sp?'S':'M'):t}AU.set('hq');drawPre();show('pre')}
+  for(const c of mine()){const t=startTy(R,c,hintOff[c.i]/4);c.sug=t;c.tyre=t==='D'?(R.sp?'S':startPick(c)):t}AU.set('hq');drawPre();show('pre')}
 $('#bQskip').onclick=()=>{R.q=newQuali(R);R.phase='q';qAuto(R,R.q);toGrid()};
 $('#bSp').onclick=()=>{R.q=newQuali(R);R.phase='q';qAuto(R,R.q);toGrid();$('#bRskip').onclick()};
 $('#bWkBack').onclick=()=>WE.ex?toGal():toCal();
@@ -3296,14 +3568,14 @@ const lapT=t=>`${Math.floor(t/60)}:${(t%60).toFixed(3).padStart(6,'0')}`,clk=t=>
 function drawPre(){
   const wt=R.wz>0,f=fcOf(WE.i),jn=WE.i;
   $('#preFc').innerHTML=fcCard(jn)+`<div class="fc on"><span aria-hidden="true">${wt?'💧':'🛣️'}</span><div><small>現在</small><b>${wt?`賽道濕度 ${Math.round(R.wet*100)}%`:'賽道是乾的'}</b><p>${wt?(R.wet>.76?'積水多，全雨胎比較快':'半雨胎比較快'):f.p>=.5&&f.a&&f.a<8?'但是雨可能很快就來':'乾胎比較快'}</p></div></div>`;
-  $('#preCars').innerHTML=mine().sort((a,b)=>a.grid-b.grid).map(c=>{const w=wetTy(c.tyre),P=plan(c.tyre,0,[c.tyre],TRACK.laps,wearF(D(c)),TRACK.pit).best,sg=c.sug;let t;
+  $('#preCars').innerHTML=mine().sort((a,b)=>a.grid-b.grid).map(c=>{const w=wetTy(c.tyre),P=plan(c.tyre,wetTy(c.tyre)?0:c.sets[c.tyre][0]??8,[c.tyre],TRACK.laps,wearF(D(c)),TRACK.pit,lessSet(c.sets,c.tyre)).best,sg=c.sug;let t;
     if(wt)t=`策略組建議${sg==='D'?'乾胎起步，雨快停了，賽道很快會乾':TYRES[sg].n+'起步，等賽道變乾再換'}。`;
     else if(sg!=='D')t=`🎲 賽道還是乾的，但策略組判斷雨馬上到，建議直接用${TYRES[sg].n}起步，省一次進站。`;
     else if(w)t='⚠️ 賽道是乾的，雨胎每圈慢 4 秒以上，磨損也快。雨沒來就虧大了。';
     else if(R.sp)t=c.tyre==='H'?'可以一路跑完，但起步慢，17 圈用不到它的耐磨。':`${TRACK.laps} 圈可以一路跑完，不用進站。${c.tyre==='S'?'前段快，最後幾圈會掉速。':'前段稍慢，後段比較穩。'}`;
     else t=`策略組估計：約第 ${Math.max(5,P.k+hintOff[c.i])} 圈進站換${TYRES[P.next].n}，全場 ${P.stops} 停。`;
     if(!wt&&sg==='D'&&!w&&f.p>=.5)t='🌧️ 預報偏向會下雨。可以先用乾胎跑，等雨來再換雨胎。'+(R.sp?'':'乾地的進站計畫到時會改。');
-    return`<section class="c"><p class="dim">第 <span class="n">${c.grid}</span> 位發車${c.penG?`，⚖️ ${c.penG>21?'受罰，最後發車':`罰退 ${c.penG} 位`}`:''}</p><h2>${D(c).name}</h2><div class="tb t5">${['S','M','H','I','W'].map(t=>`<button data-c="${c.i}" data-ty="${t}" aria-pressed="${c.tyre===t}">${TY(t)}${TYRES[t].n}</button>`).join('')}</div><p class="dim">${t}</p></section>`}).join('');
+    return`<section class="c"><p class="dim">第 <span class="n">${c.grid}</span> 位發車${c.penG?`，⚖️ ${c.penG>21?'受罰，最後發車':`罰退 ${c.penG} 位`}`:''}</p><h2>${D(c).name}</h2>${WE.ex||!season()?.pp?'':`<p class="skp">${skSt(season().pp[D(c).name],trk)}</p>`}<div class="tb t5">${['S','M','H','I','W'].map(t=>`<button data-c="${c.i}" data-ty="${t}" aria-pressed="${c.tyre===t}" ${wetTy(t)||c.sets[t].length?'':'disabled'}>${TY(t)}${TYRES[t].n}${wetTy(t)?'':`<small>${setTx(c,t)}</small>`}</button>`).join('')}</div><p class="dim">${t}</p></section>`}).join('');
   $('#grid').innerHTML=R.order.map(i=>R.cars[i]).map(c=>`<li class="${c.mine?'me':''}"><span class="n">${c.grid}</span><i class="tg tg-${DRIVERS[c.i].team}"></i>${D(c).name}<span class="n">${c.qt?lapT(c.qt):'無成績'}</span></li>`).join('');
   $('#preT').innerHTML=shape(TRACK.id,12);
   $('#preH').textContent=`${TRACK.f} ${TRACK.n}${RN()}`;$('#preN').textContent=`${TRACK.laps} 圈。選起步輪胎，乾胎雨胎都可以。`+(R.sp?'衝刺賽不強制換胎，前八名得 8 到 1 分。':'乾地至少要用兩種輪胎，否則加罰 30 秒。用過雨胎就不受限制。');$('#bRskip').textContent=`跳過，直接看${RN()}結果`;
@@ -3313,9 +3585,9 @@ $('#preCars').onclick=e=>{const b=e.target.closest('button');if(!b)return;R.cars
 $('#bReal').onclick=()=>{real=!real;save({real});drawPre()};
 $('#bAgain').onclick=()=>{if(WE&&WE.i<WE.S.length)toWk();else if(WE&&WE.ex)toGal();else toCal()};
 $('#bRskip').onclick=()=>{R.phase='race';R.kept=true;startRace(R);skipRace()};
-function skipRace(){R.auto=true;lamp=0;$('#lights').hidden=true;let n=0;while(!R.over&&n++<60000)step(R,.25);evI=R.events.length;finish()}
+function skipRace(){redOn=false;R.auto=true;lamp=0;$('#lights').hidden=true;let n=0;while(!R.over&&n++<60000)step(R,.25);evI=R.events.length;finish()}
 $('#bSkip').onclick=()=>{if(ask)return;const q=inQ();dialog(q?'跳到排位結果？':'跳到'+RN()+'結果？','剩下的部分由電腦指揮你的兩台車，跑完直接看結果。',[['跳過','馬上看結果',()=>{if(q){for(const c of R.q.cars)if(c.mine)c.go=[R.q.t-10,Math.min(R.q.t-20,(104*QK())+40)];qAuto(R,R.q);toGrid()}else skipRace()}],['繼續自己指揮','回到剛剛的畫面',()=>{}]],1)};
-$('#bStart').onclick=()=>{R.phase='race';evI=0;startRace(R);for(const c of mine())want[c.i]=c.next;$('#radio').innerHTML='';buildSide();show('race');setSpeed(1);lamp=.01;lampN=0;lampHold=.7+Math.random()*1.4;$('#lights').hidden=false;for(const i of $$('#lights i'))i.className='';paint();AU.set('sc')};
+$('#bStart').onclick=()=>{redOn=false;R.phase='race';evI=0;startRace(R);for(const c of mine())want[c.i]=c.next;$('#radio').innerHTML='';buildSide();show('race');setSpeed(1);lamp=.01;lampN=0;lampHold=.7+Math.random()*1.4;$('#lights').hidden=false;for(const i of $$('#lights i'))i.className='';paint();AU.set('sc')};
 
 // ---- 賽道圖（黑底白線、圓點）----
 const cv=$('#map canvas'),cx=cv.getContext('2d');
@@ -3349,7 +3621,7 @@ function drawCars(dt=0){
   // 賽道
   cx.setTransform(1,0,0,1,0,0);cx.fillStyle='#000';cx.fillRect(0,0,W,H);cx.setTransform(z,0,0,z,0,0);cx.lineJoin=cx.lineCap='round';
   cx.strokeStyle='#73737d';cx.lineWidth=px(sm?1.5:2.5);cx.stroke(PITP);
-  const wt=QQ?R.q.wet:R.wet;cx.strokeStyle=QQ&&R.q.red?'#ff3b30':!QQ&&(R.sc||R.goLine)?'#ffd23f':wt>.06?`rgb(${255-wt*165|0},${255-wt*75|0},255)`:'#fff';cx.lineWidth=px(sm?3.5:6);cx.stroke(TRK);
+  const wt=QQ?R.q.wet:R.wet;cx.strokeStyle=QQ&&R.q.red||!QQ&&redOn?'#ff3b30':!QQ&&(R.sc||R.vsc||R.goLine)?'#ffd23f':wt>.06?`rgb(${255-wt*165|0},${255-wt*75|0},255)`:'#fff';cx.lineWidth=px(sm?3.5:6);cx.stroke(TRK);
   // 分段線、起終點、行進方向
   cx.lineCap='butt';const tick=(p,h,w,col)=>{const q=at(p);cx.save();cx.translate(q[0],q[1]);cx.rotate(q[2]);cx.fillStyle=col;cx.fillRect(-w/2,-h/2,w,h);cx.restore()};
   for(const p of[.315,.66]){tick(p,px(sm?13:20),px(6),'#000');tick(p,px(sm?11:18),px(2),'#b0b0ba')}
@@ -3389,7 +3661,7 @@ function buildSide(){
   <p class="hint"></p>
   <div class="seg" data-k="mode">${[['save','保胎'],['normal','正常'],['push','推進']].map(x=>`<button data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
   <div class="seg" data-k="ers">${[['chg','充電'],['bal','平衡'],['att','攻擊']].map(x=>`<button data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
-  <div class="pit">${['S','M','H','I','W'].map(t=>`<button data-ty="${t}" aria-label="下一套${TYRES[t].n}">${TY(t)}</button>`).join('')}<button class="box">進站</button></div>
+  <div class="pit">${['S','M','H','I','W'].map(t=>`<button data-ty="${t}" aria-label="下一套${TYRES[t].n}">${TY(t)}<em class="n"></em></button>`).join('')}<button class="box">進站</button></div>
   <button class="yl">讓隊友先過</button></section>`).join('');
 }
 $('#side').onclick=e=>{const b=e.target.closest('button');if(!b||ask)return;if(inQ()){const c=R.q.cars[b.closest('.car').dataset.c];if(b.parentElement.dataset.k)c.risk=b.dataset.v;else if(b.dataset.ty)qw[c.i]=b.dataset.ty;else qSend(c);paint();return}
@@ -3400,7 +3672,7 @@ $('#side').onclick=e=>{const b=e.target.closest('button');if(!b||ask)return;if(i
   else if(b.classList.contains('box')){if(c.pitReq){c.pitReq=null;say(c,'收到，留在場上。')}else orderPit(c,want[c.i])}
   else if(b.classList.contains('yl'))orderYield(c);
   paint()};
-function trust(c,n,why){if(!n)return;c.trust=clamp(c.trust+n,0,100);c.hist2=(c.hist2||[]).concat([[n,why]])}
+function trust(c,n,why){if(!n)return;if(n>0&&c.fav)n++;c.trust=clamp(c.trust+n,0,100);c.hist2=(c.hist2||[]).concat([[n,why]])}
 const me=c=>D(c).name==='林北'?'林北':'我';
 function orderPit(c,ty,force){
   const g=regret(R,c,ty),r=g.r;
@@ -3467,17 +3739,17 @@ function paint(){
   if(inQ())return paintQ();
   const lead=R.cars[R.order[0]];$('#lap').textContent=`第 ${Math.min(TRACK.laps,Math.max(1,R.lead+1))} / ${TRACK.laps} 圈`;
   {const l=R.time/TRACK.base,e=R.wx.ev.find(e=>e.f&&e.s>l);wxChip(R.wet,R.rain,e?`約 ${Math.max(1,Math.round(R.fcn-(l-R.fct)))} 圈後有雨`:'')}
-  const f=$('#flag');f.className=R.flag?'end':R.sc||R.goLine?'sc':'';f.classList.toggle('gr',!R.flag&&!R.sc&&!R.goLine);f.textContent=R.flag?'方格旗':R.scp===2?'安全車本圈進站':R.sc?`安全車，剩 ${Math.max(1,R.scEnd-R.lead)} 圈`:R.goLine?'過線前禁止超車':'綠旗';
+  const f=$('#flag');f.className=R.flag?'end':redOn?'red':R.sc||R.vsc||R.goLine?'sc':'';f.classList.toggle('gr',!redOn&&!R.flag&&!R.sc&&!R.vsc&&!R.goLine);f.textContent=R.flag?'方格旗':redOn?'紅旗':R.vsc?mb?'VSC':'虛擬安全車':R.scp===2?'安全車本圈進站':R.sc?`安全車，剩 ${Math.max(1,R.scEnd-R.lead)} 圈`:R.goLine?'過線前禁止超車':'綠旗';
   const o=R.order.map(i=>R.cars[i]);
   $('#tower ol').innerHTML=o.map((c,i)=>{const a=page===1?o[0]:o[i-1];let g=c.out?c.why:c.pitT>0?'進站':c.done&&(!a||a.done)?(i?'+'+(c.fin-a.fin).toFixed(1):'完賽'):i===0?'領先':a.done?'':(d=>d>TRACK.base-2?`+${Math.floor(d/TRACK.base)||1} 圈`:'+'+d.toFixed(page===1&&d>=100?0:1))(Math.max(0,a.p-c.p)*TRACK.base);
     const mv=c.grid-(i+1),d=page===2&&!c.out?`<span class="n ${mv>0?'up':mv<0?'dn':''}">${mv>0?'▲ '+mv:mv<0?'▼ '+-mv:'—'}</span>`:page===3&&!c.out?`<span class="n">${c.pitT>0?'進站中':c.stops+' 停'}</span>${TY(c.tyre)}`:page===4&&!c.out?`${c.used.slice(-4).map(TY).join('')}<small class="n" style="flex:none;min-width:42px;white-space:nowrap">${c.age} 圈</small>`:`<span class="n" style="font-size:${c.out?13:15}px">${g}</span>${TY(c.tyre)}`;
     return row(c,i,c.out,d,'')}).join('');
   for(const c of mine()){const e=$('#c'+c.i),q=s=>e.querySelector(s);
     q('.p').textContent=c.out?'退賽':'P'+c.pos;q('.tr').textContent=c.trust;
-    const w=clamp(1-c.wear/(TYRES[c.tyre].life*1.15),0,1);q('.w').style.width=w*100+'%';q('.w').style.background=w>.45?'#8fe3a8':w>.2?'#ffd23f':'#ff5340';q('.wt').textContent=`${TYRES[c.tyre].n} ${c.age} 圈`;
+    const w=clamp(1-c.wear/(lifeOf(c.tyre)*1.1),0,1);q('.w').style.width=w*100+'%';const cold=(c.hot??1)<.8&&!c.pitT;q('.w').style.background=c.punc?'#ff5340':cold?'#7cc8ff':w>.45?'#8fe3a8':w>.2?'#ffd23f':'#ff5340';q('.wt').textContent=c.punc?'爆胎':`${TYRES[c.tyre].n} ${cold?'偏冷':c.age+' 圈'}`;
     q('.b').style.width=c.bat+'%';q('.bt').textContent=Math.round(c.bat)+'%';
     for(const s of e.querySelectorAll('.seg button'))s.setAttribute('aria-pressed',c[s.parentElement.dataset.k]===s.dataset.v);
-    for(const s of e.querySelectorAll('.pit [data-ty]'))s.setAttribute('aria-pressed',want[c.i]===s.dataset.ty);
+    want[c.i]=okTy(c,want[c.i]||'M');for(const s of e.querySelectorAll('.pit [data-ty]')){const t=s.dataset.ty;s.setAttribute('aria-pressed',want[c.i]===t);if(!wetTy(t)){const x=c.sets[t];s.disabled=!x.length;s.title=`${TYRES[t].n} C${cmpN(t)}，${setTx(c,t)}`;s.lastChild.textContent=x.length?x[0]?'舊':'×'+x.filter(v=>!v).length:'0'}}
     const b=q('.box');b.textContent=c.pitT>0?'進站中':c.pitReq?'取消進站':'進站';b.classList.toggle('on',!!c.pitReq);
     const off=c.out||c.done;for(const s of e.querySelectorAll('button'))s.disabled=off||(c.pitT>0&&s.closest('.pit'));
     const h=q('.hint');h.className='hint';h.textContent=off?(c.out?c.why:'已完賽'):c.hint||'';
@@ -3498,7 +3770,8 @@ function lapCheck(){
     const g=regret(R,c),b=g.best,k=b.k<0?-1:c.lap+b.k+1;
     if(b.k<0)c.hint='策略組：可以一路跑到底';else{const s=Math.max(c.lap+1,k+(b.k>2?hintOff[c.i]:0));c.hint=`策略組：約第 ${s} 圈換${TYRES[b.next].n}`;}
     if(R.wz&&!wetTy(c.tyre)&&!R.sc&&c.lap-(c.slip||-9)>3){c.slip=c.lap;say(c,me(c)==='林北'?'林北在溜冰啊！快給我雨胎！':'完全沒有抓地力，我需要雨胎！',1)}
-    if(!c.warn&&c.wear>TYRES[c.tyre].life*.92){c.warn=1;say(c,D(c).name==='林北'?'林北的輪胎快沒了啦！':'輪胎快不行了，後面開始打滑。',1)}
+    if(!c.warn&&c.wear>lifeOf(c.tyre)*.92){c.warn=1;say(c,D(c).name==='林北'?'林北的輪胎快沒了啦！':'輪胎快不行了，後面開始打滑。',1)}
+    {const o=c.wear-lifeOf(c.tyre);if(o>0&&!c.punc){c.hint=`⚠️ 輪胎超過壽命，每圈爆胎機率約 ${Math.max(1,Math.round(puncP(o)*100))}%`;if(c.warn<2&&o>3){c.warn=2;say(c,'再不換胎就要爆了！',1)}}}
     if(D(c).trait==='軍師'&&!ask&&!c.pitReq&&!R.sc&&c.lap>7&&L>7&&c.lap-(adv[c.i]??-9)>9){
       const ok=b.k>=0&&b.k<=1,bluff=!ok&&b.k>4&&b.k<9&&rnd()<.05;
       if(ok||bluff){adv[c.i]=c.lap;const ty=ok?b.next:g.now.next;want[c.i]=ty;
@@ -3509,15 +3782,27 @@ function lapCheck(){
 function askPit(title,txt,list){const a=list.filter(c=>!c.out&&!c.done&&!c.pitT&&!c.pitReq&&TRACK.laps-c.lap>3);if(!a.length||ask)return;const go=l=>()=>{for(const c of l)orderPit(c,want[c.i])},o=[];
   if(a.length===2)o.push(['兩台都進站',`換${[...new Set(a.map(c=>TYRES[want[c.i]].n))].join('、')}。第二台可能要排隊`,go(a)]);a.forEach(c=>o.push([a.length===2?`只讓${D(c).name}進站`:`讓${D(c).name}進站`,`換${TYRES[want[c.i]].n}`,go([c])]));o.push(['留在場上','守住賽道位置',()=>{}]);
   dialog(title,txt+a.map(c=>{const g=regret(R,c,want[c.i]),x=g.r+gauss()*(100-teamOf(c).strat)/25;return`${D(c).name} P${c.pos}，${TYRES[c.tyre].n}已跑 ${c.age} 圈，策略組建議${x<1.5?'現在進站':'先留在場上'}。`}).join(''),o,o.length-1)}
+// 紅旗：每台車選一次胎，選完重新亮燈起跑
+let redOn=false;
+function redAsk(e){redOn=true;AU.fx.sc();AU.set('sc');say(null,e.why==='rain'?'🟥 雨勢太大，紅旗中斷比賽！':'🟥 事故嚴重，紅旗中斷比賽！',1);evI=R.events.length;const L=mine().filter(c=>!c.out&&!c.done),wt=R.wz>0,n=TRACK.laps-R.lead;
+  const go=()=>{lamp=.01;lampN=0;lampHold=.5+Math.random();$('#lights').hidden=false;for(const i of $$('#lights i'))i.className='';paint()};
+  const nx=k=>{const c=L[k];if(!c){go();return}const sg=c.tyre,T=(wt?['I','W',slickFor(n,c)]:R.wx.ev.some(x=>x.s<R.time/TRACK.base+6&&x.e>R.time/TRACK.base)?['S','M','H','I']:['S','M','H']).filter(t=>wetTy(t)||t===sg||c.sets[t].length).sort((a,b)=>(b===sg)-(a===sg));
+    paint();dialog(`🟥 紅旗中斷，${D(c).name}要換什麼胎？`,`${e.why==='rain'?'雨太大，比賽暫停。':'賽道要清理，比賽暫停。'}重新起跑排第 ${c.pos} 位，還剩 ${n} 圈，這次換胎免費。${wt?`賽道濕度 ${Math.round(R.wet*100)}%。`:''}`,
+      T.map(t=>[`${TYRES[t].n}${t===sg?'（策略組建議）':''}`,wetTy(t)?'適合濕的賽道':`C${cmpN(t)}，${t===sg?c.wear?'舊胎':'新胎':setTx(c,t)}，大約能跑 ${Math.max(1,Math.round((lifeOf(t)-(t===sg?c.wear:c.sets[t][0]||0))/wearF(D(c))))} 圈`,()=>{if(t!==sg)redTy(R,c,t);want[c.i]=c.next;c.hint='';c.warn=0;nx(k+1)}]),T.indexOf(sg)<0?0:T.indexOf(sg))};
+  if(!L.length)go();else nx(0)}
 function handle(e){
   const c=e.c!==undefined?R.cars[e.c]:null,m=c&&c.mine;
   if(e.type==='lead')lapCheck();
   else if(e.type==='sc'){AU.fx.sc();say(null,`🚨 安全車出動！現在進站只損失約 ${TRACK.pitSC} 秒。`,1);
     for(const c of mine())if(!c.out&&!c.done&&TRACK.laps-c.lap>3)want[c.i]=regret(R,c).now.next;askPit('🚨 安全車出動','',mine())}
+  else if(e.type==='vsc'){AU.fx.sc();say(null,`⚠️ 虛擬安全車！全場減速、不能超車，現在進站只損失約 ${Math.round(lossSC(R))} 秒。`,1);
+    for(const c of mine())if(!c.out&&!c.done&&TRACK.laps-c.lap>3)want[c.i]=regret(R,c).now.next;askPit('⚠️ 虛擬安全車','大約只有一到兩圈，下次經過維修道就要決定。',mine())}
+  else if(e.type==='vscEnd'){AU.fx.green();say(null,'🟢 虛擬安全車結束，恢復比賽！',1)}
+  else if(e.type==='red')redAsk(e)
   else if(e.type==='fc'){R.fcn=e.n;R.fct=R.time/TRACK.base;say(null,`📡 雷達顯示大約 ${e.n} 圈後會下雨。`,1)}
   else if(e.type==='rain'){say(null,e.i>.6?'🌧️ 開始下大雨了！':'🌦️ 開始飄雨。',1);const c=mine().find(c=>!c.out&&!c.done);if(c)say(c,D(c).wet>=85?'下雨了，這是我的場子！':'開始滑了，小心一點。')}
   else if(e.type==='rainEnd')say(null,'⛅ 雨停了，賽道會慢慢變乾。',1);
-  else if(e.type==='zone'){const M=mine().filter(c=>e.z===0?wetTy(c.tyre):c.tyre!==(e.z===1?'I':'W')&&!(e.z===1&&e.from===2&&!wetTy(c.tyre)));for(const c of M)want[c.i]=e.z===1?'I':e.z===2?'W':slickFor(TRACK.laps-c.lap);
+  else if(e.type==='zone'){const M=mine().filter(c=>e.z===0?wetTy(c.tyre):c.tyre!==(e.z===1?'I':'W')&&!(e.z===1&&e.from===2&&!wetTy(c.tyre)));for(const c of M)want[c.i]=e.z===1?'I':e.z===2?'W':slickFor(TRACK.laps-c.lap,c);
     askPit(e.z===0?'☀️ 賽道快乾了':e.z===2?'🌊 積水嚴重':e.from===2?'🌦️ 積水退了':'🌧️ 賽道濕了',e.z===0?'乾胎開始比雨胎快。':e.z===2?'半雨胎開始打滑，全雨胎比較安全。':e.from===2?'半雨胎現在比全雨胎快。':'乾胎抓不住了，半雨胎比較快。',M)}
   else if(e.type==='scIn'){const L=R.cars[e.c];say(null,`💡 安全車熄燈，這圈進站。${D(L).name}帶頭控制速度。`,1);
     if(L.mine&&!ask){const go=m=>()=>setGo(R,m);dialog(`🟢 ${D(L).name}帶頭，何時開跑？`,`安全車這圈會拉開並進站，由${D(L).name}決定什麼時候加速。過起終點線前不能超車。`,[
@@ -3529,9 +3814,10 @@ function handle(e){
   else if(e.type==='pit'){if(m){AU.fx.pit();c.warn=0;c.hint='';
       say(null,`🔧 ${D(c).name}進站 ${e.stop.toFixed(1)} 秒，換上${TYRES[e.to].n}。${e.wait?'排隊等了隊友。':''}`,e.slow);
       if(e.slow){trust(c,-1,'換胎失誤');say(c,'怎麼這麼久？！')}
-      const r=c.reg;if(r!==undefined&&!c.adv){if(r<1.5)R.sc?trust(c,4,'抓準安全車時機'):trust(c,2,'進站時機合理');else if(r<4)trust(c,-2,'進站時機有爭議');else{trust(c,-5,'進站時機錯誤');say(c,'這個時機真的對嗎？')}}c.reg=undefined;c.adv=0}
+      const r=c.reg;if(r!==undefined&&!c.adv){if(r<1.5)R.sc||R.vsc?trust(c,4,'抓準安全車時機'):trust(c,2,'進站時機合理');else if(r<4)trust(c,-2,'進站時機有爭議');else{trust(c,-5,'進站時機錯誤');say(c,'這個時機真的對嗎？')}}c.reg=undefined;c.adv=0}
     else if(c.pos<=6)say(null,`${D(c).name}進站，換${TYRES[e.to].n}。`)}
-  else if(e.type==='pitout'&&m){rank(R);want[c.i]=c.next;say(c,`出站了，P${c.pos}。`)}
+  else if(e.type==='punc'){if(m||c.pos<=8)say(null,`🛞 ${D(c).name}爆胎了！只能慢慢開回維修站。`,1);if(m){AU.fx.crash();want[c.i]=okTy(c,pickPit(R,c));c.pitReq=want[c.i];c.hint='爆胎，正在開回維修站';trust(c,-3,'輪胎用到爆胎');say(c,D(c).name==='林北'?'爆了啦！林北早就講過了！':'爆胎了！我開回去！')}}
+  else if(e.type==='pitout'&&m){rank(R);want[c.i]=c.next;say(c,`出站了，P${c.pos}。${wetTy(c.tyre)?'':'輪胎還是冷的。'}`)}
   else if(e.type==='yielded')say(null,`${D(c).name}讓${D(R.cars[e.by]).name}先過。`);
   else if(e.type==='pen')say(null,`${D(c).name}沒有使用兩種輪胎，加罰 30 秒。`,1);
   else if(e.type==='flag'){AU.fx.crowd();say(null,`🏆 ${D(c).name}贏得比賽！`,1)}
@@ -3563,7 +3849,7 @@ function frame(now){
   requestAnimationFrame(frame);const dt=last?Math.min(.1,(now-last)/1000):0;last=now;
   if(screen==='home'){homeFrame(dt);return}
   if(screen!=='race'||!R)return;if(tutOn){drawCars(0);return}
-  if(lamp){lamp+=dt;const n=Math.min(5,Math.floor(lamp/.9));if(n>lampN){lampN=n;$$('#lights i')[n-1].className='on';AU.fx.light()}drawCars(dt);if(lamp>4.5+lampHold){lamp=0;$('#lights').hidden=true;AU.fx.go();AU.set('race');say(null,'🏁 燈滅，比賽開始！',1)}return}
+  if(lamp){lamp+=dt;const n=Math.min(5,Math.floor(lamp/.9));if(n>lampN){lampN=n;$$('#lights i')[n-1].className='on';AU.fx.light()}drawCars(dt);if(lamp>4.5+lampHold){lamp=0;redOn=false;$('#lights').hidden=true;AU.fx.go();AU.set('race');say(null,R.rsLap?'🟢 燈滅，重新起跑！':'🏁 燈滅，比賽開始！',1)}return}
   if(ask){if(real){ask.left-=dt;$('#cd').style.transform=`scaleX(${Math.max(0,ask.left/10)})`;if(ask.left<=0)answer(ask.def)}return}
   if(lock<0&&speed){pageT+=dt;if(pageT>(page?8:12)){pageT=0;seq=(seq+1)%SEQ().length;page=SEQ()[seq];tabUI();tick=1}}
   if(inQ()){const Q=R.q;let s=dt*12*speed;while(s>0&&Q.run){const d=Math.min(.4,s);qStep(R,Q,d);s-=d;while(evI<Q.ev.length){handleQ(Q.ev[evI++]);if(ask||!inQ())break}if(!ask&&inQ())qRemind();if(ask||!inQ()){if(inQ())paint();return}}
@@ -3632,7 +3918,7 @@ function drawSub(){const S=season(),P=S.pend||subR.P,n=P.n,box=$('#evB'),m=S.gd[
   if(subR){box.innerHTML=`<div class="rs"><p class="rx">${subR.tx}</p><p class="fx">${(subR.out||[]).map((x,i)=>`<span class="${x[1]>0?'up':'dn'}" style="--i:${i}">${x[0]}</span>`).join('')}</p><button class="go" id="sbN">${S.pend?S.pend.ban?'被禁賽了，找人代打 →':'找人接手 →':'繼續 →'}</button></div>`;return}
   if(P.t==='ste'){box.innerHTML=[['✍️ 接受處分','快速結案，董事會喜歡乾脆',0],['📹 帶新證據去申訴','四成機率撤銷，但也可能加重',30],[`🗣️ 讓${n}自己說明`,'越穩重的車手越有說服力',0]].map((x,i)=>`<button data-b="${i}" ${x[2]&&S.mt.$<x[2]?'disabled':''}><b>${x[0]}</b><small>${x[1]}</small>${x[2]?`<span class="cs n">花費 ${mny(x[2])}</span>`:''}</button>`).join('');return}
   if(P.t==='brk'){const no=S.wx&&S.wx[n]||S.mt.$<150,f=brkFee(S,n);box.innerHTML=[['🤝 飛去找他，好好談一次',S.wx&&S.wx[n]?'今年已經談過一次，他不會再信了':`信任回到 35，但${m}會覺得你偏心`,150,no],['✍️ 協議分手，今天就結束','付解約金，馬上找人接手',f,0],['📄 照合約走，請他跑完','他可能會忍，也可能直接在網路上宣布離開',0,0]].map((x,i)=>`<button data-b="${i}" ${x[3]?'disabled':''}><b>${x[0]}</b><small>${x[1]}</small>${x[2]?`<span class="cs n">花費 ${mny(x[2])}</span>`:''}</button>`).join('');return}
-  const L=subMenu(S,S.team,rep);box.innerHTML=L.map(([p,k,c],i)=>`<button data-b="${i}" ${!rep&&c&&S.mt.$<c*P.l?'disabled':''}><b>${p.n}<span class="n sv">${Math.round(avg(p))}</span></b><small>${p.nat}，${p.age} 歲。${k==='own'&&rep?'升任正式車手':SUBT[k]}</small>${rep?`<span class="cs n">年薪 ${mny(mkSal({...p,ro:'d'}))}</span>`:c?`<span class="cs n">花費 ${mny(c*P.l)}</span>`:''}</button>`).join('')}
+  const L=subMenu(S,S.team,rep);box.innerHTML=L.map(([p,k,c],i)=>`<button data-b="${i}" ${!rep&&c&&S.mt.$<c*P.l?'disabled':''}><b>${p.n}<span class="n sv">${Math.round(avg(p))}</span></b><small>${p.nat}，${p.age} 歲。${k==='own'&&rep?'升任正式車手':SUBT[k]}</small><small>${TRACKS[calS(S)[S.r].k].n} ${skSt(p,calS(S)[S.r].k)}</small>${rep?`<span class="cs n">年薪 ${mny(mkSal({...p,ro:'d'}))}</span>`:c?`<span class="cs n">花費 ${mny(c*P.l)}</span>`:''}</button>`).join('')}
 function subPick(b){const S=season();applyW(S);const P={...S.pend},was={...S.mt,tr:[...S.tr]};let tx,out=[];if(P.t==='brk')[tx,out]=brkDo(S,b);else if(P.t==='ste')[tx,out]=steDo(S,b);else{const x=subMenu(S,S.team,P.t==='rep')[b];tx=pickSub(S,x);if(P.t==='inj'&&x[2])out=[[`💰 −${x[2]*P.l} 萬`,-1]];was.tr=[...S.tr]}applyW(S);subR={P,tx,out,was};AU.fx.ok();save({season:S});drawSub();if(innerWidth<900)$('#evB').scrollIntoView({behavior:still?'auto':'smooth',block:'start'});$('#sbN').focus({preventScroll:true})}
 function evMt(S,d){return[['B','🏛️','董事會'],['F','📣','車迷'],['M','🔧','士氣'],['$','💰','資金']].map(([k,e,n])=>{const v=S.mt[k],x=d?v-d[k]:0;return`<div class="mt1"><span>${e} ${n}</span><b class="n">${k==='$'?mny(v):Math.round(v)}${x?`<em class="${x>0?'up':'dn'}">${x>0?'▲':'▼'}${k==='$'?Math.abs(x):Math.abs(Math.round(x))}</em>`:''}</b>${k==='$'?'':`<i><u class="${v<30?'lo':''}" style="width:${v}%"></u></i>`}</div>`}).join('')+calcTr(S,d)}
 const calcTr=(S,d)=>DRIVERS.filter(x=>x.team===S.team).map(x=>{const v=Math.round(S.tr[x.i]),y=d?Math.round(S.tr[x.i]-d.tr[x.i]):0;return`<div class="mt1"><span>🤝 ${x.name}</span><b class="n">${v}${y?`<em class="${y>0?'up':'dn'}">${y>0?'▲':'▼'}${Math.abs(y)}</em>`:''}</b><i><u class="${v<50?'lo':''}" style="width:${v}%"></u></i></div>`}).join('');
@@ -3655,7 +3941,7 @@ function evRound(S,a,sum){const E=S.ev,M=S.mt,ex=Math.max(3,(S.exp||EXP[S.team])
   E.fx=E.fx.map(f=>({...f,n:f.n-1})).filter(f=>f.n>0)}
 // ===== 車隊總部 =====
 let hqT=0,hqK='fl',hqS=2,hqBd=0,hqE='p';
-function coEnsure(S,old){let c=0;if(!S.exp){S.exp=EXP[S.team];c=1}if(!S.w){S.w=worldInit();c=1}if(!S.pp){mkInit(S);S.rkN={...LAST0};c=1}if(sfFix(S))c=1;if(starFix(S))c=1;if(ecFix(S))c=1;if(payFix(S))c=1;if(regFix(S))c=1;if(dlFix(S))c=1;if(lgFix(S))c=1;if(S.mk&&!S.mk.let){S.mk.let={};c=1;/* 舊版會自動續約：把那些合約改成今年底到期 */const L=[...(S.co&&S.co.log||[]),...(S.co&&S.co.news||[]),...S.mk.nw].map(n=>(n.t||'').match(/^副領隊趕在最後一天，和(.+)續約到 (\d+)$/)).filter(Boolean);for(const[,n,y]of L){const p=S.pp[n];if(p&&p.t===S.team&&p.y===+y&&p.y>S.y&&!p.nt){p.y=S.y;S.co&&S.co.news.push({e:'📄',ok:1,t:`${n}的自動續約已取消，改成今年底到期`})}}}if(S.st&&'0' in S.st&&!S.st[S.gd[0]]){S.st=Object.fromEntries(Object.entries(S.st).map(([k,v])=>[S.gd[k]||k,v]));c=1}if(!S.co){coInit(S,LAST0[S.team]);c=1}
+function coEnsure(S,old){let c=0;if(!S.exp){S.exp=EXP[S.team];c=1}if(!S.w){S.w=worldInit();c=1}if(!S.pp){mkInit(S);S.rkN={...LAST0};c=1}if(nameFix(S))c=1;if(sfFix(S))c=1;if(starFix(S))c=1;if(ecFix(S))c=1;if(payFix(S))c=1;if(regFix(S))c=1;if(dlFix(S))c=1;if(lgFix(S))c=1;if(S.mk&&!S.mk.let){S.mk.let={};c=1;/* 舊版會自動續約：把那些合約改成今年底到期 */const L=[...(S.co&&S.co.log||[]),...(S.co&&S.co.news||[]),...S.mk.nw].map(n=>(n.t||'').match(/^副領隊趕在最後一天，和(.+)續約到 (\d+)$/)).filter(Boolean);for(const[,n,y]of L){const p=S.pp[n];if(p&&p.t===S.team&&p.y===+y&&p.y>S.y&&!p.nt){p.y=S.y;S.co&&S.co.news.push({e:'📄',ok:1,t:`${n}的自動續約已取消，改成今年底到期`})}}}if(S.st&&'0' in S.st&&!S.st[S.gd[0]]){S.st=Object.fromEntries(Object.entries(S.st).map(([k,v])=>[S.gd[k]||k,v]));c=1}if(!S.co){coInit(S,LAST0[S.team]);c=1}
   if(!S.en){S.en=enInit();c=1}if(!S.co.sf0){S.co.sf0=sf0Of(S);S.co.sfp0=sfPay(S);c=1}if(S.co.h==null){const x=S.co;x.h=hrsOf(x.last);x.hf=0;x.rdc=0;x.pj=x.pj.map(p=>p.s!=null?p:{k:p.k,s:p.w===2?3:p.w?2:1,b:p.w===2?1:0,left:p.left,all:p.all});if(halfOn(S)){x.hf=1;x.h=hrsOf(rankT(S,rankD(S)).findIndex(t=>t.id===S.team)+1)}c=1}if(S.tr&&S.tr.some(v=>v%1)){S.tr=S.tr.map(Math.round);c=1}applyW(S);return c}
 // 風洞時數在 6 月底重算：下一站在 7 月以後就算下半季
 const halfOn=S=>{const c=calS(S)[S.r];return !c||+c.d.split('/')[0]>=7};
@@ -3725,7 +4011,7 @@ $('#hqX').onclick=()=>{AU.fx.ok();toCal()};
 function coNews(S){const co=S.co;if(!co.news.length)return;const N=co.news;co.log=[...N.slice().reverse(),...(co.log||[])].slice(0,12);co.news=[];save({season:S});const t=$('#tst');t.innerHTML=N.slice(-3).map(n=>`<button class="${n.ok?'':'bad'}"><span>${n.e}</span>${n.t}</button>`).join('');t.hidden=false;clearTimeout(coNews.t);coNews.t=setTimeout(()=>t.hidden=true,7000)}
 $('#tst').onclick=()=>{$('#tst').hidden=true;if(screen==='cal'&&!inGal)toHq(0)};
 // 換季與撤換
-function nextYear(){const S=season(),d=rankD(S),T=rankT(S,d),rk=Object.fromEntries(T.map((x,i)=>[x.id,i+1])),r=rk[S.team];coEnsure(S);S.mt.B=clamp(S.mt.B+clamp((S.exp-r)*4,-16,12),0,100);const bbF=bbEnd(S,r);
+function nextYear(){const S=season(),d=rankD(S),T=rankT(S,d),rk=Object.fromEntries(T.map((x,i)=>[x.id,i+1])),r=rk[S.team];coEnsure(S);S.mt.B=clamp(S.mt.B+clamp((S.exp-r)*4,-16,12),0,100);const bbF=bbEnd(S,r);winEnd(S,r);
   const go=team=>{stopFin();save({past:[{y:S.y,t:S.team,p:r,d:DRIVERS[d[0].i].name,c:T[0].id},...(load().past||[])].slice(0,20)});startSeason(S.y+1,S.tr,S,{rk,team})};
   if(S.mt.B>=20){go();return}
   const L=TEAMS.filter(t=>t.id!==S.team&&rk[t.id]>=Math.min(r-2,7)).sort((a,b)=>Math.abs(rk[a.id]-r-2)-Math.abs(rk[b.id]-r-2)).slice(0,3).sort((a,b)=>rk[a.id]-rk[b.id]);
@@ -3741,9 +4027,9 @@ function hqPpl(S,co){const me=S.team,D2=Object.values(S.pp).filter(p=>p.t===me),
   const n=dk?12:10,pg=Math.max(1,Math.ceil(row.length/n));mP=Math.min(mP,pg-1);
   const cell=p=>{const c=csOf(S,p.n),dn=csDone(S,p.n);return mT==='d'?`<button data-n="${p.n}"><i class="tg ${p.t?'tg-'+p.t:'no'}"></i><span><b>${p.n}</b><small>${p.age} 歲，${p.ro==='r'?pTeam(p)+'儲備':pTeam(p)}</small></span><span class="n v">${Math.round(avg(p))}</span><small class="ed ${p.nt?'dn':p.y<=S.y?'up':''}">${c?'📌 '+csSt[c.st]:dn?'今年談過了':p.nt?'明年已定案':p.pay&&!p.ro?`<span style="white-space:nowrap">帶 ${wan(p.pay)}</span>`:!p.ro?'隨時可簽':p.y<=S.y?'今年到期':`到 ${p.y}`}</small></button>`
     :`<button data-n="${p.n}"><i class="tg ${p.t?'tg-'+p.t:'no'}"></i><span><b>${p.n}</b><small>${JOB[p.k][0]}，${pTeam(p)}</small></span><span class="n v">${p.v}</span><small class="ed ${p.y<=S.y||!p.t?'up':''}">${c?'📌 '+csSt[c.st]:S.mk.sg.some(g=>g.n===p.n)?'即將報到':dn?'今年談過了':!p.t?'隨時可簽':p.y<=S.y?'今年到期':`到 ${p.y}`}</small></button>`};
-  return`<section class="pn"><h2>我的車手<small class="dim">明年席位 ${seatsNext(S,me)} / 2</small><button class="swp" data-sw="1">對調工程師</button></h2><div class="myd">${dr.map(p=>`<button data-n="${p.n}" data-kk="d"><b>${p.n}</b><span class="n v">${Math.round(avg(p))}</span><small>信任 ${tr(p.n)}${ptOf(S,p.n)?`，處罰分 ${ptOf(S,p.n)}`:`，薪 ${wan(p.sal)}`}</small>${end(p)}</button>`).join('')}</div>
+  return`<section class="pn"><h2>我的車手<small class="dim">明年席位 ${seatsNext(S,me)} / 2</small></h2><div class="swr"><button data-ps="1">🥇 車手地位</button><button data-sw="1">🎧 對調工程師</button></div><div class="myd">${dr.sort((a,b)=>seatI(S,a.n)-seatI(S,b.n)).map(p=>`<button data-n="${p.n}" data-kk="d"><b>${p.n}${p.pos===1?'<i class="ps1">一號</i>':p.pos===2?'<i class="ps1 p2">二號</i>':''}</b><span class="n v">${Math.round(avg(p))}</span><small>信任 ${tr(p.n)}${ptOf(S,p.n)?`，處罰分 ${ptOf(S,p.n)}`:`，薪 ${wan(p.sal)}`}</small>${end(p)}</button>`).join('')}</div>
    <div class="eng">${dr.map(p=>{const z=seatI(S,p.n)%2?'r2':'re',x=sf[z],g=S.mk.sg.find(q=>q.k===z);return`<button data-n="${x.n}" data-kk="s"><span>🎧</span><span><b>${x.n}</b><small>${g?dk?`${g.n}即將接任`:`換${g.n}`:x.y<=S.y?'今年到期':dk?'賽道工程師':'工程師'}</small></span><span class="n v">${x.v}</span></button>`}).join('')}</div>
-   <p class="rsv">${rs.length?`儲備：${rs.map(p=>`<b>${p.n}</b> ${Math.round(avg(p))}`).join('、')}`:'沒有儲備車手'}${ins.length?`<br>明年加入：${ins.map(p=>`<b class="up">${p.n}</b>${p.nro==='r'?'（儲備）':''}${csOf(S,p.n)?.st===4?'（保密中）':''}`).join('、')}`:''}</p>
+   <p class="rsv">${rs.length?`儲備：${rs.map(p=>`<button data-n="${p.n}" data-kk="d">${p.n} ${Math.round(avg(p))}<small class="${p.y<=S.y?'dn':'dim'}">${p.y<=S.y?'今年到期':`到 ${p.y}`}</small></button>`).join('')}`:'沒有儲備車手，可以從「儲備與自由身」直接簽'}${ins.length?`<br>明年加入：${ins.map(p=>`<b class="up">${p.n}</b>${p.nro==='r'?'（儲備）':''}${csOf(S,p.n)?.st===4?'（保密中）':''}`).join('、')}`:''}</p>
    <h2>總監</h2><div class="sfl">${SFK.slice(0,4).map(k=>{const x=sf[k],g=S.mk.sg.find(q=>q.k===k);return`<button data-n="${x.n}" data-kk="s"><span class="e">${JOB[x.k][1]}</span><span><b>${jobOf(S,k)}</b><small>${x.n}${g?`，${g.n}即將接任`:x.y<=S.y?'，今年到期':''}</small></span><span class="n v">${x.v}</span></button>`}).join('')}<button data-lg="1"><span class="e">${S.adv?LGJ[S.adv.job][1]:'🎖️'}</span><span><b>${S.adv?LGJ[S.adv.job][0]:'老將顧問'}</b><small>${S.adv?`${S.adv.n}，${S.adv.age} 歲`:`還沒有人，${S.lg.length} 位可以請`}</small></span><span class="n v">${S.adv?S.adv.k:'＋'}</span></button></div></section>
   <section class="pn mkt">${cs.length?`<div class="csl">${cs.map(c=>`<button data-n="${c.n}" data-kk="${c.k}"><b>${c.n}</b><small>${csSt[c.st]}${S.r<c.at?'，下一站後':'，現在可以進行'}</small></button>`).join('')}</div>`:''}
    <div class="fl"><button data-m="d" aria-pressed="${mT==='d'}">車手市場</button><button data-m="s" aria-pressed="${mT==='s'}">人員市場</button><span></span>${(mT==='d'?[['all','全部'],['end','今年到期'],['free','儲備與自由身'],['pay','帶資']]:[['all','全部'],...jobs.map(k=>[k,JOB[k][0].replace('總監','').replace('賽道','')])]).map(x=>`<button data-l="${x[0]}" aria-pressed="${mF===x[0]}">${x[1]}</button>`).join('')}</div>
@@ -3753,7 +4039,10 @@ function lgDlg(){const S=season(),x=S.adv,hide=()=>$('#cd').hidden=true;if(x){di
   if(!S.lg.length){dialog('老將顧問','現在沒有退休的老將可以請。有車手退休後，再回來看看。',[['知道了','',()=>{}]],0);hide();return}
   dialog('請一位退休老將','簽約金 60 萬，之後每年付年薪。帶過你們車隊的老將，價格比較便宜。',[...S.lg.slice(0,4).map((q,i)=>[`${q.n}，${q.age} 歲`,`${q.nat}，實力 ${q.k}，年薪 ${wan(lgSal(S,q))}${q.me?'，曾是你的車手':''}`,()=>lgJob(i)]),['先不要','',()=>{}]],0);hide()}
 function lgJob(i){const S=season();if(i>=0&&S.mt.$<60){dialog('資金不足','簽約金要 60 萬。',[['知道了','',()=>{}]],0);$('#cd').hidden=true;return}dialog('要請他做什麼',i>=0?`${S.lg[i].n}在等你的安排。`:`${S.adv.n}想聽聽新的工作。`,Object.entries(LGJ).map(([k,j])=>[`${j[1]} ${j[0]}`,j[2],()=>{const S=season();if(i>=0)lgHire(S,i,k);else S.adv.job=k;AU.fx.good();save({season:S});drawHq()}]),0);$('#cd').hidden=true}
-function pplClick(b,S){if(b.dataset.lg){lgDlg();return 1}if(b.dataset.sw){const i=S.gd.indexOf(seatOf(S,'re')),T=S.sf[S.team];dialog('對調兩位賽道工程師',`${T.r2.n}改跟${S.gd[i]}，${T.re.n}改跟${S.gd[i+1]}。默契要重新培養，兩位車手信任各 −3。`,[['對調','馬上生效',()=>{const S=season(),T=S.sf[S.team];[T.re,T.r2]=[T.r2,T.re];[S.mk.re,S.mk.r2]=[0,0];for(const j of[i,i+1])S.tr[j]=clamp(S.tr[j]-3,0,100);save({season:S});drawHq()}],['先不要','維持現在的搭配',()=>{}]],1);$('#cd').hidden=true;return 1}if(b.dataset.n){toNg(b.dataset.n,b.dataset.kk||mT);return 1}if(b.dataset.m){mT=b.dataset.m;mF='all';mP=0}else if(b.dataset.l){mF=b.dataset.l;mP=0}else if(b.dataset.p)mP+=+b.dataset.p;else return 0;AU.fx.sel(4);drawHq();return 1}
+function posDlg(S){const M=S.gd.filter(n=>S.pp[n].t===S.team),z=n=>S.pp[n].pos||0,now=M.find(n=>z(n)===1);if(S.mk.py===S.y){dialog('車手地位','今年已經調整過一次，明年才能再改。',[['知道了','',()=>{}]],0);$('#cd').hidden=true;return}
+  const go=n=>()=>{const S=season(),o=setPos(S,n);save({season:S});AU.fx.ok();S.co.news.push({e:'🥇',ok:1,t:n?`${n}成為一號車手`:'兩位車手平等對待'});if(o.length)S.co.news.push({e:'🤝',ok:o.every(x=>x[1]>0),t:o.map(x=>`${x[0]}信任 ${x[1]>0?'+':'−'}${Math.abs(x[1])}`).join('、')});save({season:S});drawHq();coNews(S)};
+  dialog('誰是一號車手？','一號車手信任上升，下一季起排在第一順位；二號車手的信任會下降。一年只能調整一次。',[...M.filter(n=>n!==now).map(n=>[`${n}是一號`,`${M.find(q=>q!==n)}變成二號車手`,go(n)]),...(M.some(n=>z(n))?[['兩人平等','沒有一號，也沒有二號',go('')]]:[]),['先不要','維持現在的安排',()=>{}]],0);$('#cd').hidden=true}
+function pplClick(b,S){if(b.dataset.ps){posDlg(S);return 1}if(b.dataset.lg){lgDlg();return 1}if(b.dataset.sw){const i=S.gd.indexOf(seatOf(S,'re')),T=S.sf[S.team];dialog('對調兩位賽道工程師',`${T.r2.n}改跟${S.gd[i]}，${T.re.n}改跟${S.gd[i+1]}。默契要重新培養，兩位車手信任各 −3。`,[['對調','馬上生效',()=>{const S=season(),T=S.sf[S.team];[T.re,T.r2]=[T.r2,T.re];[S.mk.re,S.mk.r2]=[0,0];for(const j of[i,i+1])S.tr[j]=clamp(S.tr[j]-3,0,100);save({season:S});drawHq()}],['先不要','維持現在的搭配',()=>{}]],1);$('#cd').hidden=true;return 1}if(b.dataset.n){toNg(b.dataset.n,b.dataset.kk||mT);return 1}if(b.dataset.m){mT=b.dataset.m;mF='all';mP=0}else if(b.dataset.l){mF=b.dataset.l;mP=0}else if(b.dataset.p)mP+=+b.dataset.p;else return 0;AU.fx.sel(4);drawHq();return 1}
 // ===== 談判場景：1600×900，深色電影感光影。人物只畫輪廓和衣著，不畫五官 =====
 const FIGB='M-215 420C-214 90-190 12-64-36L-31-58V-86C-58-104-66-128-66-156C-66-206-38-232 0-232S66-206 66-156C66-128 58-104 31-86V-58L64-36C190 12 214 90 215 420Z';
 // k：lead 領隊、drv 車手、agt 經紀人、bun 女經紀人、sf 工程人員
@@ -3810,7 +4099,7 @@ function drawNg(){const S=season(),k=ngK,p=k==='s'?sfFind(S,ngN):S.pp[ngN];if(!p
   const kn=c?c.kn||0:own?9:dn?Math.max(1,dn.kn||0):0,[v,F]=c?cInt(S,c):k==='s'?sfInterest(S,p):interest(S,p,null),R=k==='d'&&REL[p.n]||[[],[],[],[]];
   $('#ngP').innerHTML=`<div class="wh"><i class="tg ${p.t?'tg-'+p.t:'no'}"></i><div><b>${p.n}</b><small>${k==='s'?JOB[p.k][0]:p.nat}，${p.age} 歲，${pTeam(p)}${p.ro==='r'?'儲備車手':''}</small></div><span class="n">${k==='s'?p.v:Math.round(avg(p))}</span></div>
    ${k==='d'?`<div class="ab">${[['單圈',p.q],['正賽',p.r],['保胎',p.ty],['攻防',p.df],['雨戰',p.wet],['穩定',p.st]].map(x=>`<div class="st1"><span>${x[0]}</span><i><u style="width:${Math.max(4,(x[1]-55)/43*100)}%"></u></i><span class="n">${x[1]}</span></div>`).join('')}</div>`:`${PINFO[p.n]?`<p class="bio">${PINFO[p.n][1]}</p>`:''}<p class="dim">${JOB[p.k][2]}。${own?'':p.k==='re'?`你們現在是${['re','r2'].map(z=>`${S.sf[S.team][z].n} ${S.sf[S.team][z].v}（${seatOf(S,z)}）`).join('、')}。`:`你們現在的${JOB[p.k][0]}是 ${S.sf[S.team][p.k].v}。`}</p>`}
-   <dl class="pr1"><dt>合約</dt><dd>${p.nt?`明年去${tById(p.nt).name}`:!p.t?'沒有合約':p.y<=S.y?'今年到期':`到 ${p.y} 年底`}</dd>${p.t?`<dt>目前年薪</dt><dd class="n">${wan(p.sal)}</dd>`:''}${p.pk?`<dt>帶來資金</dt><dd class="${p.pay?'up':'dn'}">${p.pay?`每季 ${wan(p.pay)}`:'金主已撤資'}</dd><dt>資金來源</dt><dd>${p.pk}${p.pay&&p.t===S.team&&p.ro==='d'?`，${satT(satOf(S,p.n))} <span class="n">${Math.round(satOf(S,p.n))}</span>`:''}</dd>`:''}${A?`<dt>經紀人</dt><dd>${A[0]}，交情 ${S.mk.ag[p.ag]>=65?'很好':S.mk.ag[p.ag]>=40?'普通':'不好'}</dd>`:''}<dt>最在意</dt><dd>${kn||own?CARN[p.care]:'還不清楚'}</dd>${k==='d'?`<dt>車迷熱度</dt><dd><span class="n">${Math.round(fanOf(p))}</span>，${fanT(fanOf(p))}</dd>`:''}${k==='d'&&(wishKn(S,p)||own)?`<dt>兒時夢想</dt><dd>${wishKn(S,p)?wishOf(p)?tById(wishOf(p)).name:'沒有特別提過':'他還不想說'}</dd>`:''}${k==='d'&&ptOf(S,p.n)?`<dt>處罰分</dt><dd class="${ptOf(S,p.n)>=8?'dn':''}">${ptOf(S,p.n)} / 12</dd>`:''}${R[0].length?`<dt>好友</dt><dd>${R[0].join('、')}</dd>`:''}${R[1].length?`<dt>不合</dt><dd>${R[1].join('、')}</dd>`:''}</dl>
+   <dl class="pr1"><dt>合約</dt><dd>${p.nt?`明年去${tById(p.nt).name}`:!p.t?'沒有合約':p.y<=S.y?'今年到期':`到 ${p.y} 年底`}</dd>${p.t?`<dt>目前年薪</dt><dd class="n">${wan(p.sal)}</dd>`:''}${p.pk?`<dt>帶來資金</dt><dd class="${p.pay?'up':'dn'}">${p.pay?`每季 ${wan(p.pay)}`:'金主已撤資'}</dd><dt>資金來源</dt><dd>${p.pk}${p.pay&&p.t===S.team&&p.ro==='d'?`，${satT(satOf(S,p.n))} <span class="n">${Math.round(satOf(S,p.n))}</span>`:''}</dd>`:''}${A?`<dt>經紀人</dt><dd>${A[0]}，交情 ${S.mk.ag[p.ag]>=65?'很好':S.mk.ag[p.ag]>=40?'普通':'不好'}</dd>`:''}<dt>最在意</dt><dd>${kn||own?CARN[p.care]:'還不清楚'}</dd>${k==='d'?`<dt>車迷熱度</dt><dd><span class="n">${Math.round(fanOf(p))}</span>，${fanT(fanOf(p))}</dd>`:''}${k==='d'&&(wishKn(S,p)||own)?`<dt>兒時夢想</dt><dd>${wishKn(S,p)?wishOf(p)?tById(wishOf(p)).name:'沒有特別提過':'他還不想說'}</dd>`:''}${k==='d'&&ptOf(S,p.n)?`<dt>處罰分</dt><dd class="${ptOf(S,p.n)>=8?'dn':''}">${ptOf(S,p.n)} / 12</dd>`:''}${k==='d'?skRow(S,p):''}${R[0].length?`<dt>好友</dt><dd>${R[0].join('、')}</dd>`:''}${R[1].length?`<dt>不合</dt><dd>${R[1].join('、')}</dd>`:''}</dl>
    <div class="itr"><span>對你們的意願</span><b class="n">${kn||own?v>=62?'很高':v>=46?'可以談':v>=34?'普通':'很低':'未知'}</b><i><u class="${v<34?'lo':''}" style="width:${kn||own?v:0}%"></u></i>${kn||own?`<ul>${F.slice(0,own?3:kn+1).map(x=>`<li class="${x[1]>0?'up':'dn'}">${x[1]>0?'＋':'－'} ${x[0]}</li>`).join('')}</ul>`:'<small class="dim">打過電話才會知道</small>'}</div>`;
   let sc='call',tx='',op='',who='';const cl=p.t?LOGO[p.t].bg:'#a9a9b6',PF={k:k==='s'?her(p.n)?'bun':'sf':'drv',col:cl,lg:p.t?LOGO[p.t].i:''},AF=A?{k:['bun','agt','bun','agt','agt','agt'][p.ag],col:'#ffb765'}:{...PF,col:cl};const T=c&&c.st===3?terms(S,c):null,hello=(a,b)=>{tx=a;op=b};
   if(ngX){sc=ngX.sc;tx=ngX.tx;op=ngX.op||`<button class="go" data-a="ok">${ngX.go||'繼續'}</button>`}
@@ -3818,18 +4107,18 @@ function drawNg(){const S=season(),k=ngK,p=k==='s'?sfFind(S,ngN):S.pp[ngN];if(!p
   else if(dn&&!c)hello(`<p>今年已經和${p.n}談過了。明年再說。</p>`,own&&p.y<=S.y?letB(S,p,k):'');
   else if(!c&&own){sc='off';hello(`<p>${p.y>S.y?`${p.n}的合約到 ${p.y} 年底，還不急，但早點談通常比較好談。`:`${p.n}的合約今年到期。第 10 站之後，其他車隊就能找他。`}</p>`,k==='d'&&seatsNext(S,S.team)>=2&&p.y<=S.y?'<p class="dim">明年的兩個席位都排滿了，沒有位子續約。</p>':`<button class="go" data-a="own">請他到辦公室</button>`+(p.y<=S.y?letB(S,p,k):''))}
   else if(!c&&k==='s'&&(p.k==='re'?['re','r2']:[p.k]).every(z=>S.mk.sg.some(g=>g.k===z)))hello(`<p>已經有人要來接${JOB[p.k][0]}了，等他報到之後再說。</p>`,'');
-  else if(!c)hello(`<p>${k==='s'?`直接打給${p.n}本人。`:`${A[0]}是${p.n}的經紀人。先打一通電話，探探有沒有機會。`}</p><p class="dim">從電話到簽約至少要三站。${p.y>S.y&&p.t?'他還有合約，成功的話要付買斷費。':''}</p>`,'<button class="go" data-a="new">☎️ 撥電話</button>');
+  else if(!c)hello(`<p>${k==='s'?`直接打給${p.n}本人。`:`${A[0]}是${p.n}的經紀人。先打一通電話，探探有沒有機會。`}</p><p class="dim">從電話到簽約至少要三站。${p.y>S.y&&p.t?'他還有合約，成功的話要付買斷費。':''}</p>`,`<button class="go" data-a="new">☎️ ${k==='d'&&p.ro!=='d'?'撥電話，談正式席位':'撥電話'}</button>`+(k==='d'&&p.ro!=='d'?(z=>`<button data-a="rsv" ${z?'disabled':''}><b>🪑 ${p.t===S.team?'續約一年，繼續當儲備':'直接簽為儲備車手'}</b><small>${z||`年薪 ${wan(rsvSal(p))}，不用另外談判，${p.t===S.team?`延長到 ${Math.max(p.y,S.y)+1} 年`:p.t?'明年加入':'馬上報到'}`}</small></button>`)(rsvNo(S,p)):''));
   else if(wait){sc=c.st===2?'call':'off';hello(`<p>${c.st===2?'對方答應見面，約在下一站之後。':'雙方同意坐下來談，時間約在下一站之後。'}</p>`,'')}
   else if(c.st===1){sc='call';c.hl??=pick(k==='s'?['「喂？……喔，是你。等我一下，我走到外面。」']:HELLO[A[1]]);hello(`<p class="q">${c.hl}</p>`,CALL.map((x,i)=>`<button data-a="call" data-o="${i}"><b>${x[0]}</b><small>${k==='s'?x[1].replace('他明年的計畫','你明年的計畫').replace('我們想要他','我們想要你'):x[1]}</small><small class="dim">${k==='s'?x[2].replace('對經紀人關係好','先拉近距離'):x[2]}</small></button>`).join(''))}
   else if(c.st===2&&!c.ve){c.vs??=venues();sc='call';hello('<p>在哪裡見面？地方選得好，話就好談。</p>',c.vs.map(q=>{const V=VENUE[q],no=S.mt.$<V[2];return`<button data-a="ven" data-o="${q}" ${no?'disabled':''}><b>${V[0]}</b><small>${V[1]}</small><small class="dim">花費 ${wan(V[2])}，走漏風險${V[4]>=.18?'高':V[4]>=.1?'中':'低'}</small></button>`}).join(''))}
   else if(c.st===2){sc=c.ve;const t=talkOf(c.tk[c.ti]),m=mates(S,c.rep)[0]||'隊友';hello(`<p class="dim">第 ${c.ti+1} 個問題，共 3 個</p><p class="q">${t.q.replace('{m}',m)}</p>`,t.o.map((x,i)=>`<button data-a="talk" data-o="${i}"><b>${x[0]}</b>${x[2]?'<small class="dim">這是承諾，他會記得</small>':''}</button>`).join(''))}
-  else if(c.st===3){sc='off';if(!c.pa){c.pa=3+(p.ag!=null&&S.mk.ag[p.ag]>=65?1:0)}const hold=k==='d'?Object.values(S.pp).filter(q=>q!==p&&q.n!==c.sw&&(q.nt?q.nt===S.team&&q.nro==='d':q.t===S.team&&q.ro==='d'&&!q.out&&q.y>S.y)):[],full=hold.length>=2;ngF??={sal:T.ask,yr:T.want,ro:k==='d'?c.pm.includes('n1')?1:0:0,ex:0,bn:0,now:0,sl:+(S.mk.sg.some(g=>g.k==='re')||S.sf[S.team].r2.v<S.sf[S.team].re.v&&!S.mk.sg.some(g=>g.k==='r2'))};const f=ngF,mk=Math.round(T.ask/(1)),lo=Math.round(T.ask*.5/10)*10,hi=Math.round(T.ask*1.8/10)*10,seat=full&&f.ro!==3,L=seat?hold:[];if(c.rep&&!L.some(q=>q.n===c.rep))c.rep=null;
+  else if(c.st===3){sc='off';if(!c.pa){c.pa=3+(p.ag!=null&&S.mk.ag[p.ag]>=65?1:0)}const hold=k==='d'?Object.values(S.pp).filter(q=>q!==p&&q.n!==c.sw&&(q.nt?q.nt===S.team&&q.nro==='d':q.t===S.team&&q.ro==='d'&&!q.out&&q.y>S.y)):[],full=hold.length>=2;ngF??={sal:k==='d'&&p.ro!=='d'&&(hold.length>=2||p.t===S.team)?Math.round(T.ask*.45/10)*10:T.ask,yr:T.want,ro:k==='d'&&p.ro!=='d'&&(hold.length>=2||p.t===S.team)?3:0,ex:0,bn:0,now:0,sl:+(S.mk.sg.some(g=>g.k==='re')||S.sf[S.team].r2.v<S.sf[S.team].re.v&&!S.mk.sg.some(g=>g.k==='r2'))};const f=ngF,mk=Math.round(T.ask/(1)),lo=Math.round(T.ask*.5/10)*10,hi=Math.round(T.ask*1.8/10)*10,seat=full&&f.ro!==3,L=seat?hold:[];if(c.rep&&!L.some(q=>q.n===c.rep))c.rep=null;
    if(seat&&c.rep==null&&L.length){c.rep=L.sort((a,b)=>avg(a)-avg(b))[0].n}if(!seat)c.rep=null;
    const pay=c.rep?repPay(S,S.pp[c.rep]):0,DB=k==='d'?dealBuy(S,c,f):{now:T.buy,ok:true,base:0,need:T.buy},cash=Math.max(0,DB.now)+pay+(f.now&&p.t?200:0),have=k==='d'?cashOf(S):S.mt.$,pg=DB.base>0&&f.tab===1;
    hello(`<p class="q">${c.say||(c.own?'「我在這裡很習慣。看看我們能不能再走一段。」':'「環境不錯。那我們來談正事吧。」')}</p><p class="dim">對方開價 ${wan(T.ask)}。耐心：${'●'.repeat(c.pa)}${'○'.repeat(Math.max(0,3-c.pa))}</p>`,
    `<div class="frm"><div class="ph"><img src="${LOGO[S.team].i}" alt=""><div><b>${k==='d'?'車手合約':'聘任合約'}</b><small>${tById(S.team).name}　與　${p.n}</small></div><span class="n">${k==='s'?S.y:S.y+1}</span></div>${DB.base>0?`<div class="ptb"><button data-f="tab" data-v="0" aria-pressed="${!pg}">合約條件</button><button data-f="tab" data-v="1" aria-pressed="${pg}">買斷與交換</button></div>`:''}${pg?buyPg(S,c,f,DB,p):`<label>年薪 <b class="n" id="fSv">${wan(f.sal)}</b><input type="range" id="fS" min="${lo}" max="${hi}" step="10" value="${f.sal}"></label>
     <div class="fr"><span>年數</span>${[1,2,3].map(x=>`<button data-f="yr" data-v="${x}" aria-pressed="${f.yr===x}">${x} 年</button>`).join('')}</div>
-    ${k==='d'?`<div class="fr"><span>地位</span>${[[1,'一號車手'],[0,'平等對待'],[2,'二號車手'],...(!c.own&&p.ro!=='d'?[[3,'儲備車手']]:[])].map(x=>`<button data-f="ro" data-v="${x[0]}" aria-pressed="${f.ro===x[0]}">${x[1]}</button>`).join('')}</div>
+    ${k==='d'?`<div class="fr"><span>地位</span>${[[1,'一號車手'],[0,'平等對待'],[2,'二號車手'],...(!c.own&&p.ro!=='d'?[[3,'儲備車手']]:[])].map(x=>`<button data-f="ro" data-v="${x[0]}" aria-pressed="${f.ro===x[0]}" ${x[0]===3&&p.t!==S.team&&rsvs(S).length>=2?'disabled':''}>${x[1]}</button>`).join('')}</div>${c.pm.includes('n1')&&f.ro!==1?'<p class="dn">你答應過他當一號車手，不寫進去他會不高興。</p>':''}
     <div class="fr"><span>條款</span><button data-f="ex" aria-pressed="${!!f.ex}">成績不好可離隊</button><button data-f="bn" aria-pressed="${!!f.bn}">頒獎台獎金 40 萬</button></div>${seat&&L.length?`<div class="fr"><span>取代</span>${L.map(q=>`<button data-f="rep" data-v="${q.n}" aria-pressed="${c.rep===q.n}">${q.n}</button>`).join('')}</div>`:''}`:c.own?'':`${p.k==='re'?`<div class="fr"><span>負責</span>${['re','r2'].map((z,i)=>`<button data-f="sl" data-v="${i}" aria-pressed="${f.sl===i}" ${S.mk.sg.some(g=>g.k===z)?'disabled':''}>${seatOf(S,z)}，接替${S.sf[S.team][z].n}</button>`).join('')}</div>`:''}<div class="fr"><span>到職</span><button data-f="now" data-v="0" aria-pressed="${!f.now}">休完花園假期</button><button data-f="now" data-v="1" aria-pressed="${!!f.now}">下一站就來${p.t?'，付 200 萬':''}</button></div>`}
     <p class="dim">${cash?`簽約當下要付 ${wan(cash)}${DB.now>0?DB.n>1?`，買斷費分 ${DB.n} 季付`:'，包含買斷合約':''}${pay?`，包含給${c.rep}的解約金`:''}。`:'簽約不用另外付錢。'}年薪從${k==='s'?'到職後':'明年'}開始計算。${bbLeft(S)&&k==='d'?`特別預算還有 ${wan(bbLeft(S))}，會先用掉。`:''}${k==='d'&&f.ro!==3?(()=>{const B=budget(S).sal.reduce((a,x)=>a+x[1],0),N=Object.values(S.pp).filter(q=>q.n!==p.n&&q.n!==c.rep&&!q.out&&(q.nt?q.nt===S.team:q.t===S.team&&q.y>S.y)).reduce((a,q)=>a+(q.nsal||q.sal),0)+f.sal;return`明年車手薪水合計約 <b class="n ${N>B*1.4?'dn':''}">${wan(N)}</b>，今年是 ${wan(B)}。`})():''}</p>`}<div class="sg" ${pg?'hidden':''}><span>${tById(S.team).name}領隊<i>✓</i></span><span>${p.n}<i></i></span></div>
     <div class="bar"><button class="go" data-a="off" ${have<cash||!DB.ok?'disabled':''}>${!DB.ok?'交換談不成':have<cash?`還差 ${wan(cash-have)}`:'提出這份合約'}</button><button data-a="quit">結束談判</button></div></div>`)}
@@ -3856,7 +4145,9 @@ $('#ngO').onclick=e=>{const b=e.target.closest('button');if(!b)return;const S=se
   else if(a==='call'){const r=callDo(S,c,+o);ngX={sc:'call',mood:0,tx:`<p class="q">${r.tx}</p><p class="dim">${r.ok?'可以往下走，下一站之後安排見面。':'今年沒有機會了。'}</p>`,fin:1,go:'掛上電話'};AU.fx[r.ok?'good':'bad']()}
   else if(a==='ven'){const V=VENUE[o];S.mt.$-=V[2];S.co.led.ev=(S.co.led.ev||0)-V[2];c.ve=o;c.md+=V[3]+(V[5]===p.care?5:0);c.tk=talkSet(S,c);c.ti=0;AU.fx.ok()}
   else if(a==='talk'){const v=talkDo(S,c,+o),end=c.ti>=3;ngX={sc:c.ve,mood:v>=5?1:v<0?-1:0,tx:`<p>${REACT(v)}</p>`,go:end?'結束會面':'繼續聊'};AU.fx[v>=0?'sel':'bad'](6);if(end){const ve=c.ve,r=talkEnd(S,c);ngX.sc=ve;ngX.fin=1;ngX.tx+=`<p class="q">${r.ok?'「我覺得可以談下去。下次到你辦公室吧。」':'「謝謝你的招待。但我想，這次還是算了。」'}</p>${r.lk?'<p class="dn">📸 隔天早上，你們的合照上了新聞。車隊裡的氣氛有點尷尬，兩位車手信任各 −4。</p>':'<p class="dim">沒有人發現你們見過面。</p>'}`;ngX.go='離開'}}
-  else if(a==='off'){const r=offer(S,c,ngF);if(r.ok){signDo(S,c,ngF);AU.fx.crowd(.5);if(ngK==='s'){c.st=9;ngX={sc:'off',tx:`<p class="hl1">${p.n}簽約了</p><p>${c.own?`合約延長到 ${p.y} 年。`:ngF.now||!p.t?'下一站就會到車隊報到。':'花園假期結束後就會來報到。'}</p>`,fin:1,go:'握手'}}}else{c.say=r.tx;AU.fx.bad();if(c.st===9)ngX={sc:'off',tx:`<p>${r.tx}</p><p class="dim">談判破裂，今年不能再談。</p>`,fin:1,go:'送客'}}}
+  else if(a==='off'){const r=offer(S,c,ngF);if(r.ok){signDo(S,c,ngF);AU.fx.crowd(.5);if(ngK==='d'&&ngF.ro===3&&c.st===9){save({season:S});ngX={sc:'off',tx:`<p class="hl1">${p.n}成為儲備車手</p><p>合約到 ${p.y} 年。車手受傷或禁賽時，他隨時可以上場。</p>`,fin:1,go:'握手'}}
+    else if(ngK==='s'){c.st=9;ngX={sc:'off',tx:`<p class="hl1">${p.n}簽約了</p><p>${c.own?`合約延長到 ${p.y} 年。`:ngF.now||!p.t?'下一站就會到車隊報到。':'花園假期結束後就會來報到。'}</p>`,fin:1,go:'握手'}}}else{c.say=r.tx;AU.fx.bad();if(c.st===9)ngX={sc:'off',tx:`<p>${r.tx}</p><p class="dim">談判破裂，今年不能再談。</p>`,fin:1,go:'送客'}}}
+  else if(a==='rsv'){rsvSign(S,p);AU.fx.good();ngX={sc:'off',tx:`<p class="hl1">${p.n}${p.nt?'明年加入，擔任儲備車手':'是你們的儲備車手了'}</p><p>${p.nt?'消息已經公布。':`合約到 ${p.y} 年。車手受傷或禁賽時，他隨時可以上場。`}</p>`,fin:1,go:'握手'}}
   else if(a==='quit'){c.st=c.own?9:9;ngX={sc:'off',tx:`<p>你禮貌地結束了談判。</p>${c.own&&p.y<=S.y?'<p class="dim">今年不能再談。季末會照你選的處理。</p>':''}`,fin:1,go:'送客'}}
   else if(a==='now'){ngPr=1;AU.fx.crowd(.6)}
   else if(a==='keep'){toHq(5);return}
@@ -3901,7 +4192,7 @@ function finish(){AU.rain(0);AU.set(mine().some(c=>c.pos<=3&&!c.out)?'win':'hq')
   const ex=!!WE.ex,S=ex?NS2(2026,sel):season(),fst=!S.n&&!S.any,d0=rankD(S),t0=rankT(S,d0),p0=rankP(S),a0=structuredClone(rankA(S));if(!ex&&!S.tp)S.tp=TEAMS.map(t=>t0.find(x=>x.id===t.id).p);if(S.tp)o.forEach((c,i)=>S.tp[TEAMS.indexOf(teamOf(c))]+=pts[i]);o.forEach((c,i)=>{const x=S.d[D(c).name]??={p:0,r:[]};x.p+=pts[i];if(!c.out&&!R.sp)x.r[i+1]=(x.r[i+1]||0)+1});if(!R.sp)pit.forEach((e,i)=>{const t=DRIVERS[e.c].team;S.pit[t]=(S.pit[t]||0)+PTS[i]});if(R.sp)S.any=1;else S.n++;
   if(!R.sp){S.st??={};o.forEach((c,i)=>{const x=S.st[D(c).name]??={w:0,pd:0,po:0,fl:0,dnf:0,g:0};x.w+=!c.out&&i===0;x.pd+=!c.out&&i<3;x.po+=c.grid===1;x.fl+=c===fl;x.dnf+=c.out;if(!c.out)x.g+=c.grid-(i+1)})}
   const stw=ex?[]:stewards(S,R);if(!ex)S.stw=[...(S.stw||[]),...stw];for(const q of stw)if(q.p===1&&q.g===0&&TEAMS[q.i>>1].id===S.team)S.co&&S.co.news.push({e:'⚖️',ok:0,t:`${q.n}${q.why}，記 1 點處罰分，累計 ${ptOf(S,q.n)} / 12`});const d1=rankD(S),t1=rankT(S,d1),p1=rankP(S);if(!ex){const n=new Date();save({season:S,hist:[{d:`${n.getMonth()+1}/${n.getDate()}`,t:sel,k:TRACK.id,s:R.sp?1:0,p:sum,c:a.map(c=>[D(c).name,c.out?0:c.pos])},...(load().hist||[])].slice(0,20)})}
-  if(!ex)achRace(S,o,a);if(!ex&&!R.sp)starRace(S,o,R.yl);
+  if(!ex)achRace(S,o,a);if(!ex&&!R.sp)starRace(S,o,R.yl);if(!ex)skRound(S,R,o,WE);
   nextSes(`🏆 冠軍 ${D(o[0]).name}。你的車：${a.map(c=>c.out?'退賽':'P'+c.pos).join('、')}`);const more=WE.i<WE.S.length;S.we=more?WE:null;if(!more&&!ex){const tw=o[0].i;S.log[S.r]={w:tw,wn:D(o[0]).name,m:a.map(c=>c.out?0:c.pos),p:sum,x:Object.fromEntries(a.map(c=>[c.i,c.out?0:c.pos])),tp:TEAMS.map(t=>t1.find(x=>x.id===t.id).p)};S.log[S.r].g=Object.fromEntries(a.map(c=>[c.i,c.grid]));S.r++;S.tr=R.cars.map(c=>c.trust);RS=null;const a1=rankA(S);if(S.r<calS(S).length)for(const q of(S.stw||[]).filter(x=>x.p>1&&TEAMS[S.gd.indexOf(x.n)>>1]?.id===S.team)){if(!S.pend)S.pend={t:'ste',...q};else{if(q.g)S.ev.fx.push({k:'g',i:q.i,v:q.g,n:1});S.co.news.push({e:'⚖️',ok:0,t:`${q.n}${q.why}，記 ${q.p} 點處罰分${q.g?`，下一場退 ${q.g} 位`:''}`})}}delete S.stw;evRound(S,a,sum);bbRound(S,a);homeRound(S,TRACK.id,a,sum);subRound(S,o.filter(c=>c.out&&c.why==='撞車').map(c=>c.i),a,calS(S).length);S.a1=a1}if(!ex)save({season:S});$('#rTabs [data-i="2"]').hidden=ex;
   const C=calS(S);$('#bAgain').textContent=more?`前往${SES[WE.S[WE.i].k][0]} →`:ex?'回賽道圖鑑 →':S.r>=C.length?'🏆 年度頒獎典禮 →':`準備第 ${S.r+1} 站 →`;
   RS={fst,d0:a0,d1:S.a1||rankA(S),t0,t1,p0,p1};delete S.a1;
@@ -3912,10 +4203,10 @@ function finish(){AU.rain(0);AU.set(mine().some(c=>c.pos<=3&&!c.out)?'win':'hq')
   $('#rTab').innerHTML='<tr><th class="n">名次</th><th></th><th>車手</th><th class="n hm">升降</th><th class="n">時間</th><th class="n hm">最快圈</th><th class="n">積分</th></tr>'+o.map((c,i)=>{const m=c.grid-(i+1);return`<tr class="${c.mine?'me':''}"><td class="n">${c.out?'—':i+1}</td><td class="lg"><i class="tg tg-${teamOf(c).id}"></i></td><td>${D(c).name}</td><td class="n hm ${m>0?'up':m<0?'dn':''}">${c.out||!m?'—':m>0?'▲ '+m:'▼ '+-m}</td><td class="n">${gapT(c,i,w)}${c.pen?' <small>含罰 30 秒</small>':''}</td><td class="n hm ${c===fl?'fl':''}">${c.best<900?lapT(c.best):'—'}</td><td class="n">${pts[i]||''}</td></tr>`}).join('');
   // 換胎、策略、重點
   $('#pitL').innerHTML=pit.length?pit.map((e,i)=>{const t=DRIVERS[e.c].team;return`<li class="${R.cars[e.c].mine?'me':''}" style="--i:${i}"><span class="n">${i+1}</span><i class="tg tg-${t}"></i><span>${DRIVERS[e.c].name}<small>第 ${e.lap} 圈</small></span><i class="br"><u style="width:${Math.max(6,100-(e.stop-pit[0].stop)*55)}%;background:${LOGO[t].bg}"></u></i><b class="n">${e.stop.toFixed(2)}</b><span class="n">${R.sp?'':'+'+PTS[i]}</span></li>`}).join('')+(R.sp?'<li class="nt">衝刺賽不計入最速換胎獎。</li>':''):'<li>這場沒有人進站。</li>';
-  const N=TRACK.laps,sc=[];let q=0;for(const e of R.events){if(e.type==='sc')q=e.lap;if(e.type==='scEnd')sc.push([q,e.lap])}const rn=[];q=null;for(const e of R.events){if(e.type==='rain')q=e.lap;if(e.type==='rainEnd'&&q!==null){rn.push([q,e.lap]);q=null}}if(q!==null)rn.push([q,N]);
+  const N=TRACK.laps,sc=[];let q=0;for(const e of R.events){if(e.type==='sc')q=e.lap;if(e.type==='scEnd')sc.push([q,e.lap]);if(e.type==='vsc')sc.push([e.lap,e.lap+1.5])}const rd=R.events.filter(e=>e.type==='red').map(e=>[e.lap,e.lap+.8]);const rn=[];q=null;for(const e of R.events){if(e.type==='rain')q=e.lap;if(e.type==='rainEnd'&&q!==null){rn.push([q,e.lap]);q=null}}if(q!==null)rn.push([q,N]);
   const band=(L,c)=>L.map(x=>`<i class="${c}" style="left:${x[0]/N*100}%;width:${Math.max(.8,(x[1]-x[0])/N*100)}%"></i>`).join('');
-  $('#strat').innerHTML=o.map((c,i)=>{let s=0;const seg=c.log.map(l=>{const x=[l.from,s,l.lap];s=l.lap;return x});seg.push([c.tyre,s,c.done?N:Math.max(s,c.lap)]);return`<div class="${c.mine?'me':''}"><span class="n">${c.out?'—':i+1}</span><span>${D(c).name}</span><span class="tk">${band(rn,'rn')}${band(sc,'sb')}${seg.filter(x=>x[2]>x[1]).map(x=>`<u style="left:${x[1]/N*100}%;width:calc(${(x[2]-x[1])/N*100}% - 2px);background:${TYRES[x[0]].color}" title="${TYRES[x[0]].n} ${x[2]-x[1]} 圈">${(x[2]-x[1])/N>.07?x[2]-x[1]:''}</u>`).join('')}</span></div>`}).join('')+`<p class="lgd">${['S','M','H','I','W'].filter(t=>o.some(c=>c.used.includes(t))).map(t=>`<span><i style="background:${TYRES[t].color}"></i>${TYRES[t].n}</span>`).join('')}${sc.length?'<span><i class="sb"></i>安全車</span>':''}${rn.length?'<span><i class="rn"></i>下雨</span>':''}</p>`;
-  const H=R.events.filter(e=>['sc','rain','rainEnd','out','go'].includes(e.type)).map(e=>`<li><span class="n dim">第 ${Math.min(TRACK.laps,(e.lap||0)+1)} 圈</span><span>${e.type==='sc'?'🚨 安全車出動':e.type==='go'?`🏎️ ${DRIVERS[e.c].name}帶頭重新開賽`:e.type==='rain'?'🌧️ 開始下雨':e.type==='rainEnd'?'⛅ 雨停了':`${e.why==='撞車'?'💥':'⚙️'} ${DRIVERS[e.c].name}${e.why==='撞車'?'撞車退賽':'機械故障退賽'}`}</span></li>`);for(const q of stw)H.push(`<li><span class="dim">裁判室</span><span>⚖️ ${q.n}${q.why}，${q.p} 點</span></li>`);if(fl)H.unshift(`<li><span class="dim">最快圈</span><span>⚡ ${D(fl).name} ${lapT(fl.best)}</span></li>`);
+  $('#strat').innerHTML=o.map((c,i)=>{let s=0;const seg=c.log.map(l=>{const x=[l.from,s,l.lap];s=l.lap;return x});seg.push([c.tyre,s,c.done?N:Math.max(s,c.lap)]);return`<div class="${c.mine?'me':''}"><span class="n">${c.out?'—':i+1}</span><span>${D(c).name}</span><span class="tk">${band(rn,'rn')}${band(sc,'sb')}${band(rd,'rb')}${seg.filter(x=>x[2]>x[1]).map(x=>`<u style="left:${x[1]/N*100}%;width:calc(${(x[2]-x[1])/N*100}% - 2px);background:${TYRES[x[0]].color}" title="${TYRES[x[0]].n} ${x[2]-x[1]} 圈">${(x[2]-x[1])/N>.07?x[2]-x[1]:''}</u>`).join('')}</span></div>`}).join('')+`<p class="lgd">${['S','M','H','I','W'].filter(t=>o.some(c=>c.used.includes(t))).map(t=>`<span><i style="background:${TYRES[t].color}"></i>${TYRES[t].n}</span>`).join('')}${sc.length?'<span><i class="sb"></i>安全車</span>':''}${rd.length?'<span><i class="rb"></i>紅旗</span>':''}${rn.length?'<span><i class="rn"></i>下雨</span>':''}</p>`;
+  const H=R.events.filter(e=>['sc','vsc','red','punc','rain','rainEnd','out','go'].includes(e.type)).map(e=>`<li><span class="n dim">第 ${Math.min(TRACK.laps,(e.lap||0)+1)} 圈</span><span>${e.type==='sc'?'🚨 安全車出動':e.type==='vsc'?'⚠️ 虛擬安全車':e.type==='punc'?`🛞 ${DRIVERS[e.c].name}爆胎`:e.type==='red'?`🟥 ${e.why==='rain'?'雨勢太大':'事故嚴重'}，紅旗中斷`:e.type==='go'?`🏎️ ${DRIVERS[e.c].name}帶頭重新開賽`:e.type==='rain'?'🌧️ 開始下雨':e.type==='rainEnd'?'⛅ 雨停了':`${e.why==='撞車'?'💥':'⚙️'} ${DRIVERS[e.c].name}${e.why==='撞車'?'撞車退賽':'機械故障退賽'}`}</span></li>`);for(const q of stw)H.push(`<li><span class="dim">裁判室</span><span>⚖️ ${q.n}${q.why}，${q.p} 點</span></li>`);if(fl)H.unshift(`<li><span class="dim">最快圈</span><span>⚡ ${D(fl).name} ${lapT(fl.best)}</span></li>`);
   if(H.length>12)H.splice(11-stw.length,H.length-11,`<li class="mo"><span class="dim">另外</span><span>還有 ${H.length-11} 件，跑的時候都在無線電裡</span></li>`);
   $('#hl').innerHTML=(R.auto?'<p class="dim">這場有跳過，跳過的部分由電腦指揮，不影響車手信任。</p>':'')+`<ul>${H.join('')}</ul>`;
   $('#rS').textContent=`${S.y} 賽季，第 ${S.n+(R.sp?1:0)} / ${C.length} 站${R.sp?'衝刺賽':''}後`;rTabTo(0);show('res')}
@@ -3927,7 +4218,7 @@ function rTabTo(i){$$('#rTabs button').forEach((b,k)=>b.setAttribute('aria-press
   if(i===2){const tm=TEAMS.reduce((m,t)=>(m[t.id]=t.name,m),{});board($('#bdD'),RS.d0,RS.d1.slice(0,22),x=>x.n,x=>({t:x.t||'no',n:x.n,me:x.t===sel}));board($('#bdT'),RS.t0,RS.t1,x=>x.id,x=>({t:x.id,n:tm[x.id],me:x.id===sel}));board($('#bdP'),RS.p0,RS.p1,x=>x.id,x=>({t:x.id,n:tm[x.id],me:x.id===sel}))}}
 $('#rTabs').onclick=e=>{const b=e.target.closest('button');if(b)rTabTo(+b.dataset.i)};
 $('#bNext').onclick=e=>{AU.fx.sel(+e.target.dataset.i*3);rTabTo(+e.target.dataset.i);scrollTo({top:0,behavior:still?'auto':'smooth'})};
-$('#bCopy').onclick=async()=>{const t=[$('#rHead').textContent,...mine().map(c=>`${D(c).name}：${c.grid} 發 → ${c.out?'退賽':'P'+c.pos}，進站 ${c.log.map(l=>`${l.lap}圈${l.from}→${l.to}`).join('、')||'無'}，信任 ${c.trust0}→${c.trust}`),`安全車 ${R.scCount} 次`].join('\n');try{await navigator.clipboard.writeText(t);$('#bCopy').textContent='已複製'}catch{$('#bCopy').textContent='無法複製'}setTimeout(()=>$('#bCopy').textContent='複製賽果',1500)};
+$('#bCopy').onclick=async()=>{const t=[$('#rHead').textContent,...mine().map(c=>`${D(c).name}：${c.grid} 發 → ${c.out?'退賽':'P'+c.pos}，進站 ${c.log.filter(l=>!l.red).map(l=>`${l.lap}圈${l.from}→${l.to}`).join('、')||'無'}，信任 ${c.trust0}→${c.trust}`),`安全車 ${R.scCount} 次${R.vscN?`，虛擬安全車 ${R.vscN} 次`:''}${R.redN?'，紅旗中斷':''}`].join('\n');try{await navigator.clipboard.writeText(t);$('#bCopy').textContent='已複製'}catch{$('#bCopy').textContent='無法複製'}setTimeout(()=>$('#bCopy').textContent='複製賽果',1500)};
 // ---- 啟動（更新頁面時保留比賽）----
 //@ach
 // ===== 成就、稱號與個人檔案 =====
@@ -3948,7 +4239,7 @@ const ACH=[
  ['a1','','首冠','第一次贏得分站冠軍'],['a2','','雙喜臨門','同一季拿下車手和車隊冠軍'],['a3','','伯樂','把 2026 開季不在場上的車手，帶成世界冠軍'],
  ['a4','','走到哪贏到哪','帶三支不同的車隊拿下車隊冠軍'],['a5','','東山再起','被開除後，帶新車隊拿下車隊冠軍'],['a6','','撿到寶','從自由市場簽來的車手贏得分站'],
  ['a7','','不只有錢','帶資車手站上頒獎台'],['a8','','代打英雄','代打的車手拿到積分'],['a9','','聽君一席話','照場上軍師的建議進站，並贏得比賽'],
- ['a10','','完璧歸趙','整季兩台車都沒有退賽'],['a11','','雨中豪賭','雨戰中全場最早換上雨胎，並贏得比賽'],['a12','','圍場長青樹','同一份生涯執教滿 20 季']];
+ ['a10','','完璧歸趙','整季兩台車都沒有退賽'],['a11','','雨中豪賭','雨戰中全場最早換上雨胎，並贏得比賽'],['a12','','圍場長青樹','同一份生涯執教滿 20 季'],['a13','','打臉專家','季末名次比媒體的季前預測高 4 名以上']];
 const ACHX=Object.fromEntries(ACH.map(a=>[a[0],a])),FAN=['','新晉車迷','資深車迷','死忠車迷'],MED=['','銅','銀','金'],MDC=['#45454e','#c98a5a','#cfd3dc','#f2c14e'];
 const achOf=()=>load().ach||{},achN=t=>{const h=achOf();return ACH.filter(a=>a[1]===t&&h[a[0]]).length},FLD=[['圍場觀光客','11 隊都有新晉車迷以上'],['圍場老面孔','11 隊都有資深車迷以上'],['圍場活化石',`${ACH.length} 個成就全部完成`]];
 const fldOf=()=>{const m=Math.min(...TEAMS.map(t=>achN(t.id)));return[m>=1,m>=2,Object.keys(achOf()).filter(k=>ACHX[k]).length===ACH.length]};
@@ -3995,7 +4286,7 @@ function achSeason(S,d,T,P){if(S.ae)return;S.ae=1;const t=S.team,cr=crOf(S),G=[]
   if(t==='sh'){add('sh1',W&&S.y<=2030);if(S.y===2027&&rk<=7)cr.ms|=1;if(S.y===2029&&rk<=5)cr.ms|=2;add('sh2',cr.ms===3)}
   if(t==='wl')add('wl1',W);if(t==='fy')add('fy1',W&&useEng(S,'fy')==='紅日');if(t==='rw')add('rw1',W&&own);
   add('a2',W&&mc);add('a3',mc&&!DR0.some(x=>x.name===ch.name));add('a4',cr.tt.length>=3);add('a5',W&&cr.f>0);
-  add('a10',S.log.length>=C.length&&S.log.every(g=>g&&g.m.length===2&&g.m.every(x=>x>0)));add('a12',cr.n>=20);
+  add('a10',S.log.length>=C.length&&S.log.every(g=>g&&g.m.length===2&&g.m.every(x=>x>0)));add('a12',cr.n>=20);add('a13',winMy(S)-rk>=4);
   const A=load().car,V=load().drv||{};if(A){A.s++;A.tm[t]=(A.tm[t]||0)+1;if(W)A.tc++;if(mc){A.dc++;if(V[ch.name])V[ch.name].c++}save({car:A,drv:V})}
   save({season:S});achGive(G,S)}
 // 換季：生涯資料跟著走
@@ -4010,7 +4301,7 @@ const drvL=()=>Object.entries(load().drv||{}).filter(([,v])=>v.r).sort(([,a],[,b
 function mePage(t){if(t!=null)meT=t;achSeed();const h=achOf(),N=Object.keys(h).filter(k=>ACHX[k]).length;$('#iH').textContent='個人檔案';
   const tabs=`<div class="tb2" id="meN">${['成就','圍場通行證','車手卡'].map((n,i)=>`<button data-me="${i}" aria-pressed="${i===meT}">${n}${i?'':` <b class="n">${N} / ${ACH.length}</b>`}</button>`).join('')}</div>`;let b='';
   if(meT===0){if(!meA)meA=season()?season().team:sel;const L=meA==='*'?ACH.filter(a=>!a[1]):ACH.filter(a=>a[1]===meA),n=L.filter(a=>h[a[0]]).length,f=fldOf(),nm=meA==='*'?'通用成就':tById(meA).name;
-    b=`<div class="ac"><nav aria-label="選擇車隊">${TEAMS.map(t=>{const v=achN(t.id);return`<button data-ac="${t.id}" aria-pressed="${meA===t.id}">${medal(t.id,v,44)}<span>${t.name}</span><em class="n">${v} / 3</em></button>`}).join('')}<button data-ac="*" aria-pressed="${meA==='*'}">${medal('',ACH.filter(a=>!a[1]&&h[a[0]]).length?3:0,44)}<span>通用</span><em class="n">${ACH.filter(a=>!a[1]&&h[a[0]]).length} / 12</em></button></nav>
+    b=`<div class="ac"><nav aria-label="選擇車隊">${TEAMS.map(t=>{const v=achN(t.id);return`<button data-ac="${t.id}" aria-pressed="${meA===t.id}">${medal(t.id,v,44)}<span>${t.name}</span><em class="n">${v} / 3</em></button>`}).join('')}<button data-ac="*" aria-pressed="${meA==='*'}">${medal('',ACH.filter(a=>!a[1]&&h[a[0]]).length?3:0,44)}<span>通用</span><em class="n">${ACH.filter(a=>!a[1]&&h[a[0]]).length} / ${ACH.filter(a=>!a[1]).length}</em></button></nav>
     <section><div class="ah">${medal(meA==='*'?'':meA,meA==='*'?n?3:0:n,72)}<div><h2>${meA==='*'?nm:n?nm+FAN[n]:nm}</h2><p>${meA==='*'?`完成 ${n} 個。${FLD.map((x,i)=>f[i]?x[0]+' ✓':'').filter(Boolean).join('、')||'11 隊都完成一個成就，就能拿到「圍場觀光客」稱號。'}`:n===3?'三個都完成了，金徽章到手。':`再完成 ${1} 個，就是${nm}${FAN[n+1]}，拿到${MED[n+1]}徽章。`}</p></div></div>
     <ul class="${meA==='*'?'al':'at'}">${L.map(a=>{const g=h[a[0]];return`<li class="${g?'on':''}"><b>${a[4]?'<small>終極</small>':''}${a[2]}</b><em>${g?`${g.y} 年${g.r?`第 ${g.r} 站`:''}`:'還沒完成'}</em><span>${a[3]}</span></li>`}).join('')}</ul></section></div>`}
   else{const V=drvL();if(meT===2&&!V.length)b='<p>跑完一場正賽，和你合作過的車手就會出現在這裡。</p>';else{
@@ -4091,6 +4382,43 @@ $('#rgR').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)retur
 function hqDil(S){const d=S.dl,D=DIL[d.id],n=S.y-d.y0,q=d.fin!=null?null:d.c<4?DSCH[d.c]:DFIN,nx=!q?'':q[0]<n||q[0]===n&&S.r>=q[1]?'接下來幾站內':q[0]===n?`今年第 ${q[1]} 站後`:`${d.y0+q[0]} 年第 ${q[1]} 站後`,L=[...d.lg].reverse();
   return`<section class="pn dl0"><span class="e" aria-hidden="true">${D.e}</span><h2>${D.n}</h2><p>${D.i}</p><div class="dm"><p><b>${D.m}</b><span class="n">${Math.round(d.m)}</span></p><i><u style="width:${d.m}%"></u></i><p class="dim"><span>${D.lo}</span><span>${D.hi}</span></p></div>${d.yr?`<p>長期協議：每季 <b class="n ${d.yr>0?'up':'dn'}">${d.yr>0?'+':''}${wan(d.yr)}</b></p>`:''}<p class="dim">${d.fin!=null?'這段故事已經有了結局。':`${d.c<4?`第 ${d.c+1} 章`:'結局'}會在${nx}到來。每季的成績和你的作風，也會推動指標。`}</p></section>
   <section class="pn"><h2>走過的選擇<small class="dim">${d.fin!=null?'已完結':`${d.c} / 4 章`}</small></h2><ol class="dlg">${L.slice(0,dk?8:12).map(x=>`<li class="${x.n==='結局'?'fn':''}"><small class="n">${x.y}${x.r<99?`，第 ${x.r} 站後`:' 季末'}</small><b>${x.n}</b><span>${x.o}</span></li>`).join('')||'<li class="dim">故事還沒開始。</li>'}</ol></section>`}
+//@wint
+// ===== 季前準備的畫面 =====
+const PSN={hd:'冬季頭條',ca:'新車發表',te:'季前測試',rk:'戰力評估'},psOn=S=>S.ps&&!S.r&&S.ps.i<S.ps.L.length;
+const tgN=(id,b)=>`<i class="tg tg-${id}"></i>${b?`<b>${tById(id).name}</b>`:`<span>${tById(id).name}</span>`}`;
+function toPs(){R=null;WE=null;ask=null;AU.rain(0);AU.set('ps');const S=season();sel=S.team;theme();applyW(S);setTrack(calS(S)[0].k);drawPs(1);show('ps')}
+function psStage(S){const L=LOGO[S.team],M=DRIVERS.filter(d=>d.team===S.team),c=S.team==='jx'?'#e10600':L.bg;return`<svg viewBox="0 0 1100 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${rg('ps1','#fff',.45)}${lg('ps2',[0,'#fff',.3],[1,'#fff',0])}${lg('ps3',[0,'#1a1a20'],[1,'#08080a'])}</defs><rect width="1100" height="1000" fill="url(#ps3)"/><rect width="1100" height="640" fill="${L.bg}"/><rect width="1100" height="640" fill="#000" opacity=".16"/><circle cx="550" cy="320" r="520" fill="url(#ps1)"/>${[190,550,910].map(x=>`<path d="M${x-30} 0L${x-180} 700H${x+180}L${x+30} 0Z" fill="url(#ps2)"/>`).join('')}<image href="${L.l}" x="270" y="56" width="560" height="170" preserveAspectRatio="xMidYMid meet"/>${fig(300,520,1.06,c,'drv',{lg:L.i})}${fig(800,520,1.06,c,'drv',{flip:1,lg:L.i})}<rect y="776" width="1100" height="224" fill="#0b0b0e"/><rect y="770" width="1100" height="8" fill="${c}"/><ellipse cx="550" cy="868" rx="430" ry="30" fill="#000"/><g transform="translate(172 702) scale(1.25)"><path d="${CARC}" fill="${c}"/><path d="M118 86C170 80 196 58 240 40C262 30 280 8 306 6L290 118H0C10 96 60 92 118 86Z" fill="#fff" opacity=".26"/><path d="M180 70l14 48M330 20l-8 98M420 58l6 60M540 6l-10 112" stroke="#000" opacity=".5" stroke-width="4"/><image href="${L.i}" x="352" y="50" width="54" height="54"/></g><g class="fls2">${[[70,330],[520,330],[1040,380]].map((p,i)=>`<path d="M${p[0]} ${p[1]-60}L${p[0]+8} ${p[1]-8}L${p[0]+60} ${p[1]}L${p[0]+8} ${p[1]+8}L${p[0]} ${p[1]+60}L${p[0]-8} ${p[1]+8}L${p[0]-60} ${p[1]}L${p[0]-8} ${p[1]-8}Z" fill="#fff" style="--i:${i}"/>`).join('')}</g><text x="300" y="952" text-anchor="middle" class="pn8">${M[0].name}</text><text x="800" y="952" text-anchor="middle" class="pn8">${M[1].name}</text></svg>`}
+function drawPs(fresh){const S=season(),p=S.ps,k=p.L[p.i],me=S.team,tn=id=>tById(id).name,n=p.L.length,w=$('#psW');let l='',r='';
+  $('#psH').textContent=`${S.y} 季前：${PSN[k]}`;$('#psN').innerHTML=n>1?p.L.map((x,i)=>`<i class="${i<p.i?'ok':i===p.i?'on':''}"></i>`).join(''):'';$('#psN').setAttribute('aria-label',n>1?`第 ${p.i+1} 頁，共 ${n} 頁`:'');
+  const go=t=>`<div class="bar"><button class="go" data-p="go">${t}</button>${p.i===0&&n>1?'<button data-p="skip">交給副領隊</button>':''}</div>`;
+  if(k==='hd'){const h=p.hd,c=h.c,L=LOGO[c.t],sec=(t,x)=>x?`<h3>${t}</h3>${x}`:'';
+    l=`<div class="mag" style="--b:${L.bg};--f:${L.fg}"><img class="mb" src="${L.i}" alt=""><p class="mt"><b>圍場週報</b><span>${S.y} 開季特別號</span></p>${c.n?`<svg viewBox="-230 -260 460 560" aria-hidden="true">${fig(0,0,1,c.t==='jx'?'#e10600':'#fff','drv',{lg:L.i})}</svg>`:`<svg class="mcv" viewBox="-30 -20 660 170" aria-hidden="true"><ellipse cx="300" cy="122" rx="310" ry="16" fill="#000" opacity=".45"/><path d="${CARC}" fill="#17171c"/><path d="M118 86C170 80 196 58 240 40C262 30 280 8 306 6L290 118H0C10 96 60 92 118 86Z" fill="#fff" opacity=".2"/><path d="M180 70l14 48M330 20l-8 98M420 58l6 60M540 6l-10 112" stroke="#000" opacity=".55" stroke-width="4"/><rect y="108" width="600" height="10" fill="${c.t==='jx'?'#e10600':'#fff'}"/></svg>`}<div class="mh"><h2>${c.h}</h2><p>${c.s}</p>${h.b.length?`<ul>${h.b.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div></div>`;
+    const mvs=h.mv.slice(0,dk?5:8).map(x=>`<li><b>${x[0]}</b>${tgN(x[1])}<em>→</em>${tgN(x[2],1)}</li>`).join(''),nm=(a,f)=>(a.length>4?a.slice(0,4):a).map(f).join('、')+(a.length>4?` 等 ${a.length} 項`:''),nws=h.nw.filter(x=>!/宣布退休|加盟|^新規則上路|^規則小改/.test(x.t)).sort((a,b)=>(a.ok?1:0)-(b.ok?1:0)).slice(0,dk?3:5);
+    r=sec('🔄 車手異動',mvs?`<ul class="mvl">${mvs}</ul>`:'<p class="dim">今年沒有正式車手換隊，難得安靜。</p>')
+     +(h.rt.length||h.out.length||h.inn.length||h.ec.length||S.chg&&S.chg[0].length?`<ul class="psl">${h.rt.length?`<li><b>👋 退休</b>${nm(h.rt,x=>x[0])}</li>`:''}${h.out.length?`<li><b>🪑 失去席位</b>${nm(h.out,x=>x[0])}</li>`:''}${h.inn.length?`<li><b>🌱 拿到席位</b>${nm(h.inn,x=>`${x[0]}（${tn(x[1])}${x[2]<=23?`，${x[2]} 歲`:''}）`)}</li>`:''}${h.ec.length?`<li><b>🔥 引擎</b>${nm(h.ec,x=>`${tn(x[0])}${x[3]?'自製引擎上場':`改用${x[2]}`}`)}</li>`:''}${S.chg&&S.chg[0].length?`<li><b>🗺️ 賽曆</b>加入${nm(S.chg[0],k=>TRACKS[k].n)}，離開${nm(S.chg[1],k=>TRACKS[k].n)}</li>`:''}</ul>`:'')
+     +(nws.length?`<h3>📌 車隊與圍場消息</h3><ul class="nwl">${nws.map(x=>`<li class="${x.ok?'':'bad'}"><span>${x.e}</span>${x.t}</li>`).join('')}</ul>`:'')+go('去看新車 →')}
+  else if(k==='ca'){l=`<div class="stg">${psStage(S)}</div>`;const d=p.de;
+    r=d==null?`<h3>台下坐滿記者，你要怎麼開場？</h3>${WDE.map((x,i)=>{const e=i===0?Math.max(1,S.exp-1):i===2?Math.min(11,S.exp+1):S.exp;return`<button class="op" data-d="${i}"><b>${x[0]} ${x[1]}</b><span>${x[2]}</span><small>${x[3]}</small><em>老闆期望：前 ${e}${e!==S.exp?`（原本前 ${S.exp}）`:''}</em></button>`}).join('')}<p class="dim">放話之後做到了，老闆和車迷都會記得；沒做到，季末董事會信任多扣 8。</p>`
+     :`<div class="rs"><h3>${WDE[d][0]} ${WDE[d][1]}</h3><p class="rx">${[`閃光燈停了三秒。隔天每一家的標題，都是你說的那句話。${S.exp===1?'老闆傳來訊息：「就等你這句。」':'老闆傳來訊息：「我聽到了喔。」'}`,'記者們低頭寫了兩行，然後問起午餐吃什麼。公關主任對你比了讚。','有車迷把剛買的旗子又收了起來。不過技師們都鬆了一口氣。'][d]}</p><p class="fx">${(p.do||[]).filter(x=>x[1]).map(x=>`<span class="${x[1]>0?'up':'dn'}">${x[0]} ${x[1]>0?'+':'−'}${Math.abs(x[1])}</span>`).join('')}<span>🎯 老闆期望前 ${S.exp}</span></p></div>${go('去季前測試 →')}`}
+  else if(k==='te'){const t=p.te,big=S.rt&&S.rt.big;l=`<div class="tes"><p class="dim">巴林，薩基爾賽道，為期三天</p><div class="tk2">${shape('bh',11)}</div>${t?`<div class="dys">${t.L.map((x,i)=>`<div style="--h:${Math.min(100,x/2)}%"><u></u><b class="n">${x}</b><small>第 ${i+1} 天${t.g<0&&i===1?'，拋錨':''}</small></div>`).join('')}</div><p class="dim">每天跑的圈數，共 <b class="n">${t.L.reduce((a,b)=>a+b)}</b> 圈</p>`:`<h2>${S.rt?`${big?RGB[S.rt.id][0]:RGS[S.rt.k][1]}上路，誰做對了？`:'三天時間，只夠做好一件事'}</h2><p class="tx">${big?'每輛車都長得不一樣，圍牆後面全是拿長鏡頭的競爭對手。':'各隊都說自己只是在收集數據。沒有人說實話。'}</p>`}</div>`;
+    r=!t?`<h3>這次測試要以什麼為主？</h3>${WTF.map((x,i)=>`<button class="op" data-t="${i}"><b>${x[0]} ${x[1]}</b><span>${x[2]}</span><small>${['前 2 站賽車變快','前 5 站賽車稍微變快','前 6 站比較不容易故障'][i]}</small><em>戰力評估：${['大致準確','最準確','誤差較大'][i]}</em></button>`).join('')}`
+     :`<div class="rs"><h3>${t.g>0?'測試非常順利':t.g<0?'第二天，車停在路邊冒煙':'按照計畫完成'}</h3><p class="rx">${t.g>0?'技術總監難得笑了，還請大家吃了冰淇淋。':t.g<0?'技師花了六個小時換零件。壞在現在，總比壞在第一站好。':'該跑的都跑完了。工程師抱著硬碟回工廠，像抱著嬰兒。'}${t.i===0?`你們的最快單圈排第 ${t.q}。`:t.q>6?`單圈只排第 ${t.q}，不過油箱是滿的。`:`單圈排第 ${t.q}，而且沒有特別去衝。`}</p>${big&&S.rt.c!=null&&S.rt.g?`<p class="rx">${S.rt.g>0?'你們選的設計方向走對了，風洞數據和賽道完全對得上。':'你們選的設計方向不太順，數據和風洞對不起來。'}</p>`:''}<p class="fx"><span class="up">${fxTxt(t.fx)}</span></p><p class="dim">全場最快是${tn(t.top)}。測試的成績單，通常藏著秘密。</p></div>${go('看戰力評估 →')}`}
+  else{const O=p.o,m=p.n.indexOf(me)+1,row=(id,i)=>{const d=O?O.indexOf(id)-i:0,g=O?d>=2?['up','看好']:d<=-2?['dn','看衰']:['','持平']:null;return`<li class="${id===me?'me':''}" style="--c:${LOGO[id].bg};--i:${p.n.length-i}"><span class="n">${i+1}</span><i class="tg tg-${id}"></i><b>${tn(id)}</b><em class="${g?g[0]:''}">${g?`${d>0?'▲'+d:d<0?'▼'+-d:'—'}<small>${g[1]}</small>`:''}</em></li>`};
+    l=`<div class="rkp"><h2>媒體預測</h2><ol class="rk1">${p.n.map(row).join('')}</ol></div>`;
+    const D=O?p.n.map((id,i)=>[id,O.indexOf(id)-i]).sort((a,b)=>b[1]-a[1]):null,say=[];if(D){say.push(['👑 最大熱門',`${tn(p.n[0])}${O[0]===p.n[0]?'，去年的冠軍還是沒有鬆手的意思。':'，今年換他們坐在最前面。'}`]);if(D[0][1]>1)say.push(['🐎 最大黑馬',`${tn(D[0][0])}，去年第 ${O.indexOf(D[0][0])+1}，今年被看到第 ${p.n.indexOf(D[0][0])+1}。`]);if(D.at(-1)[1]<-1)say.push(['🎢 最可能翻車',`${tn(D.at(-1)[0])}，去年第 ${O.indexOf(D.at(-1)[0])+1}，今年只被放在第 ${p.n.indexOf(D.at(-1)[0])+1}。`])}
+    else say.push(['📋 老闆的期望',`車隊榜前 ${S.exp||EXP[me]}。季末會照這個目標打分數。`],['📰 這只是預測',`真正的答案，要跑完 ${calS(S).length} 站才知道。`]);
+    const v=S.exp||EXP[me];r=`<div class="mym" style="--c:${LOGO[me].bg}"><i class="tg tg-${me}"></i><p>媒體看你<b class="n">第 ${m}</b></p><p>老闆期望<b class="n">前 ${v}</b></p></div><p class="rx">${m<=v-2?'媒體比老闆還看好你。壓力有兩種，你現在都有了。':m>v?'老闆的期望比媒體高。季末想交差，得贏過大家的眼光。':'期望和預測差不多，照計畫做就好。'}</p>
+     <h3>引擎製造商</h3><ol class="rk2">${(E=>E.map((e,i)=>{const d=p.eo?p.eo.includes(e)?p.eo.filter(x=>p.en.includes(x)).indexOf(e)-E.indexOf(e):null:0,own=S.ec[me].n===e;return`<li class="${own?'me':''}"><span class="n">${i+1}</span><b>${e}</b><small>${TEAMS.filter(t=>t.engine===e).length} 隊使用${own?'，包括你':''}</small><em class="${d>0?'up':d<0?'dn':''}">${d===null?'新':!p.eo?'':d>0?'▲'+d:d<0?'▼'+-d:'—'}</em></li>`}).join(''))(p.en.filter(e=>TEAMS.some(t=>t.engine===e)))}</ol>
+     <ul class="psl">${(dk&&p.en.length>5?say.slice(-2):say).map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ul>${go(`開始 ${S.y} 賽季 →`)}`}
+  w.className='psw ps-'+k+(fresh?' in':'');$('#psL').innerHTML=l;$('#psR').innerHTML=r;requestAnimationFrame(psFit)}
+// 電腦版一頁放得下：消息太多就從最不重要的開始收
+function psFit(){const e=$('#psR');if(!dk)return;for(let n=0;n<12&&e.scrollHeight>e.clientHeight+1;n++){const x=e.querySelector('.nwl li:last-child')||e.querySelector('.mvl li:nth-child(4)~li:last-child')||e.querySelector('.psl li:last-child');if(!x)return;const u=x.parentNode;x.remove();if(!u.children.length){if(u.previousElementSibling?.tagName==='H3')u.previousElementSibling.remove();u.remove()}}}
+$('#psR').onclick=e=>{const b=e.target.closest('button');if(!b)return;const S=season(),p=S.ps;applyW(S);
+  if(b.dataset.d!=null){winDe(S,+b.dataset.d);AU.fx[+b.dataset.d===0?'fan':'ok']();save({season:S});drawPs();return}
+  if(b.dataset.t!=null){winTe(S,+b.dataset.t);AU.fx[p.te.g<0?'bad':p.te.g>0?'good':'ok']();save({season:S});drawPs();return}
+  if(b.dataset.p==='skip'){winDe(S,1);winTe(S,1);p.i=p.L.length}else p.i++;
+  if(p.i>=p.L.length){if(S.rt)S.rt.s=1;if(p.hd)p.hd=null;AU.fx.ok();save({season:S});toCal();return}
+  AU.fx.ok();save({season:S});drawPs(1);show('ps')};
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({R:R&&(!R.over||WE&&WE.i<WE.S.length)?R:null,WE,screen,sel,want,hintOff,adv,evI}));
 fit();
@@ -4129,7 +4457,7 @@ var tutOn=false,tutT=0;
 const TUT={
  pick:[['#rail','先選一支車隊','第一次玩建議選小牛，車好開，壓力也小。左右滑可以看其他隊。']],
  cal:[['#bRound','每季照順序跑','按這裡進入下一站。不想自己指揮，也可以跳過整站，直接看結果。'],['#bHq','總部管錢和研發','紅色數字代表有事等你決定。第一季先簽贊助就好，其他可以交給技術總監代管。']],
- wk:[['#wk .bar','先看天氣，再跑排位','排位決定起跑位置。一站只要指揮排位和正賽，都可以隨時快轉。']],
+ wk:[['#wkO','練習賽選一個重點','工程師已經選好建議的項目，想換再點。'],['#wk .bar','先看天氣，再跑排位','排位決定起跑位置。一站只要指揮排位和正賽，都可以隨時快轉。']],
  q:[['.mb #side .car.on,html:not(.mb) #side .car','讓車手出場','選好輪胎，按「出場」跑一圈。Q1 和 Q2 各淘汰最慢的 6 台，兩位車手都要跑。'],['#spd','節奏你決定','可以暫停或加速。最右邊的按鈕會直接跳到結果。']],
  pre:[['#preCars .car,#preCars>*','選起步輪胎','策略組會先幫你選好。軟胎快但撐不久，硬胎相反。乾地正賽至少要用兩種輪胎。']],
  r:[['#carT','左右切換兩台車','點名字，或在下方控制區左右滑，就能換另一位車手。'],['.mb #side .on .seg,html:not(.mb) #side .seg','調整節奏','推進比較快，輪胎也掉得快。電能切到攻擊，比較容易超車。'],['.mb #side .on .pit,html:not(.mb) #side .pit','抓準進站時機','先選輪胎，再按「進站」。輪胎條變短、圈速變慢，就差不多該換了。出安全車時進站最划算。']],

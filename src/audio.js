@@ -1,6 +1,6 @@
 // ===== 聲音：原創配樂，以 MuseScore MS Basic 樂器庫（MIT）演奏後錄成 =====
 const AU=(()=>{
-  let rg=null,x=null,mus,sfx,lp,nb,scene='menu',cur=null,B={};const on={m:'auto',s:true},RACE=['rock','dnb','night','orc'],LEN={rock:80.96386,dnb:77.24138,menu:58.18182,hq:92.30769,ng:62.60870,quali:76.8,night:96,orc:86.15385,win:64,med:64,eu:69.56522,des:69.56522,jp:61.53846,cn:71.64179,sea:56.47059,us:64.86486,lat:70.58824};let pre=null,ge=RACE[Math.floor(Math.random()*4)],rn=ge,fast=false;
+  let rg=null,x=null,mus,sfx,lp,nb,scene='menu',cur=null,B={};const on={m:'auto',s:true},RACE=['rock','dnb','night','orc'],LEN={rock:80.96386,dnb:77.24138,menu:58.18182,hq:92.30769,ng:62.60870,quali:76.8,night:96,orc:86.15385,win:64,ps:66.20690,med:64,eu:69.56522,des:69.56522,jp:61.53846,cn:71.64179,sea:56.47059,us:64.86486,lat:70.58824};let pre=null,ge=RACE[Math.floor(Math.random()*4)],rn=ge,fast=false;
   // 賽道的當地曲風；沒列的賽道只播通用曲
   const LOC={},LO={med:'es ma pt it im mc pr',eu:'gb be nl at hu hk',des:'bh sa qa ae az tr',jp:'jp',cn:'cn',sea:'sg my bkk hn',us:'us cota lv nj ca',lat:'mx br'};for(const k in LO)for(const t of LO[k].split(' '))LOC[t]=k;
   // 每場輪換：先播當地曲，播完接通用曲，之後兩邊輪流

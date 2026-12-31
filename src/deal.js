@@ -10,6 +10,7 @@ const swapList=S=>Object.values(S.pp).filter(q=>q.t===S.team&&q.ro&&!q.nt&&!q.ou
 // 被交換的人願不願意去
 function swapWill(S,q,t){const F=[],add=(x,v)=>{if(v)F.push([x,v])},R=REL[q.n]||[[],[],[],[]];add('那邊的車比較慢',(teamRk(S,S.team)-teamRk(S,t))*5);if(q.ro==='r')add('有正式席位',28);else add((trOf(S,q.n)??60)>55?'想留在這裡':'想離開',(55-(trOf(S,q.n)??60))*.5);if(R[2].includes(t))add('舊情',14);if(R[3].includes(t))add('他和那支車隊有舊怨',-22);if(wishOf(q)===t)add('兒時夢想',18);
   for(const m of Object.values(S.pp))if(m.t===t&&m.ro==='d'&&!m.nt&&(R[1].includes(m.n)||REL[m.n]&&REL[m.n][1].includes(q.n)))add(`他不想和${m.n}同隊`,-34);
+  if(q.ro==='d'&&!acc(S,q,t))add(`他不想去${idT(t).name}這樣的車隊`,-70);
   const v=50+F.reduce((a,x)=>a+x[1],0),w=F.sort((a,b)=>a[1]-b[1])[0];return{ok:v>=40,why:w&&w[1]<0?w[0]:'他不想換環境'}}
 // 買斷的總帳：need 要付的補償金（負數＝對方補差額），now 簽約當下付，per 之後每季付
 function dealBuy(S,c,f){const T=terms(S,c),p=c.k==='s'?null:S.pp[c.n],o={base:T.buy,need:T.buy,now:T.buy,per:0,n:1,ok:true,tx:''};if(!p||!T.buy)return o;

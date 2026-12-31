@@ -16,7 +16,7 @@ const ACH=[
  ['a1','','首冠','第一次贏得分站冠軍'],['a2','','雙喜臨門','同一季拿下車手和車隊冠軍'],['a3','','伯樂','把 2026 開季不在場上的車手，帶成世界冠軍'],
  ['a4','','走到哪贏到哪','帶三支不同的車隊拿下車隊冠軍'],['a5','','東山再起','被開除後，帶新車隊拿下車隊冠軍'],['a6','','撿到寶','從自由市場簽來的車手贏得分站'],
  ['a7','','不只有錢','帶資車手站上頒獎台'],['a8','','代打英雄','代打的車手拿到積分'],['a9','','聽君一席話','照場上軍師的建議進站，並贏得比賽'],
- ['a10','','完璧歸趙','整季兩台車都沒有退賽'],['a11','','雨中豪賭','雨戰中全場最早換上雨胎，並贏得比賽'],['a12','','圍場長青樹','同一份生涯執教滿 20 季']];
+ ['a10','','完璧歸趙','整季兩台車都沒有退賽'],['a11','','雨中豪賭','雨戰中全場最早換上雨胎，並贏得比賽'],['a12','','圍場長青樹','同一份生涯執教滿 20 季'],['a13','','打臉專家','季末名次比媒體的季前預測高 4 名以上']];
 const ACHX=Object.fromEntries(ACH.map(a=>[a[0],a])),FAN=['','新晉車迷','資深車迷','死忠車迷'],MED=['','銅','銀','金'],MDC=['#45454e','#c98a5a','#cfd3dc','#f2c14e'];
 const achOf=()=>load().ach||{},achN=t=>{const h=achOf();return ACH.filter(a=>a[1]===t&&h[a[0]]).length},FLD=[['圍場觀光客','11 隊都有新晉車迷以上'],['圍場老面孔','11 隊都有資深車迷以上'],['圍場活化石',`${ACH.length} 個成就全部完成`]];
 const fldOf=()=>{const m=Math.min(...TEAMS.map(t=>achN(t.id)));return[m>=1,m>=2,Object.keys(achOf()).filter(k=>ACHX[k]).length===ACH.length]};
@@ -63,7 +63,7 @@ function achSeason(S,d,T,P){if(S.ae)return;S.ae=1;const t=S.team,cr=crOf(S),G=[]
   if(t==='sh'){add('sh1',W&&S.y<=2030);if(S.y===2027&&rk<=7)cr.ms|=1;if(S.y===2029&&rk<=5)cr.ms|=2;add('sh2',cr.ms===3)}
   if(t==='wl')add('wl1',W);if(t==='fy')add('fy1',W&&useEng(S,'fy')==='紅日');if(t==='rw')add('rw1',W&&own);
   add('a2',W&&mc);add('a3',mc&&!DR0.some(x=>x.name===ch.name));add('a4',cr.tt.length>=3);add('a5',W&&cr.f>0);
-  add('a10',S.log.length>=C.length&&S.log.every(g=>g&&g.m.length===2&&g.m.every(x=>x>0)));add('a12',cr.n>=20);
+  add('a10',S.log.length>=C.length&&S.log.every(g=>g&&g.m.length===2&&g.m.every(x=>x>0)));add('a12',cr.n>=20);add('a13',winMy(S)-rk>=4);
   const A=load().car,V=load().drv||{};if(A){A.s++;A.tm[t]=(A.tm[t]||0)+1;if(W)A.tc++;if(mc){A.dc++;if(V[ch.name])V[ch.name].c++}save({car:A,drv:V})}
   save({season:S});achGive(G,S)}
 // 換季：生涯資料跟著走
@@ -78,7 +78,7 @@ const drvL=()=>Object.entries(load().drv||{}).filter(([,v])=>v.r).sort(([,a],[,b
 function mePage(t){if(t!=null)meT=t;achSeed();const h=achOf(),N=Object.keys(h).filter(k=>ACHX[k]).length;$('#iH').textContent='個人檔案';
   const tabs=`<div class="tb2" id="meN">${['成就','圍場通行證','車手卡'].map((n,i)=>`<button data-me="${i}" aria-pressed="${i===meT}">${n}${i?'':` <b class="n">${N} / ${ACH.length}</b>`}</button>`).join('')}</div>`;let b='';
   if(meT===0){if(!meA)meA=season()?season().team:sel;const L=meA==='*'?ACH.filter(a=>!a[1]):ACH.filter(a=>a[1]===meA),n=L.filter(a=>h[a[0]]).length,f=fldOf(),nm=meA==='*'?'通用成就':tById(meA).name;
-    b=`<div class="ac"><nav aria-label="選擇車隊">${TEAMS.map(t=>{const v=achN(t.id);return`<button data-ac="${t.id}" aria-pressed="${meA===t.id}">${medal(t.id,v,44)}<span>${t.name}</span><em class="n">${v} / 3</em></button>`}).join('')}<button data-ac="*" aria-pressed="${meA==='*'}">${medal('',ACH.filter(a=>!a[1]&&h[a[0]]).length?3:0,44)}<span>通用</span><em class="n">${ACH.filter(a=>!a[1]&&h[a[0]]).length} / 12</em></button></nav>
+    b=`<div class="ac"><nav aria-label="選擇車隊">${TEAMS.map(t=>{const v=achN(t.id);return`<button data-ac="${t.id}" aria-pressed="${meA===t.id}">${medal(t.id,v,44)}<span>${t.name}</span><em class="n">${v} / 3</em></button>`}).join('')}<button data-ac="*" aria-pressed="${meA==='*'}">${medal('',ACH.filter(a=>!a[1]&&h[a[0]]).length?3:0,44)}<span>通用</span><em class="n">${ACH.filter(a=>!a[1]&&h[a[0]]).length} / ${ACH.filter(a=>!a[1]).length}</em></button></nav>
     <section><div class="ah">${medal(meA==='*'?'':meA,meA==='*'?n?3:0:n,72)}<div><h2>${meA==='*'?nm:n?nm+FAN[n]:nm}</h2><p>${meA==='*'?`完成 ${n} 個。${FLD.map((x,i)=>f[i]?x[0]+' ✓':'').filter(Boolean).join('、')||'11 隊都完成一個成就，就能拿到「圍場觀光客」稱號。'}`:n===3?'三個都完成了，金徽章到手。':`再完成 ${1} 個，就是${nm}${FAN[n+1]}，拿到${MED[n+1]}徽章。`}</p></div></div>
     <ul class="${meA==='*'?'al':'at'}">${L.map(a=>{const g=h[a[0]];return`<li class="${g?'on':''}"><b>${a[4]?'<small>終極</small>':''}${a[2]}</b><em>${g?`${g.y} 年${g.r?`第 ${g.r} 站`:''}`:'還沒完成'}</em><span>${a[3]}</span></li>`}).join('')}</ul></section></div>`}
   else{const V=drvL();if(meT===2&&!V.length)b='<p>跑完一場正賽，和你合作過的車手就會出現在這裡。</p>';else{

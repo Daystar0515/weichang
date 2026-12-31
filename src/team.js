@@ -42,7 +42,7 @@ function worldInit(){return Object.fromEntries(TEAM0.map(t=>[t.id,{a:t.aero,c:t.
 function eoOf(S,t){const c=S&&S.ec&&S.ec[t.id];if(!c)return undefined;const nw=c.since===S.y?Math.max(.03,(c.own?.16:.25)*(1-Math.min(1,(S.r||0)/22*(.75+c.loy/200)))):0;return(c.own?c.built?Math.max(0,.2-.05*(S.y-c.since)):0:t.id==='fy'&&c.n==='紅日'?0:c.lock?.18:.28)+nw}
 // 引擎帳：客戶付鎖定的費用，製造商付開發營運費，賣給客戶能賺回三成
 const feeOf=S=>S.ec?S.ec[S.team].fee:engFee(S.team),sellOf=S=>{if(!S.ec)return 0;const c=S.ec[S.team];if(!c.own)return 0;return Math.round(Object.entries(S.ec).filter(([t,x])=>t!==S.team&&x.n===c.n).reduce((a,[,x])=>a+x.fee,0)*.3)};
-function applyW(S){regW(S);for(const t of TEAMS){const o=t0Of(t.id),w=S&&S.w&&S.w[t.id];t.aero=(w?w.a:o.aero)+(lpV(S,t.id)||0);t.chassis=w?w.c:o.chassis;t.pit=w?w.p:o.pit;t.base=w?w.b:o.base;t.strat=o.strat;t.engine=engOf(S,t.id);t.eo=eoOf(S,t);if(S&&S.co&&t.id===S.team){t.strat=clamp(o.strat+sfD(S,'st')+(S.dl&&S.dl.st||0),40,98);t.pit=clamp(t.pit+sfD(S,'pt')*.7,40,99)}}applyEn(S);applyGrid(S)}
+function applyW(S){regW(S);for(const t of TEAMS){const o=t0Of(t.id),w=S&&S.w&&S.w[t.id];t.aero=(w?w.a:o.aero)+(lpV(S,t.id)||0);t.chassis=w?w.c:o.chassis;t.pit=w?w.p:o.pit;t.base=w?w.b:o.base;t.strat=o.strat;t.engine=engOf(S,t.id);t.eo=eoOf(S,t);if(S&&S.co&&t.id===S.team){t.strat=clamp(o.strat+sfD(S,'st')+(S.dl&&S.dl.st||0),40,98);t.pit=clamp(t.pit+sfD(S,'pt')*.7,40,99)}}applyEn(S);applyGrid(S);applyRel(S)}
 const salary=d=>Math.round((300+Math.max(0,(d.q+d.r)/2-74)**2*9)/10)*10;
 const prizeOf=rk=>9000-(rk-1)*600,ownerOf=(id,B)=>Math.round(t0Of(id).money*90*(.92+(B??60)/750)),engFee=id=>{const t=t0Of(id);return t.name===t.engine?2600:id==='xn'?1700:id==='fy'?1500:2000};
 const LAST0={mg:1,sm:2,ym:4,dn:3,xn:6,fl:10,jx:8,sh:9,wl:5,fy:7,rw:11}; // 2025 年名次
@@ -61,16 +61,17 @@ function offers(S){const q=spQ(S.co.last,S.mt.F)+(fanAv(S)-62)*.004,pool=[...BRA
   S.co.of=SLOT.map((s,i)=>S.co.sp[i]?null:[0,1,2].map(k=>{const v=s[1]*q*(.92+rnd()*.16),b=pool.pop(),yr=1+Math.floor(rnd()*3);
     return k===0?{b,k,amt:r(v),yr,t:'固定金額，沒有額外條件'}:k===1?(ex<=4?{b,k,amt:r(v*.62),yr,on:'pod',bn:r(v*.034),t:'每次有車手站上頒獎台'}:{b,k,amt:r(v*.62),yr,on:'pts',bn:r(v*(ex<=7?.045:.075)),t:'每次拿到積分'}):{b,k,amt:r(v*1.28),yr,on:'fan',f:-1.2,t:'活動很多：車迷每站 −1，車手信任每 3 站 −1'}}))}
 // s＝投入程度 0–4，b＝大膽設計
-const estG=(S,k,s,b)=>{const P=PARTS[k],v=INV[s],f=facOf(S),t=S.w[S.team],dn=.8**(S.co.n[k]||0),q=v**.7*(b?1.5:1),e=1.1*q*(1+(f[0]-3)*(AERO(k)?.07:.02)+(AERO(k)?sfD(S,'ae')*.008:0))*dn,ct=s=>.2+(100-s)/37.5;return{a:P[3]*e*ct(t.a),c:P[4]*e*ct(t.c),r:P[5]*q*dn,risk:clamp(.16+P[6]+(b?.2:0)-(v-1)*.08-(f[0]-3)*.03-sfD(S,'td')*.004-(Object.values(S.pp).some(p=>p.t===S.team&&p.ro==='r')?.02:0),.03,.6),cost:Math.round((AERO(k)?170+160*v:340*v)*P[7]/10)*10,wk:Math.max(2,[2,2,3,4,5][s]+(k==='nx'?1:0)-(f[1]>=5?1:0)),h:AERO(k)?HRS[s]:0}};
+const estG=(S,k,s,b)=>{const P=PARTS[k],v=INV[s],f=facOf(S),t=S.w[S.team],dn=.8**(S.co.n[k]||0),q=v**.7*(b?1.5:1),e=1.1*q*(1+(f[0]-3)*(AERO(k)?.07:.02)+(AERO(k)?sfD(S,'ae')*.008:0))*dn,ct=s=>.2+(100-s)/37.5;return{a:P[3]*e*ct(t.a),c:P[4]*e*ct(t.c),r:P[5]*q*dn,risk:clamp(.16+P[6]+(b?.2:0)-(v-1)*.08-(f[0]-3)*.03-sfD(S,'td')*.004-(Object.values(S.pp).some(p=>p.t===S.team&&p.ro==='r')?.02:0)-(senior(S)?.02:0),.03,.6),cost:Math.round((AERO(k)?170+160*v:340*v)*P[7]/10)*10,wk:Math.max(2,[2,2,3,4,5][s]+(k==='nx'?1:0)-(f[1]>=5?1:0)),h:AERO(k)?HRS[s]:0}};
 const ptS=(a,c)=>(a*.0286+c*.0266)*BAL; // 點數換算成一般賽道每圈秒數
 const rdWhy=(S,k,s,b)=>{const g=estG(S,k,s,b),co=S.co;return co.pj.some(p=>p.k===k)?'這個部位正在開發':co.pj.length>=slots(S)?'工廠人手已滿':co.h<g.h?'風洞時數不夠':co.rdc+g.cost>RDCAP?'超過研發預算上限':S.mt.$<g.cost?'資金不足':''};
 function rdStart(S,k,s,b){if(rdWhy(S,k,s,b))return false;const g=estG(S,k,s,b),co=S.co;S.mt.$-=g.cost;co.rdc+=g.cost;co.led.rd=(co.led.rd||0)-g.cost;co.h-=g.h;co.pj.push({k,s,b:b?1:0,left:g.wk,all:g.wk});return true}
 // 技術總監代管：先用風洞時數，再做機械項目，手上留一點錢；季末改做明年新車
-function rdAuto(S){const co=S.co;let n=0;while(n++<5&&co.pj.length<slots(S)){const late=S.r>=17,K=(late?['nx']:['fl','su','fw','wt','sp','re','nx']).filter(k=>!co.pj.some(p=>p.k===k)&&(co.h>=50||!AERO(k))).sort((a,b)=>(co.n[a]||0)-(co.n[b]||0));if(!K.length||S.mt.$<estG(S,K[0],2,0).cost+400||!rdStart(S,K[0],2,0))break}
+function rdAuto(S){const co=S.co;let n=0,go=1;while(go&&n++<8&&co.pj.length<slots(S)){go=0;const by=(a,b)=>(co.n[a]||0)-(co.n[b]||0),all=['fl','su','fw','wt','sp','re'].sort(by),K=S.r>=19?['nx']:S.r>=17?['nx',...all]:[...all,'nx'];
+    for(const k of K){for(const s of[2,1])if(S.mt.$>=estG(S,k,s,0).cost+300&&rdStart(S,k,s,0)){go=1;break}if(go)break}}
   const m=enMine(S);if(m&&S.r>=15&&!(co.en2||[]).length&&S.mt.$>1500)co.en2=['p']}
 // 項目完成：成功、打折或失敗
 function rdDone(S,p){const co=S.co,g=estG(S,p.k,p.s,p.b),P=PARTS[p.k],t=S.w[S.team],z=rnd();let m;const iv=INV[p.s]**.7;co.n[p.k]=(co.n[p.k]||0)+iv;
-  if(z<g.risk){const bad=p.b&&rnd()<.35;m=bad?-.3:0;if(!bad&&p.k!=='nx')co.n[p.k]-=iv/2}else m=.75+rnd()*.5;const lk=S.adv&&S.adv.job==='rd'?1.08:1,a=g.a*m*lk,c=g.c*m*lk;
+  if(z<g.risk-(p.ts||0)){const bad=p.b&&rnd()<.35;m=bad?-.3:0;if(!bad&&p.k!=='nx')co.n[p.k]-=iv/2}else m=.75+rnd()*.5;const lk=S.adv&&S.adv.job==='rd'?1.08:1,a=g.a*m*lk,c=g.c*m*lk;
   if(p.k==='nx'){co.nx[0]+=a;co.nx[1]+=c}else{t.a=clamp(t.a+a,40,98);t.c=clamp(t.c+c,40,98)}if(m>0)co.rel=clamp(co.rel+g.r*m,-20,45);
   const s=ptS(a,c),nm=P[0];co.news.push({e:P[1],ok:m>0,t:p.k==='nx'?(m>0?`明年新車有進展，預估每圈快 ${s.toFixed(3)} 秒`:'明年新車的這個方向行不通，得重來'):p.k==='re'?(m>0?`可靠度改善完成，故障機率下降約 ${Math.round(g.r*m)}%`:'可靠度測試沒有找到問題的根源'):m>0?`新${nm}裝車，每圈快 ${s.toFixed(3)} 秒${m>1.1?'，比預期還好':''}`:m<0?`新${nm}裝車後反而慢了 ${(-s).toFixed(3)} 秒，數據對不上`:`新${nm}上賽道後沒有效果，退回舊版`})}
 // 每站結束：收支、研發進度、贊助條件
@@ -89,7 +90,7 @@ function worldNext(S,old,rk){const w=S.w,me=old.team,co=old.co;
 const sweep=v=>v>1500?Math.round((v-1500)*.6):0;
 // 其他隊也在進步：玩家的車每季會慢慢被追近，去年名次越好追得越兇
 const chase=S=>.045+(11-S.co.last)*.009+(S.co.last<=2?.055:0);
-function coNext(S,old,rk,msg){const co=old.co,last=rk[old.team],sw=sweep(S.mt.$);if(sw){S.mt.$-=sw;S.mt.B=clamp(S.mt.B+3,0,100);msg.push({e:'💼',ok:1,t:`上季結餘很漂亮，老闆收回 ${sw.toLocaleString()} 萬，並且對你更滿意`})}S.co={...co,last,h:hrsOf(last),hf:0,rdc:0,eu:null,en2:[],pj:[],n:{},rel:co.rel*.5,nx:[0,0],bd:co.bd&&co.bd.y>S.y?co.bd:null,sp:co.sp.map(s=>s&&s.yr>1?{...s,yr:s.yr-1}:null),led:{},news:msg};offers(S);if(S.co.auto)coAutoSp(S)}
+function coNext(S,old,rk,msg){const co=old.co,last=rk[old.team],sw=sweep(S.mt.$);if(sw){S.mt.$-=sw;S.mt.B=clamp(S.mt.B+3,0,100);msg.push({e:'💼',ok:1,t:`上季結餘很漂亮，老闆收回 ${sw.toLocaleString()} 萬，並且對你更滿意`})}S.co={...co,last,h:hrsOf(last),hf:0,rdc:0,eu:null,en2:[],pj:[],n:{},rel:co.rel*.5,nx:[0,0],bd:co.bd&&co.bd.y>S.y?co.bd:null,sp:co.sp.map(s=>s&&s.yr>1?{...s,yr:s.yr-1}:null),led:{},news:msg};offers(S);if(S.co.auto){coAutoSp(S);rdAuto(S)}}
 function coAutoSp(S){S.co.of?.forEach((o,i)=>{if(o&&!S.co.sp[i]){S.co.sp[i]=o[0];S.co.of[i]=null}})}
 // 老闆的期望：一半看去年期望，一半看去年成績；豪門不會低於前四
 const expNext=(id,e,r)=>clamp(Math.round((e+r)/2-.2),1,['sm','ym','dn','mg'].includes(id)?4:11);

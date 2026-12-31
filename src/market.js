@@ -40,6 +40,27 @@ function sfFix(S){if(!S.sf||S.sf[TEAM0[0].id].r2)return 0;const used=new Set([..
 const sf0Of=S=>Object.fromEntries(SFK.map(k=>[k,S.sf[S.team][k].v])),sfPay=S=>Object.values(S.sf[S.team]).reduce((a,x)=>a+x.sal,0);
 // ---- 偏好值 ----
 const teamRk=(S,t)=>S.rkN&&S.rkN[t]||LAST0[t];
+// ---- 車手的身價與底線：有實績的車手會挑車隊 ----
+// 2026 開季時的生涯勝場；之後每季累加到 p.wn，冠軍次數在 p.ch
+const WN0={老漢:105,潘子:70,頭哥:32,牛奶仔:11,陳皮:9,摩納哥王子:8,皇帝:5,太子:5,單車哥:10,國防部長:6,卡肉:4,瓦斯:1,可樂瓶:0},wnOf=p=>p.wn??WN0[p.n]??0;
+// 3 頂級、2 強手、1 一般、0 新人與老將
+const tierOf=p=>{const a=avg(p);return a>=92||a>=88&&wnOf(p)>=5?3:a>=88?2:a>=84&&p.age>21?1:0};
+// 車隊現在的地位：去年名次和今年積分榜各一半。0 前段、1 中段、2 後段
+function nowRk(S,t){const l=teamRk(S,t),g=S.log&&S.log[S.r-1];if(!g||!g.tp||S.r<6)return l;const i=TEAM0.findIndex(x=>x.id===t);return(l+1+g.tp.filter(v=>v>g.tp[i]).length)/2}
+const clsOf=(S,t)=>{const r=nowRk(S,t);return r<=4.5?0:r<=7.5?1:2};
+const ACP=[[1,1,1,1],[1,1,.15,.02],[1,.3,.03,.002]];
+// 願意加盟的機率和最主要的理由。seat＝強隊已經沒有位子
+function accP(S,p,t,seat){const k=tierOf(p),c=clsOf(S,t),from=p.t||p.lt||'';if(from===t)return[1,''];if(t==='xn'&&(k>=2||wnOf(p)>0&&p.age>23)&&from!=='dn')return[0,''];let v=ACP[c][k],w='';if(c===0||v>=1)return[1,''];const M=[];
+  if(wishOf(p)===t)M.push([5,'wish']);if(natFit(p,t)>=1)M.push([2,'nat']);if(p.age>=38)M.push([8,'age']);else if(p.age>=32&&k===2)M.push([4,'age']);if(teamRk(S,t)-nowRk(S,t)>=1.4)M.push([2.5,'up']);if(seat)M.push([k===3?12:6,'seat']);
+  for(const x of M)v*=x[0];if(M.length)w=M.sort((a,b)=>b[0]-a[0])[0][1];return[Math.min(v,k===3&&c===2?.06:.6),w]}
+// 每位車手對每支車隊，一年只決定一次，不會每站重抽
+function acc(S,p,t,seat){const A=S.mk.ac??={},id=p.n+'|'+t+(seat?'|s':'');if(A[id]==null){const[v,w]=accP(S,p,t,seat);A[id]=rnd()<v?1:0;if(A[id]&&tierOf(p)>=2&&clsOf(S,t))(S.mk.why??={})[p.n+'|'+t]=w||'odd'}return A[id]}
+// 玩家挖角時的扣分：車隊地位配不上他的身價
+function tierGap(S,p){const k=tierOf(p),t=S.team;if(p.t===t)return 0;if(t==='xn'&&k>=2&&p.t!=='dn')return-55;const v=[[0,0,0,0],[0,0,-14,-32],[0,-8,-34,-62]][clsOf(S,t)][k];return Math.round(v*(wishOf(p)===t||p.age>=38?.5:1)*(p.t?1:.7))}
+// 第 9 站後，各隊先跟自己的主力談續約
+// 震撼轉會：大約二三十年一次，頂級車手選了一支沒人想到的車隊
+function shockMove(S){if(rnd()>.05)return;const D=Object.values(S.pp).filter(p=>p.ro==='d'&&p.t!==S.team&&p.y<=S.y&&!p.nt&&!p.out&&p.age<38&&tierOf(p)===3),L=[];for(const p of D)for(const t of TEAM0)if(t.id!==S.team&&t.id!==p.t&&t.id!=='xn'&&clsOf(S,t.id)&&seatsNext(S,t.id)<2&&!(REL[p.n]&&REL[p.n][3].includes(t.id))){const w=accP(S,p,t.id)[1];L.push([p,t.id,w||'odd',(w?3:1)*(clsOf(S,t.id)===1?2:1)])}if(!L.length)return;let z=rnd()*L.reduce((a,x)=>a+x[3],0);const x=L.find(x=>(z-=x[3])<=0)||L[0];(S.mk.why??={})[x[0].n+'|'+x[1]]=x[2];aiSign(S,x[0],x[1])}
+function keepRound(S){shockMove(S);const ord=Object.values(S.pp).filter(x=>x.ro==='d').sort((a,b)=>avg(b)-avg(a));for(const p of ord){const t=p.t;if(t===S.team||p.y>S.y||p.nt||p.out)continue;const k=tierOf(p),c=clsOf(S,t),want=Math.ceil((ord.indexOf(p)+1)/2),R=REL[p.n]||[[],[],[],[]];let v=c===0?(k===3?.78:k===2?.55:.2):c===1?[.2,.25,.25,.2][k]:[.2,.2,.2,.15][k];if(want>nowRk(S,t)+3)v*=.35;if(R[3].includes(t))v*=.6;if(nowRk(S,t)-teamRk(S,t)>=2)v*=.7;if(wishOf(p)===t)v=Math.min(.97,v*1.2);if(p.age>=40)v*=.6;if(rnd()<v)aiSign(S,p,t)}}
 function mates(S,rep){ // 下一季會同隊的車手
   const p=Object.values(S.pp),stay=p.filter(x=>x.nt?x.nt===S.team&&x.nro==='d':x.t===S.team&&x.ro==='d'&&(x.y>S.y||x.n!==rep));return stay.filter(x=>x.n!==rep).map(x=>x.n)}
 function satis(S,p){if(p.ro!=='d')return p.ro==='r'?24:15;const L=Object.values(S.pp).filter(x=>x.ro==='d').sort((a,b)=>avg(b)-avg(a)),want=Math.ceil((L.indexOf(p)+1)/2),d=teamRk(S,p.t)-want,m=L.find(x=>x.t===p.t&&x!==p),pt=n=>S.d[n]?.p||0;let v=62-d*5;if(m&&S.r>=6&&pt(m.n)>20&&pt(p.n)<pt(m.n)*.55)v-=14;if(m&&REL[p.n]&&REL[p.n][1].includes(m.n))v-=9;return clamp(v,5,95)}
@@ -51,7 +72,7 @@ function interest(S,p,rep){const me=S.team,F=[],add=(t,v)=>{if(Math.abs(v)>=1)F.
     if(p.ro==='r')add('他等一個正式席位很久了',24);else if(!p.ro)add('他目前沒有車隊',26);else add(s<48?'他在現在的車隊並不開心':'他對現在的車隊算滿意',(52-s)*.55);
     if(p.ro==='d'&&p.y>S.y)add('他還有合約在身',-6*(p.y-S.y))}
   for(const n of M){if(R[0].includes(n))add(`${n}是他的好朋友`,13);if(R[1].includes(n)||REL[n]&&REL[n][1].includes(p.n))add(`他不想和${n}同隊`,-34)}
-  if(R[2].includes(me))add('他對你們有舊情',16);if(R[3].includes(me)||(p.hx||[]).includes(me))add((p.hx||[]).includes(me)?'你們在合約走完前換掉過他':'他和你們有舊怨',-20);homeAdd(S,p,add);add('車迷氣氛',(S.mt.F-50)*.12);if(p.ag!=null)add('你和經紀人的交情',(S.mk.ag[p.ag]-50)*.25);
+  if(R[2].includes(me))add('他對你們有舊情',16);if(R[3].includes(me)||(p.hx||[]).includes(me))add((p.hx||[]).includes(me)?'你們在合約走完前換掉過他':'他和你們有舊怨',-20);{const g=tierGap(S,p);if(g)add(S.team==='xn'&&tierOf(p)>=2?'他不想待在二隊':tierOf(p)===3?'他只考慮能爭冠的車隊':'他想去更前面的車隊',g)}homeAdd(S,p,add);add('車迷氣氛',(S.mt.F-50)*.12);if(p.ag!=null)add('你和經紀人的交情',(S.mk.ag[p.ag]-50)*.25);
   return[Math.round(clamp(50+F.reduce((a,x)=>a+x[1],0),2,98)),F.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))]}
 function sfInterest(S,x){const F=[],add=(t,v)=>{if(Math.abs(v)>=1)F.push([t,Math.round(v)])};if(x.t===S.team){add('已經熟悉這裡',18)}else if(!x.t)add('他正在找工作',26);else{add(teamRk(S,x.t)>teamRk(S,S.team)?'你們比他現在的車隊快':'他現在的車隊比較快',(teamRk(S,x.t)-teamRk(S,S.team))*3);if(x.y>S.y)add('他還有合約在身',-5*(x.y-S.y))}if(x.t!==S.team)add('他習慣待在最頂尖的團隊',-Math.max(0,x.v-80)*Math.max(0,teamRk(S,S.team)-3)*.35);add('工廠士氣',(S.mt.M-50)*.35);return[Math.round(clamp(50+F.reduce((a,v)=>a+v[1],0),5,95)),F]}
 // ---- 案子 ---- st：1 電話 2 接觸 3 談判 4 發布會 9 結束
@@ -92,10 +113,10 @@ function talkEnd(S,c){const V=VENUE[c.ve],lk=rnd()<V[4]+c.heat/200;c.lk=lk;const
   const ok=v>=(c.k==='s'?46:50);if(ok){c.st=3;c.at=S.r+1}else c.st=9;return{ok,lk}}
 // ---- 正式談判 ----
 function terms(S,c){const p=c.k==='s'?sfFind(S,c.n):S.pp[c.n],[v]=cInt(S,c),base=c.k==='s'?sfSal(p.v):mkSal({...p,ro:'d'}),ask=Math.round((p.pk&&p.pay?.6:1)*base*(c.own?1.12-(v-50)/260:1.1+(60-v)/170)*(c.pm.includes('pay')?1.1:1)/10)*10,want=c.k==='s'?2:p.age>=36?1:p.care==='money'?3:2;
-  const buy=c.own||!p.t||p.y<=S.y?0:Math.round(p.sal*(p.y-S.y)*(c.k==='s'?.8:.6)/10)*10;return{ask,want,buy,base:Math.max(40,base)}}
+  const buy=c.own||!p.t||p.t===S.team||p.y<=S.y?0:Math.round(p.sal*(p.y-S.y)*(c.k==='s'?.8:.6)/10)*10;return{ask,want,buy,base:Math.max(40,base)}}
 // f＝{sal 年薪, yr 年數, ro 1 一號/0 平等/2 二號/3 儲備, ex 成績離隊條款, bn 頒獎台獎金, now 立即到職}
 function offer(S,c,f){const p=c.k==='s'?sfFind(S,c.n):S.pp[c.n],T=terms(S,c),[v]=cInt(S,c),A=T.ask*(f.ro===3?.4:1),P=[];P.push(['sal',(f.sal/A-1)*130]);P.push(['yr',-7*Math.abs(f.yr-T.want)]);
-  if(c.k!=='s'){P.push(['ro',f.ro===1?(p.care==='role'?18:9):f.ro===0?(c.pm.includes('n1')?-16:0):f.ro===2?(p.ro==='d'?p.care==='role'?-26:-15:-3):p.ro==='r'&&avg(p)<79?-6:-60]);P.push(['ex',f.ex?p.care==='win'?10:6:0]);P.push(['bn',f.bn?p.care==='money'?9:5:0])}
+  if(c.k!=='s'){P.push(['ro',f.ro===1?(p.care==='role'?18:9):f.ro===0?(c.pm.includes('n1')?-16:0):f.ro===2?(p.ro==='d'?p.care==='role'?-26:-15:-3):avg(p)>=82&&p.age<36?-60:p.ro==='d'?-60:avg(p)<79?0:-6]);P.push(['ex',f.ex?p.care==='win'?10:6:0]);P.push(['bn',f.bn?p.care==='money'?9:5:0])}
   const s=P.reduce((a,x)=>a+x[1],0)+(v-56)*.5;if(s>=0)return{ok:1};const w=P.sort((a,b)=>a[1]-b[1])[0];c.pa--;let tx;
   if(w[0]==='sal'&&w[1]<-4)tx=`「年薪跟我們想的有差距。${s>-12?'差得不多，':''}至少要 ${(Math.ceil(Math.min(A*1.25,f.sal+(-s/130)*A)/10)*10).toLocaleString()} 萬才談得下去。」`;else if(w[0]==='ro'&&w[1]<-4)tx=f.ro===3?'「我不是來當備胎的。」':c.pm.includes('n1')?'「你上次說我是一號。合約上怎麼沒有？」':'「二號車手這幾個字，我不會簽。」';else if(w[0]==='yr'&&w[1]<0)tx=T.want===1?'「一年就好，我想看看身體怎麼說。」':T.want===3?'「我要三年，生活需要穩定。」':'「兩年比較合理，對大家都好。」';else tx=`「還差一點。${!f.ex&&c.k!=='s'?'如果成績不好，我想要有離開的權利。':'薪水再往上一點，我現在就簽。'}」`;
   if(c.pa<=0){c.st=9;tx=pick(['對方闔上資料夾：「我想今天就到這裡吧。」','經紀人站起來，扣上西裝外套：「謝謝你們的咖啡。」'])}return{ok:0,tx,s}}
@@ -103,6 +124,7 @@ function offer(S,c,f){const p=c.k==='s'?sfFind(S,c.n):S.pp[c.n],T=terms(S,c),[v]
 const repPay=(S,q)=>q&&(q.nt===S.team||q.y>S.y)?Math.round((q.nt===S.team?q.nsal:q.sal)*.4/10)*10:0;
 function signDo(S,c,f){const T=terms(S,c),L=S.co.led;if(c.k==='s'){S.mt.$-=T.buy;if(T.buy)L.buy=(L.buy||0)-T.buy}else dealPay(S,c,f);
   if(c.k==='s'){const x=sfFind(S,c.n);if(c.own){x.y=Math.max(x.y,S.y)+f.yr;x.sal=f.sal}else{const at=f.now?S.r+1:S.r+3+Math.ceil(x.v/20);if(f.now&&x.t){S.mt.$-=200;L.buy=(L.buy||0)-200}S.mk.sg.push({n:x.n,k:x.k==='re'&&f.sl?'r2':x.k,y:S.y+f.yr,sal:f.sal,at:S.y*100+at})}}
+  else if(f.ro===3&&(!S.pp[c.n].t||S.pp[c.n].t===S.team)){const p=S.pp[c.n];if(!p.t)p.fa=S.team;p.y=(p.t===S.team?Math.max(p.y,S.y):S.y)+f.yr;p.t=S.team;p.ro='r';p.sal=f.sal;p.pos=0;S.mk.nw.unshift({y:S.y,r:S.r,t:`${p.n}加入${idT(S.team).name}儲備車手`});c.st=9;c.f=f;return}
   else{const p=S.pp[c.n];if(!p.t)p.fa=S.team;p.nt=S.team;p.ny=(c.own?Math.max(p.y,S.y):S.y)+f.yr;p.nsal=f.sal;p.nro=f.ro===3?'r':'d';p.pos=f.ro;p.ex=f.ex?1:0;p.bn=f.bn?1:0;p.pm=c.pm;if(c.rep){const q=S.pp[c.rep];if(q){spend(S,repPay(S,q))}if(q){if(q.nt===S.team){delete q.nt;delete q.ny;delete q.nsal;delete q.nro;if(q.ag!=null)S.mk.ag[q.ag]=clamp(S.mk.ag[q.ag]-15,0,100)}if(q.t===S.team&&q.ro==='d')q.out=1}}
     c.sr=S.r;c.n1=f.ro===1}
   if(S.pp[c.n]&&S.pp[c.n].ag!=null)S.mk.ag[S.pp[c.n].ag]=clamp(S.mk.ag[S.pp[c.n].ag]+6,0,100);c.st=4;c.f=f}
@@ -118,14 +140,21 @@ function announce(S,c,leak){const out=[];for(const[n,early]of hurt(S,c)){const v
   const p=S.pp[c.n];S.mk.nw.unshift({y:S.y,r:S.r,t:c.own?`${p.n}和${idT(S.team).name}續約到 ${p.ny||p.y}`:c.sw&&c.to?`${c.sw}和${p.n}互換車隊，明年生效`:`${p.n}明年加盟${idT(S.team).name}`});if(c.sw&&c.to){const q=c.sw,v=Math.max(3,Math.round((trOf(S,q)??60)*.12));if(seatI(S,q)>=0){trAdd(S,q,-v);out.push([q,v,false,1])}}c.st=9;return out}
 const leakP=c=>Math.min(.4,.05+(c.told?.07:0)+c.heat/300);
 // ---- 其他車隊的市場動作：第 10 站以後，合約將滿的席位陸續定案 ----
+// 隊內地位：一季可以調整一次。n＝指定的一號車手，空字串＝兩人平等
+function setPos(S,n){const L=S.gd.filter(q=>S.pp[q].t===S.team),out=[];for(const q of L){const p=S.pp[q],was=p.pos||0,to=n?(q===n?1:2):0;if(was===to)continue;const v=to===1?3:to===2?(was===1?-12:p.care==='role'?-10:-5):was===1?-6:was===2?3:0;p.pos=to;if(v){trAdd(S,q,v);out.push([q,v])}}S.mk.py=S.y;return out}
+const rsvs=S=>Object.values(S.pp).filter(p=>p.nt?p.nt===S.team&&p.nro==='r':p.t===S.team&&p.ro==='r');
+// 直接簽為儲備：自由身馬上報到，自家儲備原地續約，別隊合約到期的儲備明年加入
+const rsvNo=(S,p)=>p.nt?'明年已經有去處':p.ro==='d'?'':avg(p)>=82&&p.age<36?'他想找正式席位，不當儲備':p.t&&p.t!==S.team&&p.y>S.y?'他和現在的車隊還有合約':p.t!==S.team&&rsvs(S).length>=2?'儲備已經有兩位了':'',rsvSal=p=>mkSal({...p,ro:'r'});
+function rsvSign(S,p){const tx=`${p.n}${p.t===S.team?'續任':'加入'}${idT(S.team).name}儲備車手`;if(p.t&&p.t!==S.team){p.nt=S.team;p.nro='r';p.ny=S.y+2;p.nsal=rsvSal(p)}else{p.y=p.t===S.team?Math.max(p.y,S.y)+1:S.y+1;p.sal=rsvSal(p);if(!p.t)p.fa=S.team;p.t=S.team;p.ro='r'}p.pos=0;S.mk.nw.unshift({y:S.y,r:S.r,t:tx})}
 const seatsNext=(S,t)=>Object.values(S.pp).filter(p=>(p.nt?p.nt===t&&p.nro==='d':p.t===t&&p.ro==='d'&&p.y>S.y&&!p.out)).length;
-function bestFor(S,t){const L=Object.values(S.pp).filter(p=>!p.nt&&(p.ro!=='d'||p.y<=S.y||p.out)&&!(p.t===S.team&&p.ro==='d'&&!p.out&&S.r<16)),rk=teamRk(S,t),ord=Object.values(S.pp).filter(x=>x.ro==='d').sort((a,b)=>avg(b)-avg(a));let b=null,m=-1e9;for(const p of L){const want=Math.ceil((ord.indexOf(p)+1||24)/2);if(p.t!==t&&rk>want+3&&S.r<21)continue;const R=REL[p.n]||[[],[],[],[]],mate=Object.values(S.pp).find(x=>x!==p&&(x.nt?x.nt===t&&x.nro==='d':x.t===t&&x.ro==='d'&&x.y>S.y));if(mate&&R[1].includes(mate.n))continue;const v=avg(p)*1.1+(p.t===t&&p.ro==='d'?satis(S,p)>45?9:3:0)+(p.age<24?2:p.age>37?-4:0)+(R[2].includes(t)?2:0)-(R[3].includes(t)?6:0)-Math.max(0,avg(p)-82)*(rk>6?.9:0)+homeAI(p,t)+gauss()*2;if(v>m){m=v;b=p}}return b}
+function bestFor(S,t){const L=Object.values(S.pp).filter(p=>!p.nt&&(p.ro!=='d'||p.y<=S.y||p.out)&&!(p.t===S.team&&p.ro==='d'&&!p.out&&S.r<16)),rk=teamRk(S,t),ord=Object.values(S.pp).filter(x=>x.ro==='d').sort((a,b)=>avg(b)-avg(a));let b=null,m=-1e9;for(const p of L){const want=Math.ceil((ord.indexOf(p)+1||24)/2);if(p.t!==t&&(rk>want+3&&S.r<21&&!tierOf(p)||!acc(S,p,t)))continue;const R=REL[p.n]||[[],[],[],[]],mate=Object.values(S.pp).find(x=>x!==p&&(x.nt?x.nt===t&&x.nro==='d':x.t===t&&x.ro==='d'&&x.y>S.y));if(mate&&R[1].includes(mate.n))continue;const v=avg(p)*1.1+(p.t===t&&p.ro==='d'?tierOf(p)>=2?8:satis(S,p)>55?4:0:0)+(p.age<24?2:p.age>37?-4:0)+(R[2].includes(t)?2:0)-(R[3].includes(t)?6:0)-Math.max(0,avg(p)-82)*(rk>6?.9:0)+homeAI(p,t)+gauss()*2;if(v>m){m=v;b=p}}return b}
 function aiSign(S,p,t){const old=p.t;p.nt=t;p.ny=S.y+1+Math.floor(rnd()*3);p.nsal=mkSal({...p,ro:'d'});p.nro='d';const nm=idT(t).name,mine=old===S.team&&p.ro==='d',c=S.mk.cs.find(c=>c.n===p.n&&c.y===S.y&&c.st<9);if(c)c.st=9;const tx=old===t?`${p.n}和${nm}續約到 ${p.ny}`:`${p.n}明年加盟${nm}`;S.mk.nw.unshift({y:S.y,r:S.r,t:tx});if(mine||c||(avg(p)>=86&&old!==t))S.co.news.push({e:'📰',ok:!(mine||c),t:mine?`${p.n}決定離開，明年加盟${wishOf(p)===t?'兒時夢想的':''}${nm}`:c?`被搶先一步，${tx}`:tx})}
 function mkRound(S){const k=S.mk;for(const c of k.cs)if(c.st===4&&c.y===S.y){if(c.k==='s'||!S.pp[c.n]||S.pp[c.n].nt!==S.team){c.st=9;continue}if(rnd()<leakP(c)){const o=announce(S,c,true);S.mt.F=clamp(S.mt.F-2,0,100);S.co.news.push({e:'📸',ok:0,t:`${c.n}${c.own?'續約':'加盟'}的消息走漏了${o.length?`，${o.map(x=>`${x[0]}${c.told?'不想再面對記者':'是看新聞才知道的'}，信任 −${x[1]}`).join('、')}`:''}`})}else if(S.r>=21)S.co.news.push({e:'🎤',ok:1,t:`${c.n}的合約還沒公布，季末會自動發新聞稿`})}
   for(const g of[...k.sg])if(g.at<=S.y*100+S.r)sfArrive(S,g);
   for(const s of['re','r2']){k[s]=(k[s]||0)+sfD(S,s)*.03;const n=Math.trunc(k[s]),i=S.gd.indexOf(seatOf(S,s));if(n){k[s]-=n;S.tr[i]=clamp(S.tr[i]+n,0,100)}}S.tr=S.tr.map(Math.round);
   if(S.r===9||S.r===15||S.r===20){const L=Object.values(S.pp).filter(p=>p.t===S.team&&p.ro==='d'&&p.y<=S.y&&!p.nt);if(L.length)S.co.news.push({e:'✍️',ok:0,t:S.r===20?L.map(p=>`${p.n}今年到期，${keepOf(S,p.n,'d')?'季末由副領隊談續約':'沒續約的話季末離隊'}`).join('；'):`${L.map(p=>p.n).join('、')}今年合約到期，${S.r===9?'其他車隊下一站開始可以接觸他':'再不續約就可能被搶走'}`})}
-  if(S.r>=10)for(const t of TEAM0){if(t.id===S.team)continue;if(seatsNext(S,t.id)<2&&rnd()<(S.r>=18?.34:.15)){const p=bestFor(S,t.id);if(p)aiSign(S,p,t.id)}}
+  if(S.r===9)keepRound(S);
+  if(S.r>=10)for(const t of [...TEAM0].sort((a,b)=>nowRk(S,a.id)-nowRk(S,b.id))){if(t.id===S.team)continue;if(seatsNext(S,t.id)<2&&rnd()<(S.r>=18?.34:.15)){const p=bestFor(S,t.id);if(p)aiSign(S,p,t.id)}}
   k.nw=k.nw.slice(0,14)}
 function sfArrive(S,g){const x=sfFind(S,g.n);S.mk.sg=S.mk.sg.filter(q=>q!==g);if(!x)return;const T=S.sf[S.team],old=T[g.k];if(x.t&&x.t!==S.team){const v=Math.round(clamp(x.v-6-rnd()*6,48,95));S.sf[x.t][slotOf(S.sf[x.t],x)]={...x,n:pick(SFN.filter(n=>!sfFind(S,n)))||'代理',v,t:x.t,y:S.y+2,sal:sfSal(v)};const w=S.w[x.t];if(x.k==='ae'||x.k==='td')w.a=clamp(w.a-1.2,40,98)}else S.sff=S.sff.filter(q=>q!==x);old.t='';old.y=S.y;S.sff.push(old);T[g.k]={...x,t:S.team,y:g.y,sal:g.sal};S.co.news.push({e:JOB[x.k][1],ok:1,t:`新任${JOB[x.k][0]}${x.n}今天報到${isRe(g.k)?`，負責${seatOf(S,g.k)}的車`:''}`})}
 // ---- 換季 ----
@@ -134,16 +163,19 @@ const RETP=a=>a<35?.01:a<38?.05:a<41?.15:a<44?.3:.45;
 const keepOf=(S,n,k)=>{const v=S.mk.let&&S.mk.let[n];return v?v===2:k==='s'||!!(S.co&&S.co.auto)};
 function mkNext(S,old,rk,left){ // left＝玩家換隊時的舊車隊
   subTick(old,1);old.pend=null;
-  const P=S.pp=old.pp,y=S.y,me=S.team,om=old.team,nw=[],tr=Object.fromEntries(old.gd.map((n,i)=>[n,old.tr[i]]));S.mk={...old.mk,told:[],cs:[],let:{},nw:old.mk.nw.slice(0,6),sg:left?[]:old.mk.sg};S.sf=old.sf;S.sff=old.sff;S.star=old.star;S.pt=old.pt||{};S.rkN=rk;
+  const P=S.pp=old.pp,y=S.y,me=S.team,om=old.team,nw=[],tr=Object.fromEntries(old.gd.map((n,i)=>[n,old.tr[i]]));S.mk={...old.mk,told:[],cs:[],let:{},ac:{},nw:old.mk.nw.slice(0,6),sg:left?[]:old.mk.sg};S.sf=old.sf;S.sff=old.sff;S.star=old.star;S.pt=old.pt||{};S.rkN=rk;
   // 承諾檢查
   if(!left)for(const n of old.gd){const p=P[n];if(p.t!==om||!p.pm)continue;if(p.pm.includes('pod')&&!(old.st&&old.st[n]?.pd)){tr[n]=clamp(tr[n]-12,0,100);nw.push({e:'🤝',ok:0,t:`你答應過${n}會站上頒獎台，他沒有忘記`})}p.pm=null}
-  const gone=new Set();for(const p of Object.values(P)){p.age++;const g=p.age<=22?1.3:p.age<=25?.7:p.age<=33?0:p.age<=36?-.3:p.age<=39?-.9:-1.5,cap=p.age<=25?93:98;for(const k of['q','r','ty','df','wet','st'])p[k]=Math.round(clamp(p[k]+g*(!left&&old.adv&&old.adv.job==='yt'&&p.t===om&&p.age<=25?1.6:1)*(.5+rnd())+gauss()*.4,60,Math.max(cap,p[k])));if(p.n in tr&&rnd()<RETP(p.age)&&p.ny==null&&(p.y<y||p.age>=38)||p.ro!=='d'&&p.age>=38){gone.add(p.n);if(p.ro==='d')nw.push({e:'👋',ok:1,t:`${p.n}宣布退休，圍場為他起立鼓掌`})}}
+  const MT=Object.fromEntries(old.gd.map(n=>[n,mentor(old,n)]));nw.push(...duoYear(S,old,left));skYear(P,y);
+  const gone=new Set();for(const p of Object.values(P)){p.age++;const g=p.age<=22?1.3:p.age<=25?.7:p.age<=33?0:p.age<=36?-.3:p.age<=39?-.9:-1.5,cap=p.age<=25?93:98;for(const k of['q','r','ty','df','wet','st'])p[k]=Math.round(clamp(p[k]+g*(!left&&old.adv&&old.adv.job==='yt'&&p.t===om&&p.age<=25?1.6:1)*(g>0&&MT[p.n]?1+MT[p.n].g:1)*(.5+rnd())+gauss()*.4,60,Math.max(cap,p[k])));if(p.n in tr&&rnd()<RETP(p.age)&&p.ny==null&&(p.y<y||p.age>=38)||p.ro!=='d'&&p.age>=38){gone.add(p.n);if(p.ro==='d')nw.push({e:'👋',ok:1,t:`${p.n}宣布退休，圍場為他起立鼓掌`})}}
   nw.push(...starYear(S,old,left));
   for(const n of gone){const p0=P[n],wd=p0.ro==='d'||p0.t===om?p0.t===om&&!left:0,tx=p0.ro==='d'||wd?lgAdd(S,p0,wd):'';if(tx)nw.push({e:'🔁',ok:1,t:tx});if(P[n].pk)(S.pyg=S.pyg||[...(old.pyg||[])]).push(n);delete P[n]}S.pyg=S.pyg||old.pyg||[];
   if(!left)for(const p of Object.values(P))if(p.pk&&p.pay&&p.t===om&&p.ro==='d'&&rnd()<.05){p.pay=0;nw.push({e:'💸',ok:0,t:`${p.n}的金主撤資了，合約還在，錢沒有了`})}
   if(!left)for(const n of old.gd){const p=P[n];if(p&&p.t===om&&p.ex&&rk[om]>old.exp&&p.y>=y&&!p.nt&&tr[n]<70){p.y=y-1;if(tr[n]<58)tr[n]=40;nw.push({e:'📄',ok:0,t:`${n}啟動了合約裡的成績離隊條款`})}}
-  // 生效：談好的合約、到期的人離隊
+  // 生效：談好的合約、到期的人離隊。lt＝去年待的車隊
+  for(const p of Object.values(P)){delete p.lt;if(p.ro==='d')p.lt=p.t}
   for(const p of Object.values(P)){if(p.nt){p.t=p.nt;p.ro=p.nro;p.y=p.ny;p.sal=p.nsal}else if(p.out||p.y<y){if(!(p.t===me&&!left&&p.ro==='d'&&!p.out)){p.t='';p.ro=''}else p.exp=1}delete p.nt;delete p.ny;delete p.nsal;delete p.nro;delete p.out}
+  if(!left)for(const p of Object.values(P))if(!p.ro&&old.pp&&p.fa===me&&p.y===y-1&&!old.gd.includes(p.n))nw.push({e:'👋',ok:0,t:`儲備車手${p.n}合約到期，離開車隊`});
   // 新秀
   addRook(P,y,9);
   const on=t=>Object.values(P).filter(p=>p.t===t&&p.ro==='d'),put=(p,t,ro='d')=>{p.t=t;p.ro=ro;p.y=y+Math.floor(rnd()*3);p.sal=mkSal(p);delete p.exp};
@@ -152,9 +184,21 @@ function mkNext(S,old,rk,left){ // left＝玩家換隊時的舊車隊
   if(!left)for(const p of on(me).filter(p=>p.exp).sort((a,b)=>tr[b.n]-tr[a.n])){if(keepOf(old,p.n,'d')&&tr[p.n]>=45&&on(me).filter(q=>!q.exp).length<2){put(p,me);nw.push({e:'✍️',ok:1,t:`副領隊趕在最後一天，和${p.n}續約到 ${p.y}`})}else{p.t='';p.ro='';delete p.exp;bye.add(p.n);nw.push({e:'👋',ok:0,t:`${p.n}合約到期，離開車隊`})}}
   const order=[...TEAM0].sort((a,b)=>rk[a.id]-rk[b.id]);
   for(const t of order)while(on(t.id).length>2){const p=on(t.id).sort((a,b)=>avg(a)-avg(b))[0];p.t='';p.ro=''}
-  for(const t of order)while(on(t.id).length<2){const mate=on(t.id)[0],C=Object.values(P).filter(p=>p.ro!=='d'&&!(t.id===me&&bye.has(p.n))&&!(p.ro==='r'&&p.t===me&&t.id!==me&&!left)&&!(mate&&REL[p.n]&&REL[p.n][1].includes(mate.n))).sort((a,b)=>avg(b)+(b.t===t.id?3:0)-avg(a)-(a.t===t.id?3:0)),p=C[0];put(p,t.id);nw.length<6&&(t.id===me||avg(p)>=82)&&nw.push({e:'📰',ok:1,t:t.id===me?`副領隊幫你簽下${p.n}，補上空出來的席位`:`${p.n}加盟${t.name}`})}
+  const okm=(p,t)=>{const mate=on(t)[0];return!(mate&&(REL[p.n]&&REL[p.n][1].includes(mate.n)||REL[mate.n]&&REL[mate.n][1].includes(p.n)))},mine=p=>p.ro==='r'&&p.t===me&&!left;
+  const say=(p,t)=>nw.length<6&&(t.id===me||avg(p)>=82)&&nw.push({e:'📰',ok:1,t:t.id===me?`副領隊幫你簽下${p.n}，補上空出來的席位`:`${p.n}加盟${t.name}`});
+  // 有實績的車手先找位子：前段車隊有空就去，沒空就看能不能擠掉比較弱的車手
+  for(const p of Object.values(P).filter(p=>p.ro!=='d'&&tierOf(p)>=2&&!mine(p)).sort((a,b)=>avg(b)-avg(a))){const G=order.filter(t=>t.id!==me&&!(t.id==='xn'&&p.lt!=='dn')&&okm(p,t.id)&&!(REL[p.n]&&REL[p.n][3].includes(t.id)));let t=G.find(t=>on(t.id).length<2&&(p.lt===t.id||clsOf(S,t.id)===0));
+    if(!t){for(const x of G.filter(t=>clsOf(S,t.id)===0||p.lt===t.id)){const w=on(x.id).filter(q=>avg(q)<avg(p)-(tierOf(q)<2?2:3.5)).sort((a,b)=>avg(a)-avg(b))[0];if(w){w.t='';w.ro='';t=x;break}}}
+    if(!t)t=G.find(t=>on(t.id).length<2&&acc(S,p,t.id,1));
+    if(!t)for(const x of G.filter(t=>clsOf(S,t.id)===1)){const w=on(x.id).filter(q=>tierOf(q)<2&&avg(q)<avg(p)-4).sort((a,b)=>avg(a)-avg(b))[0];if(w){w.t='';w.ro='';t=x;(S.mk.why??={})[p.n+'|'+x.id]='seat';break}}
+    if(!t){const lp=order.find(t=>t.id===p.lt&&t.id!==me),L=(lp?[lp]:[]).concat(p.age>=32||tierOf(p)===2?G.filter(t=>clsOf(S,t.id)>0).reverse():[]);for(const x of L){if(!okm(p,x.id))continue;const w=on(x.id).filter(q=>tierOf(q)<2&&avg(q)<avg(p)-1).sort((a,b)=>avg(a)-avg(b))[0];if(on(x.id).length>=2&&!w)continue;if(on(x.id).length>=2){w.t='';w.ro=''}t=x;if(x.id!==p.lt)(S.mk.why??={})[p.n+'|'+x.id]='seat';break}}
+    if(t){put(p,t.id);say(p,t)}}
+  for(const t of order)while(on(t.id).length<2){const all=Object.values(P).filter(p=>p.ro!=='d'&&!(t.id===me&&bye.has(p.n))&&!(mine(p)&&t.id!==me)&&okm(p,t.id)),C=all.filter(p=>acc(S,p,t.id));if(!C.length)C.push(...all.filter(p=>tierOf(p)<2));if(!C.length)C.push(...Object.values(P).filter(p=>p.ro!=='d'));C.sort((a,b)=>avg(b)+(b.t===t.id?3:0)+(b.lt===t.id?4:0)-avg(a)-(a.t===t.id?3:0)-(a.lt===t.id?4:0));put(C[0],t.id);say(C[0],t)}
   for(const t of TEAM0)if(t.id!==me&&!Object.values(P).some(p=>p.t===t.id&&p.ro==='r')){const p=Object.values(P).filter(p=>!p.ro).sort((a,b)=>avg(b)+(a.age-b.age)*.3-avg(a))[0];if(p)put(p,t.id,'r')}
-  S.gd=TEAM0.flatMap(t=>on(t.id).sort((a,b)=>(a.pos===1?-1:0)-(b.pos===1?-1:0)||avg(b)-avg(a)).map(p=>p.n));
+  // 自己的車隊：合約寫明一號的人排前面，其他人照原本的順序，新人排後面。一隊只會有一位一號
+  const was=n=>{const i=old.gd.indexOf(n);return!left&&i>=0&&TEAM0[i>>1].id===me};if(!left){const M=on(me),nu=M.find(p=>p.pos===1&&!was(p.n))||M.find(p=>p.pos===1);for(const p of M)if(p!==nu&&p.pos===1){p.pos=0;const v=p.care==='role'?10:5;if(was(p.n))tr[p.n]=clamp(tr[p.n]-v,0,100);nw.push({e:'🥇',ok:0,t:`${nu.n}是合約上的一號車手，${p.n}信任 −${v}`})}}
+  const od=p=>was(p.n)?old.gd.indexOf(p.n):99;
+  S.gd=TEAM0.flatMap(t=>on(t.id).sort((a,b)=>(a.pos===1?-1:0)-(b.pos===1?-1:0)||(t.id===me&&!left?od(a)-od(b):0)||avg(b)-avg(a)).map(p=>p.n));
   S.tr=S.gd.map(n=>tr[n]!=null&&P[n].t===(left?P[n].t:me)&&old.gd.includes(n)&&old.gd.indexOf(n)>>1===TEAM0.findIndex(t=>t.id===P[n].t)?tr[n]:P[n].t===me?P[n].t0||62:60);for(const n of S.gd)delete P[n].t0;
   for(let i=0;i<22;i+=2){const t=TEAM0[i>>1].id,T=S.sf[t];if(S.gd[i]===old.gd[i+1]||S.gd[i+1]===old.gd[i]){[T.re,T.r2]=[T.r2,T.re];if(t!==me||left)continue;[S.mk.re,S.mk.r2]=[S.mk.r2,S.mk.re];for(const g of S.mk.sg)if(isRe(g.k))g.k=g.k==='re'?'r2':'re'}}
   // 交換談好的總監：去對方車隊，自己的位子由副手接任

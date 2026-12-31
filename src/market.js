@@ -137,9 +137,10 @@ function mkNext(S,old,rk,left){ // left＝玩家換隊時的舊車隊
   const P=S.pp=old.pp,y=S.y,me=S.team,om=old.team,nw=[],tr=Object.fromEntries(old.gd.map((n,i)=>[n,old.tr[i]]));S.mk={...old.mk,told:[],cs:[],let:{},nw:old.mk.nw.slice(0,6),sg:left?[]:old.mk.sg};S.sf=old.sf;S.sff=old.sff;S.star=old.star;S.pt=old.pt||{};S.rkN=rk;
   // 承諾檢查
   if(!left)for(const n of old.gd){const p=P[n];if(p.t!==om||!p.pm)continue;if(p.pm.includes('pod')&&!(old.st&&old.st[n]?.pd)){tr[n]=clamp(tr[n]-12,0,100);nw.push({e:'🤝',ok:0,t:`你答應過${n}會站上頒獎台，他沒有忘記`})}p.pm=null}
-  const gone=new Set();for(const p of Object.values(P)){p.age++;const g=p.age<=22?1.3:p.age<=25?.7:p.age<=33?0:p.age<=36?-.3:p.age<=39?-.9:-1.5,cap=p.age<=25?93:98;for(const k of['q','r','ty','df','wet','st'])p[k]=Math.round(clamp(p[k]+g*(.5+rnd())+gauss()*.4,60,Math.max(cap,p[k])));if(p.n in tr&&rnd()<RETP(p.age)&&p.ny==null&&(p.y<y||p.age>=38)||p.ro!=='d'&&p.age>=38){gone.add(p.n);if(p.ro==='d')nw.push({e:'👋',ok:1,t:`${p.n}宣布退休，圍場為他起立鼓掌`})}}
-  for(const n of gone){if(P[n].pk)(S.pyg=S.pyg||[...(old.pyg||[])]).push(n);delete P[n]}S.pyg=S.pyg||old.pyg||[];
-  if(!left)for(const p of Object.values(P))if(p.pk&&p.pay&&p.t===om&&p.ro==='d'&&rnd()<.12){p.pay=0;nw.push({e:'💸',ok:0,t:`${p.n}的金主撤資了，合約還在，錢沒有了`})}
+  const gone=new Set();for(const p of Object.values(P)){p.age++;const g=p.age<=22?1.3:p.age<=25?.7:p.age<=33?0:p.age<=36?-.3:p.age<=39?-.9:-1.5,cap=p.age<=25?93:98;for(const k of['q','r','ty','df','wet','st'])p[k]=Math.round(clamp(p[k]+g*(!left&&old.adv&&old.adv.job==='yt'&&p.t===om&&p.age<=25?1.6:1)*(.5+rnd())+gauss()*.4,60,Math.max(cap,p[k])));if(p.n in tr&&rnd()<RETP(p.age)&&p.ny==null&&(p.y<y||p.age>=38)||p.ro!=='d'&&p.age>=38){gone.add(p.n);if(p.ro==='d')nw.push({e:'👋',ok:1,t:`${p.n}宣布退休，圍場為他起立鼓掌`})}}
+  nw.push(...starYear(S,old,left));
+  for(const n of gone){const p0=P[n],wd=p0.ro==='d'||p0.t===om?p0.t===om&&!left:0,tx=p0.ro==='d'||wd?lgAdd(S,p0,wd):'';if(tx)nw.push({e:'🔁',ok:1,t:tx});if(P[n].pk)(S.pyg=S.pyg||[...(old.pyg||[])]).push(n);delete P[n]}S.pyg=S.pyg||old.pyg||[];
+  if(!left)for(const p of Object.values(P))if(p.pk&&p.pay&&p.t===om&&p.ro==='d'&&rnd()<.05){p.pay=0;nw.push({e:'💸',ok:0,t:`${p.n}的金主撤資了，合約還在，錢沒有了`})}
   if(!left)for(const n of old.gd){const p=P[n];if(p&&p.t===om&&p.ex&&rk[om]>old.exp&&p.y>=y&&!p.nt&&tr[n]<70){p.y=y-1;if(tr[n]<58)tr[n]=40;nw.push({e:'📄',ok:0,t:`${n}啟動了合約裡的成績離隊條款`})}}
   // 生效：談好的合約、到期的人離隊
   for(const p of Object.values(P)){if(p.nt){p.t=p.nt;p.ro=p.nro;p.y=p.ny;p.sal=p.nsal}else if(p.out||p.y<y){if(!(p.t===me&&!left&&p.ro==='d'&&!p.out)){p.t='';p.ro=''}else p.exp=1}delete p.nt;delete p.ny;delete p.nsal;delete p.nro;delete p.out}

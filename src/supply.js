@@ -32,7 +32,7 @@ function supplyNext(S,old,rk,left){const nw=[],E=S.ec=old.ec,y=S.y,me=S.team;S.e
   for(const T of TEAM0){const c=E[T.id];if(!c.own&&!c.lock){c.yrs++;c.loy=clamp(c.loy+(rk[T.id]<=6?5:3)-(maker(c.n)&&rk[T.id]<rk[maker(c.n).id]?2:0),0,100)}c.bad=rk[T.id]>=10?c.bad+1:0}
   // 自家引擎上場
   if(S.eb&&S.eb.go){if(rnd()<.15&&!S.eb.late){S.eb.late=1;S.eb.go=0;S.eb.pr=92;nw.push({e:'🏗️',ok:0,t:'自家引擎沒有通過耐久測試，要再延一季'})}else{const u=E[me].n,bf=E[me].y>=y?Math.round(E[me].fee*(E[me].y-y+1)*.5/10)*10:0;if(bf&&old.mt)old.mt.$-=bf;const n=enBorn(S,me,S.eb.q,me==='wl'?4:0);S.eb=null;nw.push({e:'🔥',ok:1,t:`${n}引擎正式上場。你們不再是${u}的客戶`})}}
-  if(y>=2030&&!E.rw.own){enBorn(S,'rw',15);nw.push({e:'🔥',ok:1,t:'仁王盾推出自製引擎，成為新的製造商'})}
+  if(y>=2030&&!E.rw.own){enBorn(S,'rw',me==='rw'&&S.dl&&S.dl.id==='rw'?Math.round(8+S.dl.m*.28):15);nw.push({e:'🔥',ok:1,t:'仁王盾推出自製引擎，成為新的製造商'})}
   if(S.ea&&S.ea.y<=y&&S.ea.t!==me&&!E[S.ea.t].own&&Object.keys(S.en).length<7){const n=enBorn(S,S.ea.t,13+rnd()*8);nw.push({e:'🔥',ok:1,t:`${n}不再買引擎，今年開始自己造`});S.ea=null}else if(S.ea&&(S.ea.t===me||S.ea.y<=y))S.ea=null;
   if(!S.ea&&!S.eb&&y>=2028&&rnd()<.07){const L=['mg','fl','wl'].filter(t=>t!==me&&!E[t].own);if(L.length){const t=pick(L);S.ea={t,y:y+2+Math.floor(rnd()*2)};nw.push({e:'🏗️',ok:1,t:`${idT(t).name}宣布要自己造引擎，預計 ${S.ea.y} 年上場`})}}
   // 連續墊底的製造商可能放棄

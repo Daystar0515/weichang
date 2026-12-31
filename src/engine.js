@@ -80,7 +80,7 @@ im|伊莫拉|🇮🇹|艾米利亞羅馬涅|4.909|63|80|76|28|65|75|50|30|50|.9|
 pr|保羅里卡|🇫🇷|法國|5.842|53|95|91|23|75|45|65|10|30|1|.09,.508,.75|緩衝區畫滿藍紅條紋，很難撞車，但輪胎很吃力。|曾經舉辦|最近一次舉辦是 2022 年。
 hk|霍根海姆|🇩🇪|德國|4.574|67|78|73.5|19.5|65|35|55|35|50|1|.048,.46,.6|森林段的大弧線接髮夾彎，最後鑽進體育場般的看台區。|曾經舉辦|最近一次舉辦是 2019 年。`.split('\n').map(l=>{const a=l.split('|'),n=a.map(Number),[s,d,t,r,c]=n.slice(9,14),L=n[5],B=n[6];
   return[a[0],{id:a[0],n:a[1],f:a[2],gp:a[3]+'大獎賽'+(a[0]==='my'?'（雪邦）':''),km:a[4],laps:L,sprint:Math.ceil(100/n[4]),base:B,q:n[7],pit:n[8],pitSC:Math.round(n[8]*(a[0]==='mc'?.6:.53)),
-    zones:a[15].split(',').map(Number),ot:Math.max(.05,(100-d)/55),pos:Math.max(0,(d-60)*.43),wear:(.6+(t-30)*.008)*52/L,rain:r/100,sc:.55+c*.01,lc:clamp(.4+(97-d)*.0115,.4,1.1),tb:.35+(t-30)*.013,dry:.075*B/90,spd:L*B/610,
+    zones:a[15].split(',').map(Number),ot:a[0]==='mc'?.022:Math.max(.05,(100-d)/55),pos:Math.max(0,(d-60)*.43),wear:(.6+(t-30)*.008)*52/L,rain:r/100,sc:.55+c*.01,lc:clamp(.4+(97-d)*.0115,.4,1.1),tb:.35+(t-30)*.013,dry:.075*B/90,spd:L*B/610,
     w:[.0186+.00017*s,.0389-.000246*s,n[14]],v:[['高速',s],['超車難度',d],['輪胎耗損',t],['降雨機率',r],['安全車',c]],t:a[16],tag:a[17]||'',story:a[18]||''}]}));
 // 賽曆：代號、正賽日期，s＝衝刺週末。2027 之後暫時沿用 2027 賽曆
 const CAL={2026:'au 3/8,cn 3/15 s,jp 3/29,us 5/3 s,ca 5/24 s,mc 6/7,es 6/14,at 6/28,gb 7/5 s,be 7/19,hu 7/26,nl 8/23 s,it 9/6,ma 9/13,az 9/26,my 10/4,sg 10/11 s,cota 10/25,mx 11/1,br 11/8,lv 11/21,qa 11/29,ae 12/6',
@@ -173,7 +173,7 @@ function forecast(W,j,strat){const s=W.S[j],d=Math.max(0,j-W.i),sd=[.8,1,1.35,1.
 
 // ===== 賽季實力起伏 =====
 // BAL：車隊差距的壓縮比例。每季開始時各隊有一次造車好壞（off），季中依車隊特性進步或掉隊（up），再加上每幾站一次的升級結果
-const BAL=.68,ADJ={sm:.055,ym:.02,mg:-.075,xn:-.07,fl:-.09,sh:-.08,wl:-.07,jx:-.07,fy:-.05},UP={sm:.05,ym:.02,dn:-.07,mg:-.09,xn:0,fl:.03,jx:.09,sh:-.05,wl:-.02,fy:-.07,rw:-.03};
+const BAL=.68,ADJ={sm:.062,rw:-.05,ym:.02,mg:-.075,xn:-.07,fl:-.09,sh:-.08,wl:-.07,jx:-.09,fy:-.07},UP={sm:.05,ym:.02,dn:-.07,mg:-.09,xn:0,fl:.03,jx:.09,sh:-.05,wl:-.02,fy:-.07,rw:-.03};
 function newDev(){const o={};for(const t of TEAMS){const w=[0];for(let k=1;k<6;k++)w.push(w[k-1]*.75+gauss()*.05);o[t.id]={off:gauss()*(t.id==='sm'?.1:.085),w}}DRIVERS.forEach((d,i)=>{o['d'+i]={off:gauss()*.05,w:[0,0,0,0,0,0]}});return o}
 // 車手的年度狀態跟車隊放在同一份資料，key 是 d＋編號
 function devAt(D,r,n){const x=r/Math.max(1,n-1),k=x*5,i=Math.min(4,Math.floor(k)),f=k-i,o={};for(const t in D){const d=D[t];o[t]=d.off+(UP[t]||0)*x+d.w[i]*(1-f)+d.w[i+1]*f}return o}
@@ -183,7 +183,7 @@ function newRace(teamId,opt={}){const own={car:0,rel:0,pit:0,rv:{},...opt.own};
   const cars=DRIVERS.map(d=>{
     const t=TEAMS.find(t=>t.id===d.team),e=ENGINES[t.engine];
     const eo=t.eo??(t.name===t.engine||t.id==='fy'?0:t.id==='xn'?.18:.28);
-    const raw=(91-t.aero)*TRACK.w[0]+(94-t.chassis)*TRACK.w[1]+e.t*TRACK.w[2]+eo,pace=.2+(raw-.126)*BAL+(ADJ[t.id]||0)+(opt.dev?opt.dev[t.id]||0:0)-((t.id===teamId?own.car:own.rv[t.id])||0)/1000,relK=t.id===teamId?1-own.rel/100:1;
+    const raw=(91-t.aero)*TRACK.w[0]*RG[0]+(94-t.chassis)*TRACK.w[1]*RG[1]+e.t*TRACK.w[2]*RG[2]+eo,pace=.2+(raw-.126)*BAL+(ADJ[t.id]||0)+(opt.dev?opt.dev[t.id]||0:0)-((t.id===teamId?own.car:own.rv[t.id])||0)/1000,relK=t.id===teamId?1-own.rel/100:1;
     return{i:d.i,p:0,lap:0,carD:pace,form:gauss()*.27,yr:opt.dev?opt.dev['d'+d.i]||0:0,quali:pace+(opt.dev?opt.dev['d'+d.i]||0:0)+(96-d.q)*.045+gauss()*.14,
       tyre:'M',wear:0,age:0,used:['M'],stops:0,mode:'normal',ers:'bal',bat:70,pitReq:null,pitT:0,out:false,why:'',
       trust:d.trust,trust0:d.trust,noise:0,lapT:TRACK.base,last:0,best:999,start:0,target:99,next:'H',log:[],blk:0,mine:d.team===teamId,yield:false,done:false,fin:0,pen:0,hist:[],
@@ -225,7 +225,7 @@ function lapDelta(R,c){ // 目前每圈需要幾秒
   const d=DRIVERS[c.i];
   let t=TRACK.base+c.carD+(c.yr||0)+(97-(d.r>94?94+(d.r-94)*.25:d.r))*.028-d.era*.07+c.form+c.noise;
   t+=tyreLoss(c.tyre,c.wear)+3*(TRACK.part||1)*(1-c.p/TRACK.laps);
-  if(R.wet>0)t+=9*R.wet+wetLoss(c.tyre,R.wet)+(86-d.wet)*.045*Math.min(1,R.wet*2);
+  if(R.wet>0)t+=9*R.wet+wetLoss(c.tyre,R.wet)+((86-d.wet)*.037+(c.wf??=gauss()*.3))*Math.min(1,R.wet*2);
   t+=c.mode==='push'?-.38:c.mode==='save'?.42:0;
   t+=c.ers==='att'&&c.bat>2?-.3:c.ers==='chg'?.34:0;
   return t;

@@ -42,22 +42,22 @@ function worldInit(){return Object.fromEntries(TEAM0.map(t=>[t.id,{a:t.aero,c:t.
 function eoOf(S,t){const c=S&&S.ec&&S.ec[t.id];if(!c)return undefined;const nw=c.since===S.y?Math.max(.03,(c.own?.16:.25)*(1-Math.min(1,(S.r||0)/22*(.75+c.loy/200)))):0;return(c.own?c.built?Math.max(0,.2-.05*(S.y-c.since)):0:t.id==='fy'&&c.n==='紅日'?0:c.lock?.18:.28)+nw}
 // 引擎帳：客戶付鎖定的費用，製造商付開發營運費，賣給客戶能賺回三成
 const feeOf=S=>S.ec?S.ec[S.team].fee:engFee(S.team),sellOf=S=>{if(!S.ec)return 0;const c=S.ec[S.team];if(!c.own)return 0;return Math.round(Object.entries(S.ec).filter(([t,x])=>t!==S.team&&x.n===c.n).reduce((a,[,x])=>a+x.fee,0)*.3)};
-function applyW(S){for(const t of TEAMS){const o=t0Of(t.id),w=S&&S.w&&S.w[t.id];t.aero=w?w.a:o.aero;t.chassis=w?w.c:o.chassis;t.pit=w?w.p:o.pit;t.base=w?w.b:o.base;t.strat=o.strat;t.engine=engOf(S,t.id);t.eo=eoOf(S,t);if(S&&S.co&&t.id===S.team){t.strat=clamp(o.strat+sfD(S,'st'),40,98);t.pit=clamp(t.pit+sfD(S,'pt')*.7,40,99)}}applyEn(S);applyGrid(S)}
+function applyW(S){regW(S);for(const t of TEAMS){const o=t0Of(t.id),w=S&&S.w&&S.w[t.id];t.aero=(w?w.a:o.aero)+(lpV(S,t.id)||0);t.chassis=w?w.c:o.chassis;t.pit=w?w.p:o.pit;t.base=w?w.b:o.base;t.strat=o.strat;t.engine=engOf(S,t.id);t.eo=eoOf(S,t);if(S&&S.co&&t.id===S.team){t.strat=clamp(o.strat+sfD(S,'st')+(S.dl&&S.dl.st||0),40,98);t.pit=clamp(t.pit+sfD(S,'pt')*.7,40,99)}}applyEn(S);applyGrid(S)}
 const salary=d=>Math.round((300+Math.max(0,(d.q+d.r)/2-74)**2*9)/10)*10;
 const prizeOf=rk=>9000-(rk-1)*600,ownerOf=(id,B)=>Math.round(t0Of(id).money*90*(.92+(B??60)/750)),engFee=id=>{const t=t0Of(id);return t.name===t.engine?2600:id==='xn'?1700:id==='fy'?1500:2000};
 const LAST0={mg:1,sm:2,ym:4,dn:3,xn:6,fl:10,jx:8,sh:9,wl:5,fy:7,rw:11}; // 2025 年名次
 const spQ=(rk,F)=>.75+(11-rk)*.05+(F-50)*.006;
 // 每季固定收支。ops 在接手車隊時校準，讓每隊一開始能動用的錢符合財力
 const discr=id=>1500+(t0Of(id).money-50)*70;
-function budget(S){const co=S.co,id=S.team,sal=Object.values(S.pp).filter(p=>p.t===id&&p.ro).map(p=>[p.n,p.sal]),sp=co.sp.filter(Boolean).reduce((a,x)=>a+x.amt,0),up=facOf(S).reduce((a,l,i)=>a+(l-FAC0[id][i]),0)*60;
-  return{owner:Math.max(1500,Math.round(ownerOf(id,S.mt.B)-.75*Math.max(0,prizeOf(co.last)-co.pz))),prize:prizeOf(co.last),sp,pay:Object.values(S.pp).filter(p=>p.t===id&&p.ro==='d').reduce((a,p)=>a+(p.pay||0),0),eng:feeOf(S),sell:sellOf(S),debt:typeof debtNow==='function'?debtNow(S):0,sal,ops:co.ops+up+(co.sfp0!=null?sfPay(S)-co.sfp0:0)}}
+function budget(S){const co=S.co,id=S.team,sal=Object.values(S.pp).filter(p=>p.t===id&&p.ro).map(p=>[p.n,p.sal]).concat(S.adv?[[S.adv.n,S.adv.sal]]:[]),sp=co.sp.filter(Boolean).reduce((a,x)=>a+x.amt,0),up=facOf(S).reduce((a,l,i)=>a+(l-FAC0[id][i]),0)*60;
+  return{owner:(S.dl&&S.dl.id===id?S.dl.yr:0)+Math.max(1500,Math.round(ownerOf(id,S.mt.B)-.75*Math.max(0,prizeOf(co.last)-co.pz))),prize:prizeOf(co.last),sp,pay:Object.values(S.pp).filter(p=>p.t===id&&p.ro==='d').reduce((a,p)=>a+(p.pay||0),0),eng:feeOf(S),sell:sellOf(S),debt:typeof debtNow==='function'?debtNow(S):0,sal,ops:co.ops+up+(co.sfp0!=null?sfPay(S)-co.sfp0:0)}}
 const netOf=b=>b.owner+b.prize+b.sp+(b.pay||0)+(b.sell||0)-(b.debt||0)-b.eng-b.sal.reduce((a,x)=>a+x[1],0)-b.ops;
 function coInit(S,last){const id=S.team;S.co={last,pz:prizeOf(last),ops:0,h:hrsOf(last),hf:0,rdc:0,pj:[],n:{},rel:0,nx:[0,0],bd:null,sp:[null,null,null],of:null,led:{},news:[],auto:false};
   const q=spQ(last,S.mt.F)*2500,b=budget(S);S.co.sf0=sf0Of(S);S.co.sfp0=sfPay(S);S.co.ops=Math.max(1000,Math.round((netOf(b)+q-discr(id))/10)*10);offers(S)}
 // 贊助：三個位置，各有三份提案。固定型、成績型、話題型
 const BRANDS='北極星電信、藍鯨能源、大山銀行、螢火蟲電競、海風航空、銀河雲端、老虎輪業、晨光保險、黑膠唱片、九命電池、三明治軟體、鐵木工具、候鳥旅遊、薄荷牙膏、方糖支付、雷雨飲料、石頭廚具、月台咖啡、貓步球鞋、長頸鹿物流'.split('、');
 const SLOT=[['主贊助',1400,'側箱最大的位置'],['車頭與前翼',700,'轉播鏡頭最常拍到'],['尾翼',400,'後車的車手看得最清楚']];
-function offers(S){const q=spQ(S.co.last,S.mt.F),pool=[...BRANDS].filter(b=>!S.co.sp.some(x=>x&&x.b===b)).sort(()=>rnd()-.5),r=v=>Math.round(v/10)*10,ex=S.exp||6;
+function offers(S){const q=spQ(S.co.last,S.mt.F)+(fanAv(S)-62)*.004,pool=[...BRANDS].filter(b=>!S.co.sp.some(x=>x&&x.b===b)).sort(()=>rnd()-.5),r=v=>Math.round(v/10)*10,ex=S.exp||6;
   S.co.of=SLOT.map((s,i)=>S.co.sp[i]?null:[0,1,2].map(k=>{const v=s[1]*q*(.92+rnd()*.16),b=pool.pop(),yr=1+Math.floor(rnd()*3);
     return k===0?{b,k,amt:r(v),yr,t:'固定金額，沒有額外條件'}:k===1?(ex<=4?{b,k,amt:r(v*.62),yr,on:'pod',bn:r(v*.034),t:'每次有車手站上頒獎台'}:{b,k,amt:r(v*.62),yr,on:'pts',bn:r(v*(ex<=7?.045:.075)),t:'每次拿到積分'}):{b,k,amt:r(v*1.28),yr,on:'fan',f:-1.2,t:'活動很多：車迷每站 −1，車手信任每 3 站 −1'}}))}
 // s＝投入程度 0–4，b＝大膽設計
@@ -70,16 +70,16 @@ function rdAuto(S){const co=S.co;let n=0;while(n++<5&&co.pj.length<slots(S)){con
   const m=enMine(S);if(m&&S.r>=15&&!(co.en2||[]).length&&S.mt.$>1500)co.en2=['p']}
 // 項目完成：成功、打折或失敗
 function rdDone(S,p){const co=S.co,g=estG(S,p.k,p.s,p.b),P=PARTS[p.k],t=S.w[S.team],z=rnd();let m;const iv=INV[p.s]**.7;co.n[p.k]=(co.n[p.k]||0)+iv;
-  if(z<g.risk){const bad=p.b&&rnd()<.35;m=bad?-.3:0;if(!bad&&p.k!=='nx')co.n[p.k]-=iv/2}else m=.75+rnd()*.5;const a=g.a*m,c=g.c*m;
+  if(z<g.risk){const bad=p.b&&rnd()<.35;m=bad?-.3:0;if(!bad&&p.k!=='nx')co.n[p.k]-=iv/2}else m=.75+rnd()*.5;const lk=S.adv&&S.adv.job==='rd'?1.08:1,a=g.a*m*lk,c=g.c*m*lk;
   if(p.k==='nx'){co.nx[0]+=a;co.nx[1]+=c}else{t.a=clamp(t.a+a,40,98);t.c=clamp(t.c+c,40,98)}if(m>0)co.rel=clamp(co.rel+g.r*m,-20,45);
   const s=ptS(a,c),nm=P[0];co.news.push({e:P[1],ok:m>0,t:p.k==='nx'?(m>0?`明年新車有進展，預估每圈快 ${s.toFixed(3)} 秒`:'明年新車的這個方向行不通，得重來'):p.k==='re'?(m>0?`可靠度改善完成，故障機率下降約 ${Math.round(g.r*m)}%`:'可靠度測試沒有找到問題的根源'):m>0?`新${nm}裝車，每圈快 ${s.toFixed(3)} 秒${m>1.1?'，比預期還好':''}`:m<0?`新${nm}裝車後反而慢了 ${(-s).toFixed(3)} 秒，數據對不上`:`新${nm}上賽道後沒有效果，退回舊版`})}
 // 每站結束：收支、研發進度、贊助條件
 function coRound(S,sum,cars,N,half){const co=S.co,b=budget(S),L=co.led,add=(k,v)=>{v=Math.round(v);L[k]=(L[k]||0)+v;S.mt.$+=v},pod=cars.some(c=>!c.out&&c.pos<4);
-  add('owner',b.owner/N);add('prize',b.prize/N);add('sp',b.sp/N);if(b.pay)add('pay',b.pay/N);add('eng',-b.eng/N);if(b.sell)add('sell',b.sell/N);if(b.debt)add('debt',-b.debt/N);add('sal',-b.sal.reduce((a,x)=>a+x[1],0)/N);add('ops',-b.ops/N);add('fan',S.mt.F*.35);
+  add('owner',b.owner/N);add('prize',b.prize/N);add('sp',b.sp/N);if(b.pay)add('pay',b.pay/N);add('eng',-b.eng/N);if(b.sell)add('sell',b.sell/N);if(b.debt)add('debt',-b.debt/N);add('sal',-b.sal.reduce((a,x)=>a+x[1],0)/N);add('ops',-b.ops/N);add('fan',S.mt.F*.35+fanCash(S));
   for(const s of co.sp)if(s){if(s.on==='pod'&&pod||s.on==='pts'&&sum)add('bn',s.bn);if(s.on==='fan'){S.mt.F=clamp(S.mt.F-1,0,100);if(S.r%3===0)DRIVERS.forEach(d=>{if(d.team===S.team)S.tr[d.i]=clamp(S.tr[d.i]-1,0,100)})}}
   for(const c of cars)if(!c.out&&c.pos<4&&c.i!=null&&S.pp[S.gd[c.i]]?.bn)add('sal',-40);
   if(S.mt.$<0)S.mt.B=clamp(S.mt.B-2,0,100);
-  for(const p of co.pj)p.left--;for(const p of co.pj.filter(p=>p.left<=0))rdDone(S,p);co.pj=co.pj.filter(p=>p.left>0);enRound(S);if(half!=null&&!co.hf&&half.on){co.hf=1;co.h=hrsOf(half.rk);co.news.push({e:'🌪️',ok:1,t:`年中重算風洞時數：目前第 ${half.rk}，下半季有 ${co.h} 小時（基準的 ${atr(half.rk)}%）`})}if(co.auto)rdAuto(S)}
+  for(const p of co.pj)p.left--;for(const p of co.pj.filter(p=>p.left<=0))rdDone(S,p);co.pj=co.pj.filter(p=>p.left>0);enRound(S);lpRound(S);if(half!=null&&!co.hf&&half.on){co.hf=1;co.h=hrsOf(half.rk);co.news.push({e:'🌪️',ok:1,t:`年中重算風洞時數：目前第 ${half.rk}，下半季有 ${co.h} 小時（基準的 ${atr(half.rk)}%）`})}if(co.auto)rdAuto(S)}
 // 換季：設施完工、實力重算、合約倒數。rk＝各隊最終名次
 function worldNext(S,old,rk){const w=S.w,me=old.team,co=old.co;
   for(const t of TEAM0){const x=w[t.id],r=rk[t.id]||6;if(t.id===me)continue;const d=clamp((x.b0-x.b)*.15+(6-r)*.12+gauss()*.5,-2,2);x.b=clamp(x.b+d,30,99);x.a=clamp(x.a0+(x.b-x.b0)*.3+.62*(x.a-x.a0)+gauss()*1.7,42,98);x.c=clamp(x.c0+(x.b-x.b0)*.3+.62*(x.c-x.c0)+gauss()*1.7,42,98)}

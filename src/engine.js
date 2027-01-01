@@ -381,6 +381,8 @@ function step(R,dt){
     if(c.hold>0&&!R.sc&&!R.vsc){c.hold-=dt;t=Math.max(t,152*K)}
     if(c.punc)t=Math.max(t,TRACK.base*1.6);
     const p0=c.p;c.p+=dt/t;
+    // 超車模式（2026 規則）：每圈在最後一彎的偵測點量一次，跟前車差 1 秒內才拿到，用到下一圈；起跑、安全車、紅旗後與濕地不開放
+    if(R.sc){R.omx=R.lead+1;c.om=0}else if(Math.floor(c.p+.04)>Math.floor(p0+.04))c.om=c.p>.9&&!(R.wet>.2)&&!(R.rsLap&&c.p<R.rsLap+.9)&&!(R.omx&&c.p<R.omx+.9)&&prev&&prev.pitT<=0&&(prev.p-c.p)*TRACK.base<1?1:0;
     // 超車區
     if(!R.sc&&!R.vsc&&!(R.goLine&&c.p<R.goLine)&&prev&&prev.pitT<=0&&!prev.punc&&!c.punc&&c.p<TRACK.laps)for(const z of TRACK.zones){
       const f0=p0-Math.floor(p0),f1=f0+(c.p-p0);
@@ -390,7 +392,7 @@ function step(R,dt){
         if(mateYield&&gap<3){pass(R,c,prev);prev.yield=false;prev.p-=.6/TRACK.base;ev(R,'yielded',{c:prev.i,by:c.i});break}
         if(gap<.95){
           const D=DRIVERS[c.i],E=DRIVERS[prev.i];
-          let pr=-.05+(prev.lapT-lapDelta(R,c))*.24+(D.df-E.df)*.006+(c.ers==='att'&&c.bat>5?.1:0)-(prev.ers==='att'&&prev.bat>5?.09:0)+(prev.ers==='chg'?.12:0)+(c.p<1||R.rsLap&&c.p<R.rsLap+1?.16:0);
+          let pr=-.05+(prev.lapT-lapDelta(R,c))*.24+(D.df-E.df)*.006+(c.ers==='att'&&c.bat>5?.1:0)+(c.om?.026:-.052)-(prev.ers==='att'&&prev.bat>5?.09:0)+(prev.ers==='chg'?.12:0)+(c.p<1||R.rsLap&&c.p<R.rsLap+1?.16:0);
           if(DRIVERS[prev.i].team===D.team)pr+=.03;
           if(rnd()<clamp(pr*(1+R.wet*.4),.015,.8)*TRACK.ot)pass(R,c,prev);
           else{if(rnd()<.35)c.p-=.25/TRACK.base;if(rnd()<.0006*stK(prev))note(R,prev,'mv',c);else if(rnd()<.0004*stK(c)&&note(R,c,'hit',prev))prev.hold=Math.max(prev.hold||0,1.5)}

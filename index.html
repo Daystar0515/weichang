@@ -216,7 +216,7 @@ button:disabled{opacity:.45;cursor:default}
   <div class="two" id="preCars"></div>
   <div id="preT" aria-hidden="true"></div>
   <section id="preG"><h2>發車順序</h2><ol id="grid"></ol></section>
-  <div class="bar"><button class="go" id="bStart">亮燈起跑</button><button id="bRskip">跳過，直接看正賽結果</button><button id="bReal" aria-pressed="false">真實模式：限時決定</button><button id="bRad"></button></div>
+  <div class="bar"><button class="go" id="bStart">亮燈起跑</button><button id="bRskip">跳過，直接看正賽結果</button><button id="bReal" aria-pressed="false">真實模式：限時決定</button><button id="bRad"></button><button id="bTrp"></button><button id="bTrz"></button></div>
 </main>
 
 <!-- 正賽 -->
@@ -234,7 +234,7 @@ button:disabled{opacity:.45;cursor:default}
 #tower{grid-area:tower;background:var(--pan);border-radius:4px;padding:6px;align-self:start}
 #tower ol{list-style:none;margin:0;padding:0}
 #tower li{display:grid;grid-template-columns:22px 20px minmax(0,1fr) auto;gap:6px;align-items:center;height:29px;padding:0 6px;border-radius:4px;font-size:16px}
-#tt{padding:4px 6px 6px;font-weight:700;font-size:16px}#tabs{display:flex;gap:3px;margin-bottom:6px}#tabs button{flex:1;padding:0;font-size:14.5px;min-width:0!important}#tabs .ic{flex:0 0 40px;width:40px}#tabs .ic[aria-pressed=true]{color:#ff3b2a!important}#tower .up{color:#4be08a}#tower .dn{color:#ff8a7d}#tower li.me .up,#tower li.me .dn{color:#fff}#tower .d{display:flex;align-items:center;justify-content:flex-end;gap:6px;white-space:nowrap}#tower .d small{color:inherit;opacity:.8}#tower .sx{display:flex;gap:3px}#tower .sx i,.sec i{display:block;width:26px;height:12px;border-radius:2px;background:#3a3a42}i.s1{background:#ffd23f!important}i.s2{background:#25c05a!important}i.s3{background:#b04dff!important}#tower li.cut{box-shadow:inset 0 2px 0 #ff3b2a}#tower li.risk:not(.me) .n:first-child{color:#ff8a7d}.sec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.sec i{width:auto;height:8px}#flag.red{background:#e10600}
+#tabs{display:flex;align-items:center;gap:2px;margin-bottom:6px}#tt{flex:1;min-width:0;text-align:center;font-size:16px;white-space:nowrap}#tabs button{flex:0 0 40px;width:40px;padding:0;min-width:0!important;display:grid;place-items:center;background:none!important;border-color:#0000!important}#tabs .ar svg{width:20px;height:20px}#tabs .ic{margin-left:2px;color:#8a8a94}#tabs .ic[aria-pressed=true]{color:#ff3b2a!important}#tower .up{color:#4be08a}#tower .pi{color:#6fe8c4}#tower .pu{color:#d48bff}#tower li.me .pi,#tower li.me .pu{color:#fff}#tower u{display:inline-block;width:13px;height:13px;border-radius:50%;background:#a63bff;box-shadow:inset 0 0 0 3px #a63bff,inset 0 0 0 5px #fff;margin-left:6px;vertical-align:-1px}#tower li>.n{align-self:stretch;display:grid;place-items:center end;position:relative}#tower li.gu>.n::before,#tower li.gd>.n::before{content:'';position:absolute;left:-5px;top:50%;margin-top:-4px;border:4.500px solid #0000}#tower li.gu>.n::before{border-bottom:7.500px solid #2fe07c;border-top:0}#tower li.gd>.n::before{border-top:7.500px solid #ff6a5d;border-bottom:0}#tower li.me.gu>.n::before{border-bottom-color:#fff}#tower li.me.gd>.n::before{border-top-color:#fff}#tower li:first-child>.n{background:#e10600;color:#fff;border-radius:3px;place-items:center}#tower .dn{color:#ff8a7d}#tower li.me .up,#tower li.me .dn{color:#fff}#tower .d{display:flex;align-items:center;justify-content:flex-end;gap:6px;white-space:nowrap}#tower .d small{color:inherit;opacity:.8}#tower .sx{display:flex;gap:3px}#tower .sx i,.sec i{display:block;width:26px;height:12px;border-radius:2px;background:#3a3a42}i.s1{background:#ffd23f!important}i.s2{background:#25c05a!important}i.s3{background:#b04dff!important}#tower li.cut{box-shadow:inset 0 2px 0 #ff3b2a}#tower li.risk:not(.me) .n:first-child{color:#ff8a7d}.sec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.sec i{width:auto;height:8px}#flag.red{background:#e10600}
 #tower li:nth-child(odd){background:#1b1b20}#tower li.me{background:var(--red);color:#fff;font-weight:700}#tower li.out{opacity:.45}#tower li{cursor:pointer}#tower li.pin{box-shadow:inset 0 0 0 2px #fff}
 #tower li>span:nth-child(3){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tower .n{text-align:right;font-weight:600}#tower .ty{width:20px;height:20px;border-width:3px;font-size:14.5px}
@@ -254,10 +254,11 @@ button:disabled{opacity:.45;cursor:default}
 @media(max-width:640px){#race{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "map" "side" "radio" "tower";padding:8px;gap:8px}#side{grid-template-columns:minmax(0,1fr)}#top{position:sticky;top:0;z-index:5;padding:6px 10px;gap:6px 10px}#lap{font-size:24px}#flag{font-size:14.5px;padding:3px 8px}#flag.gr{display:none}#top .snd{margin-left:auto}#spd{gap:3px}#spd button{min-width:42px;padding:2px 6px}#radio{max-height:190px}#spd{margin-left:0;flex:1 0 100%}#spd{justify-content:space-between}}
 </style>
 <main id="race" hidden>
-  <div id="top"><span id="lap" class="n"></span><span id="flag">綠旗</span><span id="wx"></span><span class="snd"><button class="ic" data-snd="m"></button><button class="ic" data-snd="s"></button></span><div id="spd"><button class="ic" data-s="0" id="bPause" aria-label="暫停" title="暫停"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><button class="ic" data-s="1" aria-label="1 倍速" title="1 倍速"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.500v13l10-6.500z"/></svg></button><button class="ic" data-s="2" aria-label="2 倍速" title="2 倍速"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4 5.500v13l9-6.500z"/><path d="M13 5.500v13l9-6.500z"/></svg></button><button class="ic" data-s="4" aria-label="4 倍速" title="4 倍速"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M1 5.500v13l7.5-6.500z"/><path d="M8.5 5.500v13l7.5-6.500z"/><path d="M16 5.500v13l7.5-6.500z"/></svg></button><button class="ic" id="bSkip" aria-label="跳到結果" title="跳到結果"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 5.500v13l8-6.500z"/><path d="M11 5.500v13l8-6.500z"/><rect x="19" y="5.500" width="2.500" height="13" rx=".8"/></svg></button></div></div>
+  <div id="top"><span id="lap" class="n"></span><span id="flag">綠旗</span><span id="wx"></span><span class="snd"><button class="ic" data-snd="m"></button><button class="ic" data-snd="s"></button></span><button id="bCin" aria-pressed="false">隱藏面板</button><div id="spd"><button class="ic" data-s="0" id="bPause" aria-label="暫停" title="暫停"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><button class="ic" data-s="1" aria-label="1 倍速" title="1 倍速"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.500v13l10-6.500z"/></svg></button><button class="ic" data-s="2" aria-label="2 倍速" title="2 倍速"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4 5.500v13l9-6.500z"/><path d="M13 5.500v13l9-6.500z"/></svg></button><button class="ic" data-s="4" aria-label="4 倍速" title="4 倍速"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M1 5.500v13l7.5-6.500z"/><path d="M8.5 5.500v13l7.5-6.500z"/><path d="M16 5.500v13l7.5-6.500z"/></svg></button><button class="ic" id="bSkip" aria-label="跳到結果" title="跳到結果"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 5.500v13l8-6.500z"/><path d="M11 5.500v13l8-6.500z"/><rect x="19" y="5.500" width="2.500" height="13" rx=".8"/></svg></button></div></div>
   <div id="map"><canvas role="img" aria-label="賽道即時位置圖"></canvas><div id="cam"></div><div id="lights" hidden><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div id="trp" hidden aria-hidden="true"></div>
   <div id="mV"><button data-w="t" aria-pressed="true">排名</button><button data-w="r">無線電</button><button data-pg></button><button data-nm>📍 我的車</button></div><div id="carT"></div>
-  <div id="tower"><div id="tt"></div><div id="tabs"></div><ol></ol></div>
+  <div id="tower"><div id="tabs"></div><ol></ol></div>
   <div id="side"></div>
   <div id="radio" aria-live="polite"></div>
 </main>
@@ -331,7 +332,7 @@ button:disabled{opacity:.45;cursor:default}
 .dk main#race{display:grid!important;padding:10px;max-width:1560px;grid-template:auto auto minmax(0,1fr)/276px minmax(0,1fr) 306px;grid-template-areas:"top top top" "tower map side" "tower radio side"}.dk #race[hidden]{display:none!important}
 .dk #top{padding:5px 14px;flex-wrap:nowrap}.dk #lap{white-space:nowrap}
 .dk #map canvas{width:min(100%,calc((var(--h) - 290px)*1.574));margin:auto}
-.dk #tower{align-self:stretch;display:flex;flex-direction:column;min-height:0}.dk #tt{padding:2px 6px 4px;font-size:14.5px}.dk #tabs button{min-height:36px}.dk #tabs{margin-bottom:4px}.dk #tower ol{flex:1;min-height:0;display:grid;grid-template-rows:repeat(22,minmax(0,1fr))}.dk #tower li{height:auto;line-height:1}
+.dk #tower{align-self:stretch;display:flex;flex-direction:column;min-height:0}.dk #tabs button{min-height:36px}.dk #tabs{margin-bottom:4px}.dk #tower ol{flex:1;min-height:0;display:grid;grid-template-rows:repeat(22,minmax(0,1fr))}.dk #tower li{height:auto;line-height:1}
 .dk #radio{align-self:stretch;max-height:none;min-height:0;scrollbar-width:thin;scrollbar-color:#44444d #0000}.dk #radio p{padding:3px 0}
 .dk #side{grid-template-columns:minmax(0,1fr);align-content:stretch;grid-auto-rows:minmax(0,1fr)}.dk .car{padding:7px 12px 8px;gap:4px;align-content:space-between}.dk .car button{min-height:33px}.dk .car .hint{line-height:1.35;min-height:19px}.dk .pit button{padding:2px}
 /* 結算 */
@@ -530,7 +531,7 @@ html,body,body *{touch-action:pan-x pan-y}input[type=range]{touch-action:pan-y}h
 .mb #race[hidden]{display:none}.mb #top{position:static;flex-wrap:nowrap;padding:4px 10px;min-height:40px;white-space:nowrap;overflow:hidden}.mb #lap{font-size:21px}.mb #top .ic{min-height:36px}.mb #wx{overflow:hidden;text-overflow:ellipsis;font-size:14.5px}
 .mb #map canvas{width:min(100%,calc(22dvh*96/61));margin:auto}.mb #cam{display:none}.mb #lights{inset:0}.mb #lights i{width:36px}
 .mb #mV{grid-area:mv;display:grid;grid-template-columns:1fr 1.15fr 1.1fr 1.35fr;gap:4px}.mb #mV button{min-height:38px;padding:0 4px;font-size:14.5px;white-space:nowrap}
-.mb #tower{grid-area:mid;align-self:stretch;overflow-y:auto;padding:0 6px;overscroll-behavior:contain}.mb #tt,.mb #tabs{display:none}.mb #tower li{height:27px}
+.mb #tower{grid-area:mid;align-self:stretch;overflow-y:auto;padding:0 6px;overscroll-behavior:contain}.mb #tabs{display:none}.mb #tower li{height:27px}
 .mb #radio{grid-area:tick;max-height:none;padding:3px 10px;height:30px;overflow:hidden;align-self:stretch}.mb #radio p{font-size:14.5px;padding:0;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mb #race[data-v=r] #tower{display:none}.mb #race[data-v=r] #radio{grid-area:4/1/6/2;height:auto;overflow-y:auto;padding:8px 12px}.mb #race[data-v=r] #radio p{white-space:normal;line-height:1.45;padding:3px 0}
 .mb #carT{grid-area:cars;display:grid;grid-template-columns:1fr 1fr;gap:6px}#carT button{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 7px;align-items:center;min-height:50px;padding:5px 10px 7px;text-align:left;border-width:2px}#carT button[aria-pressed=true]{background:#2f2f37;color:#fff;border-color:#fff}#carT button b{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#carT .n{font-size:20px;font-weight:700}#carT i{grid-column:1/-1;height:4px;background:#3a3a42;border-radius:2px;overflow:hidden}#carT u{display:block;height:100%}#carT .warn{border-color:#ff5340;box-shadow:inset 0 0 0 1px #ff5340}#carT .ty{width:22px;height:22px;border-width:3px;font-size:14.5px}
@@ -618,7 +619,23 @@ html:not(.mb) .car .m{grid-template-columns:44px minmax(0,1fr) 88px}.car .m span
 
 /* Team Radio */
 .vq{font-weight:700;font-size:16px;line-height:1.4}.mb #pre>.bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.mb #pre>.bar>button:first-child{grid-column:1/-1}.mb #pre>.bar>button:not(:first-child){font-size:14.5px;padding:4px 6px;line-height:1.3;text-wrap:balance}
-#dlg.rad>div{border-top-color:var(--rc)}#dlg.rad h2{font-size:26px}.rw{display:flex;gap:3px;align-items:center;height:26px;margin-bottom:10px}.rw i{width:4px;background:var(--rc);border-radius:2px;height:30%;animation:rw .7s ease-in-out infinite alternate}.rw i:nth-child(3n){animation-duration:.45s}.rw i:nth-child(3n+1){animation-duration:.9s}.rw i:nth-child(4n){animation-delay:-.3s}@keyframes rw{to{height:100%}}@media(prefers-reduced-motion:reduce){.rw i{animation:none;height:60%}}.rq{display:block;font-size:21px;font-weight:700;line-height:1.45}.rh{display:block;margin-top:8px;color:#c4c4ce;font-size:15.5px}
+#dlg.rad>div{border-top-color:var(--rc)}#dlg.rad h2{font-size:26px}.rw{display:flex;gap:3px;align-items:center;height:26px;margin-bottom:10px}.rw i{width:4px;background:var(--rc);border-radius:2px;height:30%;animation:rw .7s ease-in-out infinite alternate}.rw i:nth-child(3n){animation-duration:.45s}.rw i:nth-child(3n+1){animation-duration:.9s}.rw i:nth-child(4n){animation-delay:-.3s}@keyframes rw{to{height:100%}}@media(prefers-reduced-motion:reduce){.rw i{animation:none;height:60%}}.rq{display:block;font-size:21px;font-weight:700;line-height:1.45}.tz{display:block;color:#b9b9c4;font-size:15px;font-weight:400;line-height:1.4}.nozh .tz{display:none!important}#radio .en{font-weight:600}#radio .tz{font-size:14px;margin-top:1px}#dlg.rad .tz{margin-top:3px;font-size:15.5px}.vq .tz{font-size:14px}
+/* ===== 比賽排版：電腦是轉播滿版，手機的無線電像字幕，放在賽道圖下緣 ===== */
+#race{position:relative}#trp{position:absolute;grid-area:radio;z-index:6;align-self:start;justify-self:stretch;padding:10px 14px 12px;background:linear-gradient(100deg,#0b0b0e 55%,color-mix(in srgb,var(--rc) 40%,#0b0b0e));border-left:6px solid var(--rc);border-radius:3px;box-shadow:0 8px 26px #000c;cursor:pointer;overflow:hidden;animation:trp .28s cubic-bezier(.2,.9,.3,1)}@keyframes trp{from{transform:translateX(26px);opacity:0}}#trp[hidden]{display:none}#trp:not([hidden])~#radio{padding-top:132px}
+#trp .no{position:absolute;right:6px;bottom:-16px;font:italic 900 92px/1 "Titillium Web",Arial,sans-serif;color:var(--rc);opacity:.26;letter-spacing:-5px}#trp .th{display:flex;align-items:center;gap:8px;position:relative}#trp .th .tg{width:22px;height:22px;border-radius:3px;flex:none}#trp .th b{font-size:17px;white-space:nowrap}#trp .th small{color:#b9b9c4;font-size:14px}#trp .th em{margin-left:auto;font:italic 700 12px/1 "Titillium Web",Arial,sans-serif;letter-spacing:.08em;color:#ff4a3d;white-space:nowrap}#trp .rw{height:16px;margin:0}#trp .rw i{width:3px}#trp .te{display:block;position:relative;margin-top:7px;font-size:21px;font-weight:700;line-height:1.3;text-wrap:balance}#trp .tz{position:relative;margin-top:3px}#bCin{display:none}
+.dk main#race{max-width:none;padding:0 10px 10px;gap:8px;grid-template:auto minmax(0,1fr) auto/262px minmax(0,1fr) 372px;grid-template-areas:none}
+.dk #map{grid-area:1/1/4/4;align-self:stretch;margin:0 -10px -10px;border-radius:0}.dk #map canvas{position:absolute;left:calc(50% - 55px);transform:translateX(-50%);top:54px;width:min(calc(100% - 700px),calc((var(--h) - 226px)*1.574));margin:0}.dk #lights{inset:0;z-index:5}
+.dk #top{grid-area:1/1/2/4;z-index:3;margin:0 -10px;padding:8px 20px 10px;border:0;border-radius:0;background:linear-gradient(#000c,#0000)}.dk #top #cam{background:none;padding:0;gap:3px;margin-left:auto}.dk #cam button{font-size:14.5px;padding:3px 10px;min-height:32px}.dk #spd{margin-left:6px}.dk #bCin{display:block;font-size:14.5px;padding:3px 12px;min-height:32px;white-space:nowrap}
+.dk #tower{grid-area:2/1/4/2;z-index:2;background:#0e0e12e0}.dk #trp{grid-area:2/3/3/4}.dk #radio,.dk #trp:not([hidden])~#radio{grid-area:2/3/3/4;z-index:2;align-self:end;max-height:min(196px,calc(100% - 136px));overflow:auto;padding:8px 14px;background:#0e0e12e0}
+.dk #side{grid-area:3/2/4/4;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:8px}.dk .car{grid-template-columns:repeat(12,minmax(0,1fr));gap:6px 10px;padding:7px 12px 9px;background:#0e0e12ee;align-content:start}.dk .car header{grid-column:1/6;align-items:center;gap:10px}.dk .car header b{flex:none;font-size:20px}.dk .car header .tr{font-size:16px!important}.dk .car .p{order:-1;font-size:25px}.dk .car .hint{grid-column:6/-1;grid-row:1;align-self:center;text-align:right;line-height:1.25;min-height:0;max-height:38px;overflow:hidden}.dk .car .m:nth-of-type(1),.dk .car .m,.dk .car .seg{grid-column:span 6}.dk .car .pit{grid-column:1/10;grid-template-columns:repeat(5,minmax(0,1fr)) 2.1fr}.dk .car .pit .box{grid-column:auto}.dk .pit .n{font-size:13.5px}.dk .car .pit button{gap:3px;padding:2px 1px}.dk .car .yl{grid-column:10/-1;font-size:14.5px;padding:2px;white-space:nowrap}.dk .car:has(.qp) .sec{grid-column:span 6;align-self:center}.dk .car:has(.qp) .seg{grid-column:1/6}.dk .car:has(.qp) .pit{grid-column:6/-1;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.dk .car:has(.qp) .pit .box{font-size:18px!important}
+.dk #race.cin #tower,.dk #race.cin #side,.dk #race.cin #radio{display:none}.dk #race.cin #map canvas{left:50%;width:min(calc(100% - 40px),calc((var(--h) - 76px)*1.574))}.dk #race.cin #trp{grid-area:3/3/4/4;align-self:end}
+.mb #race{grid-template:"top" auto "map" auto "tick" auto "mv" auto "mid" minmax(0,1fr) "cars" auto "side" auto "spd" auto/minmax(0,1fr)}.mb #map{border-radius:4px 4px 0 0}.mb #map canvas{width:min(100%,calc(19dvh*96/61))}
+.mb #race[data-v=t] #radio,.mb #race[data-v=t] #trp:not([hidden])~#radio{height:104px;margin-top:-6px;padding:6px 12px;border-top:1px solid #2c2c35;border-radius:0 0 4px 4px}.mb #race[data-v=t] #radio p{white-space:normal;line-height:20px;padding:0 0 4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}.mb #race[data-v=t] #radio p:nth-child(2),.mb #race[data-v=t] #radio p:nth-child(3){display:-webkit-box;opacity:.6}.mb #radio .tz{font-size:13.5px;line-height:18px}
+.mb #race[data-v=r] #radio,.mb #race[data-v=r] #trp:not([hidden])~#radio{grid-area:mid;padding:8px 12px}.mb #race[data-v=r] #map{border-radius:4px}.mb #trp{grid-area:tick;align-self:end;min-height:100%;padding:6px 12px 7px;margin:0;border-radius:0 0 4px 4px}.mb #race[data-v=r] #trp{grid-area:mid;min-height:0}.mb #trp .te{font-size:17px;margin-top:3px;line-height:1.28}.mb #trp .tz{font-size:13.5px;margin-top:2px}.mb #trp .no{font-size:72px;bottom:-10px}
+@media(max-height:760px){.mb #map canvas{width:min(100%,calc(17dvh*96/61))}.mb #race[data-v=t] #radio,.mb #race[data-v=t] #trp:not([hidden])~#radio{height:92px;margin-top:-4px}.mb #trp .te{font-size:16px}}@media(max-height:700px){.mb #map canvas{width:min(100%,calc(15dvh*96/61))}.mb #race[data-v=t] #radio,.mb #race[data-v=t] #trp:not([hidden])~#radio{height:74px}.mb #trp{padding:3px 12px 4px}.mb #trp .te{font-size:15px;margin-top:0;line-height:1.22}.mb #trp .tz{font-size:13px;line-height:1.25;margin-top:1px}.mb #trp .th .tg{width:18px;height:18px}.mb #trp .th b{font-size:15px}}@media(max-height:620px){.mb #race[data-v=t] #radio{display:none}}
+@media(prefers-reduced-motion:reduce){#trp{animation:none}}
+.rh{display:block;margin-top:8px;color:#c4c4ce;font-size:15.5px}
+.dk .car .pit .n{font-size:12px;letter-spacing:-.4px}.dk .car .pit .ty{width:19px;height:19px;font-size:13px}.dk .car .pit button{gap:1px}html:not(.dk):not(.mb) .car .seg button{padding-inline:2px}
 /* 戰報圖 */
 #rp{position:fixed;inset:0;background:#000d;z-index:21;display:grid;place-items:center;padding:14px}#rp[hidden],#rp [hidden]{display:none}#rp>div{display:grid;gap:10px;justify-items:center;max-width:100%}#rp img{display:block;max-width:100%;max-height:calc(100dvh - 150px);width:auto;height:auto}#rp p{margin:0;color:#c4c4ce;text-align:center}#rp>div>div{display:flex;gap:8px}#rp button{min-width:128px}
 /* 輪胎 */
@@ -1020,6 +1037,8 @@ function step(R,dt){
     if(c.hold>0&&!R.sc&&!R.vsc){c.hold-=dt;t=Math.max(t,152*K)}
     if(c.punc)t=Math.max(t,TRACK.base*1.6);
     const p0=c.p;c.p+=dt/t;
+    // 超車模式（2026 規則）：每圈在最後一彎的偵測點量一次，跟前車差 1 秒內才拿到，用到下一圈；起跑、安全車、紅旗後與濕地不開放
+    if(R.sc){R.omx=R.lead+1;c.om=0}else if(Math.floor(c.p+.04)>Math.floor(p0+.04))c.om=c.p>.9&&!(R.wet>.2)&&!(R.rsLap&&c.p<R.rsLap+.9)&&!(R.omx&&c.p<R.omx+.9)&&prev&&prev.pitT<=0&&(prev.p-c.p)*TRACK.base<1?1:0;
     // 超車區
     if(!R.sc&&!R.vsc&&!(R.goLine&&c.p<R.goLine)&&prev&&prev.pitT<=0&&!prev.punc&&!c.punc&&c.p<TRACK.laps)for(const z of TRACK.zones){
       const f0=p0-Math.floor(p0),f1=f0+(c.p-p0);
@@ -1029,7 +1048,7 @@ function step(R,dt){
         if(mateYield&&gap<3){pass(R,c,prev);prev.yield=false;prev.p-=.6/TRACK.base;ev(R,'yielded',{c:prev.i,by:c.i});break}
         if(gap<.95){
           const D=DRIVERS[c.i],E=DRIVERS[prev.i];
-          let pr=-.05+(prev.lapT-lapDelta(R,c))*.24+(D.df-E.df)*.006+(c.ers==='att'&&c.bat>5?.1:0)-(prev.ers==='att'&&prev.bat>5?.09:0)+(prev.ers==='chg'?.12:0)+(c.p<1||R.rsLap&&c.p<R.rsLap+1?.16:0);
+          let pr=-.05+(prev.lapT-lapDelta(R,c))*.24+(D.df-E.df)*.006+(c.ers==='att'&&c.bat>5?.1:0)+(c.om?.026:-.052)-(prev.ers==='att'&&prev.bat>5?.09:0)+(prev.ers==='chg'?.12:0)+(c.p<1||R.rsLap&&c.p<R.rsLap+1?.16:0);
           if(DRIVERS[prev.i].team===D.team)pr+=.03;
           if(rnd()<clamp(pr*(1+R.wet*.4),.015,.8)*TRACK.ot)pass(R,c,prev);
           else{if(rnd()<.35)c.p-=.25/TRACK.base;if(rnd()<.0006*stK(prev))note(R,prev,'mv',c);else if(rnd()<.0004*stK(c)&&note(R,c,'hit',prev))prev.hold=Math.max(prev.hold||0,1.5)}
@@ -3294,6 +3313,169 @@ function raFix(R,c,o){ // o：save 降低節奏、pit 進站檢查、push 不管
   if(o==='save'){c.mode='save';c.softTo=c.lap+5;if(k==='fatal'&&rnd()<.62){c.relLap=0;c.cwOk=1}if(k==='minor'){c.yr-=c.cwS||0;c.cwS=0;c.cwOk=1}}}
 // 想進站的車手說得準不準：越穩定、越有經驗越準
 const raErr=d=>clamp(.42-(d.st-75)*.012-Math.max(0,(d.age||25)-24)*.008,.08,.6);
+// ===== Team Radio 英文台詞：順序和 radio.js 的 VK 一樣。英文句子不放人名，{p} 是名次 =====
+const VOEN=Object.fromEntries(`太子|He pushed me off! I don't care, go and tell race control!|The steering feels weird. Can you see it on your side?|Box now! I think we can box now!|Three more laps, please. I still have pace!|I'm way faster than him and he keeps blocking me.|Huh? Why is it me who has to... okay, fine.|Yes! Thank you!|I really did think so, though... okay.|Done, done! P{p}!|Oh no, he got me. Give me a moment.|What happened? Why so long?|The rears are sliding. It's like ice skating.|We won! Mamma, did you see that?|Podium! So we can have pizza tonight, right?|Rain! Now the fun starts.
+皇帝|He left me no space. Please send that footage to race control.|Check the brake temperatures. The pedal is getting long.|Given the degradation, I believe this is our window.|The data should support a few more laps. Please run it again.|My pace is clearly stronger. Please consider letting me through.|Understood. But write it down. We discuss it after the race.|Copy. That is the correct decision.|Okay. I reserve my opinion.|Nice and clean. That's P{p}.|He's through. I'll keep the pressure on.|We need to review that pit stop procedure.|Rears are overheating. Three tenths a lap.|Brilliant! Executed exactly to plan!|Podium. Very professional work, everyone.|For information, there's water at turn three.
+摩納哥王子|He just came across. I had nowhere to go.|Something is wrong with the car... please, not again today.|I would like to box now. Is that okay?|The tyres feel okay. Let me try.|I am faster, but it's your call.|Okay... I understand.|Thank you. I won't waste it.|Okay. No problem.|Done. P{p}. Keep going.|My mistake. I braked too late.|It's okay. I will get it back.|Tyres are gone. I pushed too much. That's on me.|We did it! We really did it! Thank you, everybody!|Podium! But I could have done better.|It's wet. I'll be careful. No more mistakes.
+老漢|Man, that was so dangerous. Are they watching this?|The car doesn't feel right. Like something fell off.|These are nearly done. Should we be boxing?|Don't box me yet. I've still got pace.|I've got so much pace. I don't want to sit in his dirty air.|Really? ...Alright. For the team.|Thanks for trusting me.|Are you sure? I don't get this strategy.|Beautiful. P{p}. Let's keep moving forward.|He's too quick on the straight. I can't hold him.|It's all good. Stay calm, everyone.|This set won't last much longer. I mean it.|Thank you, every one of you. Never give up!|So good to be back on that podium. Thank you, guys.|Here comes the rain. Let me feel it out.
+潘子|What is he doing? That's allowed now?|This car turns like a boat. There's no front at all.|Box. Now. Or it's too late.|No, I'm not boxing. These tyres are fine.|Get him out of the way. I'm wasting time here.|No. ...I've told you why.|Good. Finally.|Yeah, whatever. Do what you want.|Done. Next one.|Let him have it. I'll take it back later.|What was that? Are we having afternoon tea?|Front tyres are dead. I already told you.|Easy and comfortable. Well done, everyone.|It's alright. But this car didn't deserve the win today.|Finally, rain. Now it gets fun.
+哈甲|Is he serious?! ...Wait, was my radio on?|The brakes have gone soft. I'd rather not say how I feel.|Box me. Please. Think about it.|No. Boxing now makes no sense.|He's so slow. I'm losing my mind here.|Are you serious? ...Copy.|Thank you. Finally somebody listens.|Fine. I'll go shout at the steering wheel.|Done. P{p}. That's how it should have been.|That was terrible from me. I drove it like a beginner.|Were you guys asleep? ...Sorry. I take it back.|Tyres are awful. So am I.|I... wait, I need a moment. This is insane!|Podium! I thought I'd be calmer than this.|Rain. Okay. I won't embarrass myself this time.
+牛奶仔|Uh, that was a bit much, no? Or is it just me?|There's a funny noise. I don't think I broke it.|I'm not sure, but boxing now sounds... good?|Can we go a bit longer? I want to try something.|I'm quicker, but I don't want to be the bad guy. You tell him.|Okay... fair enough. His turn next time.|Oh, you actually listened to me? Nice!|Okay, you're smarter than me.|Done! P{p}! Even I'm surprised.|Ha, passed again. Classic me.|I could've had a whole glass of milk during that stop.|These tyres are more fragile than my confidence.|We won! I don't know what to say, but I'm going to cry!|Podium. Not bad, not bad. Didn't mess it up today.|Okay, rain. Deep breath. Don't do anything silly.
+陳皮|He didn't leave a car's width.|Vibration on the wheel.|We can box.|Tyres are okay.|I'm faster.|Okay.|Thanks.|Understood.|P{p}.|He's through.|Bit long.|Tyres are about done.|Nice. Thanks, everyone.|Decent. We'll improve next time.|It's raining.
+超商|Mate... you all saw that, right?|The engine sounds off. Have a look for me.|Box me. What am I waiting for out here?|I'm still good. Don't rush me in.|He's just sitting there. Tell him to speed up or move over.|Again? It's always me who pays for it.|Good. Now we're working together.|Alright. You're the bosses.|P{p}. That spot's mine now.|Alright, he's brave. I'll remember that.|Too slow, guys.|Rears are gone. Snapping on every exit.|We won! Who said I couldn't?|Podium! Open twenty-four hours, baby!|It's raining. Get the tyres ready.
+林北|He hit me! Somebody get the stewards some glasses!|Something's wrong with this car. It's groaning.|Hurry up! Box! I've been waiting forever!|Don't call me in! I've got plenty left!|Come on, do me a favour. I'm faster than him!|What?! Me, move over? ...Fine. You owe me one.|That's what I'm talking about!|Yeah, yeah, you guys are the best.|Got him! P{p}! Let's go!|Unbelievable. He got past me.|Are you changing tyres or brewing tea?|Tyres are nearly gone! I'm ice skating out here!|We won! Dinner's on me, everybody come!|I'm going up on that podium! Grandma, are you watching?|It's raining! Somebody get the laundry in!
+瓦斯|He closed the door completely. That can't be right.|The power isn't clean. Can you see it?|We can box this lap. There's a gap ahead.|Give me a bit more time. The rhythm is good.|I have the pace here. Can we swap?|Okay. But I hope somebody remembers this.|Very good. Exactly like that.|Shame. Okay then.|Beautiful! P{p}! Keep pushing!|He's through. I'll stay with him.|Ah, that's time thrown away.|The tyres are starting to give up.|I can't believe it! We did it again!|Podium! Everybody was perfect today!|It's raining. This is our chance.
+可樂瓶|Amigo! He nearly sent me back home!|There's a strange smell. And I'm not cooking.|Box! I have a feeling about this one!|Two more laps, please. I'll buy you a burger.|Let me past. I'll wave very politely.|Okay, but you owe me a barbecue.|Ha! Told you! I could do strategy for a living!|Oh... okay. My crystal ball needs a service.|Vamos! P{p}! Are they watching back home?|He's so fast. What did he have for breakfast?|Were you picking a nice colour for the tyres?|The tyres say they want to go home.|We won! Nobody sleeps in my country tonight!|Podium! Mum, I've been eating well!|It's raining. Who brought an umbrella?
+松鼠|He didn't check his mirrors at all. That's a penalty.|The battery isn't charging, I think. Please confirm.|I think we can box. Clean air ahead.|No. I can make the one-stop work. Trust me.|I'm faster than my teammate. I need the space.|I don't agree. But I'll do it.|Thank you. That's the right thing to do.|Fine. We talk after the race.|P{p}. Elbows out for that one.|He's through. I'm not letting him go.|Too long. That hurts our whole race.|Tyres are on the limit. I can stretch them a little.|We won! They didn't believe in us, but we did!|Podium. We fought for every centimetre!|Here's the rain. The messier, the better.
+熊男|Oh my god, is he serious? He scared me!|Uh, the brake pedal's really soft. Is that normal?|Can we box? I think we can. Please!|I'm still good! Honestly! A few more laps!|I'm so much quicker. Can I have a go?|Oh... yeah, no problem. Team first.|Amazing! Thanks, boss!|Okay, no worries. I'll focus on driving.|Wow! P{p}! That was so cool!|Damn, he's through. Sorry, everyone.|Oh no, what happened?|Oh my god, the tyres are gone. I'm wrestling this thing.|No way! We won! Are you kidding me?|Podium! Can I scream? I'm already screaming!|So slippery, so slippery, so slippery!
+豪肯伯|He forgot there was somebody next to him.|Some vibration from the rear. No rush, but have a look.|If there's no other plan, let's box.|There are laps left in these. No need to waste them.|I'm faster, but you decide.|Okay. Nothing to argue about.|Good. Makes sense.|Fine. I can wait. I'm used to it.|P{p}. Thanks for having me.|He's young. Let him go first.|My beard grew during that stop.|The tyres have retired. Before me.|All those years. Finally, my turn.|Podium. See? Patience works.|It's raining. Time for some experience.
+嘎比|No penalty? Great, I'll drive like that too, then.|The wheel pulls to the right. Is that a new feature?|Box now. The numbers are written on the wall.|Not yet. I've looked after these very well.|He's out for a stroll. May I pass?|Okay, I'll move. Please put it on his bill.|Thank you. How nice to hear some logic.|Of course. You are always right.|P{p}. Thank you. Excuse me, coming through.|He's through. Wish him a pleasant journey.|Lovely. I had time to take a photo.|The tyres are just a memory now.|We won! And I'm not being sarcastic this time!|Podium! Great job, everyone. I mean it!|Rain. Perfect. This was too easy anyway.
+阿邦|Bit tight from him, but I'm fine.|The pedal feels odd. Could you have a look for me?|I think now's a good time to box. There's space behind.|Tyres are still good. Let me be a moving roadblock.|I'm a little quicker, if it's not too much trouble.|No problem. Tell him good luck from me.|Nice. Thanks, guys.|Okay, all good. Whatever you think.|P{p}. Sorry, just squeezing past.|He's through. It's fine. We'll get another chance.|No worries. Deep breath. We go again.|These tyres belong in a museum.|Oh my god, we won! I'm dyeing my hair again!|Podium! You're all amazing!|It's raining. Everyone be careful.
+卡肉|Guys, he can't do that. Please tell race control.|I think there's floor damage. Compare the data for me.|Listen to me. Box now and we come out in clear air.|Don't box. Let them stop first, we go long.|I'm faster. Let me by. If I can't catch him, I give it back.|Okay, but let's be clear. We swap back later.|Very good. That's what I was saying.|Okay, but remember that I mentioned it.|Okay, P{p}. All according to plan.|He's through. Don't worry. His tyres won't last.|Then we have to change the plan.|Tyres are almost finished. Get plan B ready.|Amazing, guys! That's how you do it! Nice and smooth!|Podium! Full marks for strategy today!|It's raining. Don't panic. Watch what the others do.
+頭哥|In my day, we called that bad manners.|This engine... no. I won't say it.|Box now, or don't bother.|Look at the tyres on the car ahead. Worse than mine. I stay.|Is he sightseeing? Tell him to check his mirrors.|Okay, I'll move. I will remember it.|Of course. I told you so.|Magnificent strategy. Truly magnificent.|P{p}. Tell him to brake earlier next time.|He's through. Let him enjoy it for five minutes.|Very good. I needed the rest anyway.|These tyres are as old as me. But I last longer.|Did everybody under thirty take notes?|Podium! And no, I'm not retiring. Thank you.|It's raining. School is open.
+少爺|What is he doing? That was silly.|The car's weird. Fix it.|I want to box.|No. I don't want to box.|Tell him to move.|Whatever.|Yeah, okay.|Oh.|P{p}.|He got me. Nothing I can do with this car.|That was really slow.|Tyres are terrible. Hard to drive.|We won. ...Okay, yeah, this feels really good!|Podium. Pretty good.|It's raining. I can do this.
+國防部長|He just dived in! If I don't move, we crash!|The rear is very unstable. Please check it.|Box now. I can build the gap.|I can manage these tyres. Trust me.|I have the pace. Please let me try.|Okay. For the team, no problem.|Great. Thank you, guys.|Okay. I keep defending.|Vamos! P{p}!|He's through. I held him to the very end.|It's fine. I'll win it back with defence.|The tyres are suffering, but I'll take care of them.|We won! For my family and my country!|Podium! How was that for defending?|It's raining. Take it slow. No mistakes.
+單車哥|I guess he didn't see me. Or didn't want to.|There's a noise. Could be the engine. Could be my knee.|Let's box.|A bit longer.|I'm faster. Just so you know.|Okay. I have a lot of experience with this.|Good. Thanks.|Okay.|P{p}. Not bad.|He's through. Hope he enjoys it.|Enough time for a lap on my bike.|No tyres left.|Nice. Coffee tonight.|Podium. I still remember the way up.|It's raining. Feels like home.`.split('\n').map(l=>{const a=l.split('|');return[a[0],Object.fromEntries(VK.map((k,i)=>[k,a[i+1]||'']))]}));
+const VGEN2=`He gave me no room. Please check the replay.|The car doesn't feel right. Please check the data.|I think we can box now.|Tyres are okay. I can do a few more laps.|I have better pace. Can you let me by?|Copy. I'll let him by.|Thank you.|Understood. Stick to the plan.|I'm through. P{p}.|He's past me.|That stop was a bit long.|Tyres are nearly done.|We won! Thank you, everybody!|Podium! I've dreamed about this!|It's starting to rain.
+Is he crazy? Give him a penalty!|There's something wrong with this car! Look at it!|Box! Now!|I'm not boxing!|He's in my way. Move him!|You're joking, right? ...Fine.|That's more like it!|Unbelievable.|Got him! P{p}!|Damn it! He got me!|That was way too slow!|The tyres are completely gone!|We won! Did you see that?|Podium! I told you I could do it!|Rain! Bring it on!
+Excuse me, I think he touched me just then.|Sorry, the car feels strange. Did I do something?|May I box now, please?|I think I can manage a little longer.|I might be a bit quicker, but it's fine.|Okay, no problem.|Thank you, guys!|Okay, sorry to bother you.|P{p}. Thank you, everyone.|Sorry, he got past me.|That's okay.|Sorry, I've used up the tyres.|Did I really win? Thank you so much!|Podium! It feels like a dream!|It's raining. I'll be careful.
+Is he still taking his driving test?|The car is singing. Out of tune.|Pit time. I smell an opportunity.|One moment. I've grown attached to these tyres.|Traffic ahead. Any alternative routes?|Okay. My good deed for the day.|Smart. Just like me.|Okay. You're the boss, I'm the driver.|Excuse me, excuse me. P{p}!|He must be late for something.|I nearly fell asleep.|We could use these tyres as erasers.|We won! Somebody pinch me!|Podium! Save some champagne for me!|It's raining. Free car wash.`.split('\n').map(l=>{const a=l.split('|');return Object.fromEntries(VK.map((k,i)=>[k,a[i]||'']))});
+VGEN.forEach((g,i)=>g.en=VGEN2[i]);for(const n in VOICE)VOICE[n].en=VOEN[n];
+const voEn=(d,k,x={})=>(voOf(d).en?.[k]||'').replace(/\{(\w)\}/g,(m,c)=>x[c]??'');
+// ===== 致敬句：只在情況對的時候跳出來，同一季不重複。名字|情況|英文|中文 =====
+const MEME=`潘子|traf|Should have packed a pillow for this.|開這麼慢，早知道我帶枕頭來。
+潘子|lead|Remember to drink some water on the pit wall, guys.|你們在牆邊也要記得喝水喔。
+潘子|lost|Can anyone explain what this car is doing? Because I can't.|這車到底在幹嘛？誰來解釋一下，我解釋不了。
+哈甲|long|I'm only asking. No need to be sarcastic.|我只是問一下，不用酸我吧？
+哈甲|pen|Okay, okay. Please don't shout.|好啦好啦，不要用吼的。
+哈甲|traf|He opens the door for everyone else. For me, a brick wall.|別人過去他開大門，我過去他就築牆。
+摩納哥王子|rain|My seat is a swimming pool.|我的座位變成游泳池了。
+摩納哥王子|crash|My fault. My fault. All my fault.|怪我，怪我，都怪我。
+摩納哥王子|over|That button is like a speed boost in a kart game.|這顆按下去，好像在玩卡丁車電玩。
+老漢|purp|These tyres are finished, man.|我的輪胎已經沒了。
+老漢|mate|Take your time deciding. Put the kettle on while you're at it.|慢慢討論，要不要順便泡個茶？
+老漢|traf|So you think I can't catch him. Is that it?|所以你們覺得，我追不上就對了？
+牛奶仔|calm|I think I just hit a bird. With my head.|我剛剛好像用頭頂到一隻鳥。
+牛奶仔|win|Thanks, Bill. Thanks, Jay. Thanks, other Bill.|謝謝小比，謝謝小傑，謝謝另一個小比。
+牛奶仔|lost|First of all, that was my fault. Second... no, that's all.|先說，是我的錯。再說……沒有，就這樣。
+陳皮|mate|I don't care who's behind. I want the car in front. Yes, that one.|後面是誰不重要。我要贏前面那台。對，就是隊友。
+陳皮|lost|Let's have some quiet time, please.|接下來，讓我安靜一下。
+陳皮|pen|Noted.|記下了。
+太子|long|To the end on these? That's... brave.|這套跑到底？……你們好勇敢。
+太子|win|Driver of the day? Me? That's weird.|今天最佳車手是我？好奇怪喔。
+太子|lost|Okay, I'll stop moaning and drive. ...But he did push me!|好，我專心開車，不抱怨。……可是他真的擠我！
+皇帝|calm|It's raining! ...Correction. That's sweat.|下雨了！……更正，是我的汗。
+皇帝|pres|My mirrors are completely full. Of one car.|我的後照鏡塞滿了。只有一台車。
+皇帝|pen|I have three pages of evidence. Paper or email?|我準備了三頁說明，賽會要紙本還是電子檔？
+超商|early|Way too much coffee before the race. I am very awake.|賽前咖啡喝太多，我現在超級清醒。
+超商|lost|What just happened? Honestly, no idea.|剛剛發生什麼事？我真的不知道。
+超商|pres|Open twenty-four hours. Please queue behind.|二十四小時營業，想過去請先排隊。
+林北|top|Maybe I'm dreaming, but the podium is right there!|可能是林北在作夢，但頒獎台就在前面啊！
+林北|pres|You can ask nicely. Still no.|拜託也沒用，林北照樣不讓！
+林北|over|After you, sir... just kidding!|您先請……騙你的啦！
+瓦斯|lost|Did somebody leave a parachute on my car?|我的直線速度，是不是有人忘了收降落傘？
+瓦斯|calm|I'm giving everything. So where did that second go?|我已經盡全力了，那一秒到底去哪了？
+瓦斯|jam|Congratulations. You found me the worst traffic on the circuit.|恭喜，你們幫我找到全場最塞的位置。
+可樂瓶|trafb|Just reporting: somebody up there is running a roadblock!|報告！前面有人在設路障！
+可樂瓶|pres|I can't shake him off. No problem, we're friends now.|甩不掉他。沒關係，我們變成朋友了。
+可樂瓶|calm|The whole country is watching. Please, car, not now.|全國都在看，車子拜託不要現在壞掉。
+松鼠|end|Pit stop? No. This set goes to the flag.|進站？不用，這套跑到終點。
+松鼠|mate|My teammate and I are fine. Where is he, exactly?|我和隊友很好。請問他現在在哪裡？
+松鼠|top|Nobody expected us here? Good. Keep it that way.|沒人看好我們？很好，繼續不要看好。
+熊男|over|That was a bit scary... but I made it!|剛剛有點恐怖……但是我過了！
+熊男|early|I haven't even had lunch yet!|我連午餐都還沒吃！
+熊男|pen|Sorry! Sorry. Sorry.|對不起！對不起。對不起。
+豪肯伯|crash|I'm upside down. Moo.|我倒掛在這裡。哞。
+豪肯伯|win|I waited so long for this, my beard went grey.|等這一天，等到鬍子都白了。
+豪肯伯|traf|No rush. I've waited longer for less.|不急，我等過更久的。
+嘎比|nfa|No penalty? Fine. I'll remember the rules have changed.|沒罰？好喔，原來規則改了，我記住了。
+嘎比|calm|This oil temperature could fry an egg.|這油溫，可以煎蛋了。
+嘎比|mwin|Mate, it's me! I'm happier than you are!|是我啦！我比你還高興！
+卡肉|win|Very smooth. Very, very smooth.|順順的，非常順。
+卡肉|vend|See? We didn't need that. Honestly.|你看，我就說不用減速吧。
+卡肉|long|Can we go to plan seven now?|現在可以換第七種方案了嗎？
+阿邦|lost|Why does everyone race me so hard?|大家跟我比賽，怎麼都特別認真？
+阿邦|long|Pit stop? Ask me again on the last lap.|換胎？最後一圈再問我。
+阿邦|slow|My cats are quicker than that.|我家的貓動作都比較快。
+頭哥|lost|It's a feeder series engine! Feeder series!|這是次級賽事的引擎！次級賽事！
+頭哥|rest|Are we racing, or playing table tennis?|現在是在賽車，還是在打桌球？
+頭哥|calm|One more message and I unplug the radio.|再講，我就把無線電拔掉。
+少爺|tail|I'm finishing this for the mechanics. That's all.|我是為了機工們，才把車開完的。
+少爺|calm|How many laps left? ...Oh.|還剩幾圈？……喔。
+少爺|rain|Rain? Good. Something to do.|下雨？好，終於有事做了。
+單車哥|win|To those concerned: you know who you are. Kind regards.|致某些人：你們知道我在說誰。祝好。
+單車哥|slow|Is the wheel off yet? ...I can wait.|那顆輪胎，拔下來了嗎？……我可以等。
+單車哥|calm|I'm good. Coffee's good. Car's okay.|我很好。咖啡也很好。車子還好。
+國防部長|calm|If they ever switch to go-karts, call me.|如果改比卡丁車，記得叫我。
+國防部長|pres|Hold him for ten laps? I'll give you twenty.|守十圈？我幫你守二十圈。
+國防部長|win|If this is a dream, nobody wake me up.|如果是夢，誰都不准叫醒我。`.split('\n').map(l=>l.split('|'));
+// 第二批：個性句，一樣照場上情況出現，一季一次
+const MEMEN=MEME.length;MEME.push(...`潘子|pres|He can look at my rear wing all day.|他想看我的尾翼，就看一整天吧。
+潘子|over|Was he asleep? Anyway, next.|他睡著了嗎？算了，下一個。
+潘子|calm|This is boring. Can I do a fastest lap?|好無聊喔，我可以跑最快圈嗎？
+哈甲|over|Yes! ...I mean, copy. Calm. I'm calm.|好耶！……我是說，收到。冷靜，我很冷靜。
+哈甲|calm|I'm not angry. This is my normal voice.|我沒有生氣，我平常就這樣講話。
+哈甲|lost|Don't say anything. I know.|什麼都不要說，我知道。
+摩納哥王子|traf|I'm so close, I can read his tyre labels.|我近到可以看清楚他輪胎上的字了。
+摩納哥王子|long|Question. Is there a plan?|請問一下，我們有計畫嗎？
+摩納哥王子|calm|It's going well. ...Why did I say that?|今天很順利。……我幹嘛講出來？
+老漢|lead|Still got it, man. Still got it.|寶刀未老啊，寶刀未老。
+老漢|over|That's how we used to do it.|以前我們都是這樣超車的。
+老漢|calm|Everybody breathe. We're good.|大家深呼吸，我們沒事。
+牛奶仔|lead|Wait, I'm leading? Don't make me nervous.|等等，我領先嗎？不要害我緊張。
+牛奶仔|pres|He's right behind me. I can feel him judging me.|他就在我後面，我感覺他在打分數。
+牛奶仔|calm|Is it lunchtime yet? Asking for a friend.|可以吃飯了嗎？幫朋友問的。
+陳皮|lead|Quiet out here. I like it.|前面很安靜，我喜歡。
+陳皮|over|Done.|過了。
+陳皮|calm|Nothing to report.|沒事要報告。
+太子|over|Did you see that? Please say you recorded it!|你們有看到嗎？拜託說你們有錄下來！
+太子|calm|Can I ask something? ...Never mind, I forgot.|我可以問一個問題嗎？……算了，我忘了。
+太子|pres|He's so close! Is that even allowed?|他靠好近！這樣可以嗎？
+皇帝|traf|I have reviewed his lines. They are suboptimal.|我研究過他的走線了，不夠理想。
+皇帝|calm|Weather update from me: cloudy, with a chance of points.|由我播報天氣：多雲，有機會拿分。
+皇帝|lead|Textbook so far. Please save the data.|目前教科書等級，請把數據存下來。
+超商|over|That one's on special offer today.|今天這個位置有特價。
+超商|calm|Night shift's going well.|大夜班，目前一切順利。
+超商|traf|Is this a queue or a race?|這是排隊還是比賽？
+林北|calm|Too quiet. Somebody tell a joke.|太安靜了，誰來講個笑話。
+林北|traf|Hello? The green light was ages ago!|哈囉？綠燈亮很久了啦！
+林北|lost|That doesn't count. I was being polite.|這次不算，林北是有禮貌。
+瓦斯|pres|He's getting closer. Any good news?|他越來越近了，有沒有好消息？
+瓦斯|over|Oh, that was tasty!|喔，這一下太美味了！
+瓦斯|calm|Nice view from here. Nobody in it.|這邊風景不錯，一台車都沒有。
+可樂瓶|over|Excuse me! Hot food coming through!|借過！熱湯來了！
+可樂瓶|early|My mum says drive safely. So, full attack.|我媽說要小心開車，所以，全力進攻。
+可樂瓶|lost|Okay, that one goes in the blooper reel.|好，這段放進搞笑集錦。
+松鼠|pres|He can try. I have all day.|他可以試試看，我有一整天的時間。
+松鼠|traf|I'm patient. I'm patient. ...I'm not patient.|我有耐心，我有耐心。……我沒有耐心。
+松鼠|over|He left the door open. I went in.|他門沒關，我就進去了。
+熊男|calm|Is it okay to enjoy this? I'm really enjoying this.|可以享受比賽嗎？我現在超享受的。
+熊男|pres|He's huge in my mirrors! Huge!|他在後照鏡裡好大一台！超大！
+熊男|lost|That's fine. I learned something. I think.|沒關係，我有學到東西。應該吧。
+豪肯伯|calm|Good car. Good weather. Something must be wrong.|車很好，天氣很好，一定有什麼不對。
+豪肯伯|over|Experience one, youth nil.|經驗一分，青春零分。
+豪肯伯|pres|He's keen. I used to be like that.|他好積極，我以前也這樣。
+嘎比|over|I signalled. He just didn't see it.|我有打方向燈喔，是他沒看到。
+嘎比|traf|Lovely gearbox he has. I've been studying it for laps.|他的變速箱真漂亮，我已經看了好幾圈。
+嘎比|slow|Take your time. It's only a race.|慢慢來，只是比賽而已。
+卡肉|traf|Tell me his tyre age. I'll tell you when he cracks.|告訴我他的胎齡，我告訴你他什麼時候會撐不住。
+卡肉|calm|I've done the maths. Do you want the maths?|我算好了，你們要聽嗎？
+卡肉|pres|Let him push. He'll pay for it later.|讓他衝，等一下他就會付出代價。
+阿邦|over|Sorry! ...Not that sorry.|不好意思！……其實也還好。
+阿邦|calm|Just checking in. Everyone okay back there?|報個平安，你們那邊都還好嗎？
+阿邦|pres|There's a long queue behind me. Should I hand out tickets?|我後面排好長，要不要發號碼牌？
+頭哥|over|He'll understand when he's older.|等他長大就懂了。
+頭哥|traf|He drives like it's his first day.|他開得像第一天上班。
+頭哥|pres|Let him come. I have been waiting for company.|讓他來，我正好缺人聊天。
+少爺|over|Yeah. Easy.|嗯，簡單。
+少爺|traf|Why is he so slow?|他為什麼這麼慢？
+少爺|pres|There's someone behind me. Do something.|後面有人，處理一下。
+單車哥|over|Sorry. Couldn't stop.|抱歉，煞不住。
+單車哥|traf|I've seen faster bicycles.|我看過更快的腳踏車。
+單車哥|pres|He's behind me. That's his problem.|他在我後面，那是他的問題。
+國防部長|over|Defence is good. But attack is also fun.|防守很好，不過進攻也滿好玩的。
+國防部長|traf|He defends well. I respect that. Now move.|他守得很好，我尊敬他。現在讓開。
+國防部長|lost|I closed every door. He used the window.|我每扇門都關了，他從窗戶進來。`.split('\n').map(l=>l.split('|')));
 // ===== 領隊生涯、領隊圈與宿敵、股權、花錢、青訓學院（純規則，不碰畫面）=====
 // S.ca＝這份生涯：{rep 名聲, $ 個人存款（萬）, st 回應風格次數 [挺車手,講實話,打太極,嗆對手], pr 買過的東西, sn 歷季, rec 紀錄, rv 宿敵, bet 賭注, q 等你回應的交手, bw 賭贏次數}
 // S.bs＝{車隊:{n 領隊, st 風格, rep, y 上任年}}；S.bf＝沒有工作的領隊；S.br＝{領隊:交情 -100–100}
@@ -3525,6 +3707,18 @@ function dgPend(S){const P=S.pend;if(!P)return false;
 // ===== 更新日誌：最新的放最上面，遊戲內和 README 都從這裡產生 =====
 // [版本, 日期, 一句話, [[圖示, 標題, 說明], …]]
 const LOG=[
+['1.3.0','2027-01-01','整個圍場都在講話',[
+['💬','轉播無線電','比賽中，全場 22 位車手的無線電都可能跳出來，不用回應，幾秒後自己消失。一場大約 9 次。'],
+['👂','聽得出情報','他們說的話跟場上的狀況一致。有人說輪胎快沒了，或車子怪怪的，你可以提早打算。'],
+['🎙️','英文無線電','車手改說英文，下面附中文。每個人都有自己的說話方式，還有一百多句只在特定情況出現，藏了一些車迷會懂的梗。'],
+['🖥️','比賽畫面重新排版','電腦版改成轉播滿版：賽道圖變大，兩台車的控制放在下方，無線電固定在右上，還可以隱藏面板專心看比賽。手機版的無線電像字幕，放在賽道圖下緣，不擋排名和按鈕。'],
+['🔤','可以關掉','賽前頁面可以分別關掉轉播無線電和中文字幕。要你決定的選項一樣是中文。'],
+]],
+['1.2.1','2027-01-01','排名和超車規則更像真的',[
+['🟢','超車模式','依 2026 年規則：每圈在最後一彎量一次，跟前車差 1 秒內，下一圈就能用。起跑、安全車後和濕地不開放。'],
+['📊','排名輪播','比照轉播：平常顯示間隔，特定圈數切到名次升降、領先差距、輪胎或進站次數，安全車期間只列名字。左右箭頭可以自己換，旁邊的按鈕恢復自動輪播，還多了上一圈圈速。'],
+['🟣','最快圈與名次變動','最快圈的車手名字旁有紫色標記，名次變動時會出現綠色或紅色箭頭。'],
+]],
 ['1.2.0','2027-01-01','你也是圍場裡的一個名字',[
 ['🎖️','領隊生涯','你有自己的名聲，成績超出期望就會上升，換車隊也會跟著你。歷季成績和個人紀錄都留在紀錄簿。'],
 ['📞','季末邀約','別隊可能打來挖你。可以主動跳槽、帶一位得力助手走，也能拿邀約跟老闆談條件。'],
@@ -3711,7 +3905,7 @@ const hex=t=>{const K=[['空力',t.aero],['底盤',t.chassis],['進站',t.pit],[
 
 let sel=load().team||'xn',R=null,speed=1,last=0,evI=0,ask=null,real=!!load().real,tick=0,pts=null,hintOff={},adv={},want={},screen='home';
 // 電腦版：整頁剛好一個畫面，依視窗大小等比縮放
-let dk=false;function fit(){const w=innerWidth,h=innerHeight,on=w>=1000&&h>=520,z=on?Math.max(.7,Math.min(2,h/720,w/1240)):1,E=document.documentElement,ch=on!==dk;dk=on;E.classList.toggle('dk',on);E.style.setProperty('--z',z);E.style.setProperty('--h',h/z+'px');if(ch&&screen==='res'&&RS)rTabTo(+($('#rTabs [aria-pressed=true]')?.dataset.i||0))}
+let dk=false;function fit(){const w=innerWidth,h=innerHeight,on=w>=1000&&h>=520,z=on?Math.max(.7,Math.min(2,h/720,w/1240)):1,E=document.documentElement,ch=on!==dk;dk=on;E.classList.toggle('dk',on);E.style.setProperty('--z',z);E.style.setProperty('--h',h/z+'px');if(on)$('#top').insertBefore($('#cam'),$('#bCin'));else if(ch)$('#map').insertBefore($('#cam'),$('#lights'));if(ch&&screen==='res'&&RS)rTabTo(+($('#rTabs [aria-pressed=true]')?.dataset.i||0))}
 addEventListener('resize',()=>{fit();mbFit()});
 const show=s=>{screen=s;if(s!=='cal'&&s!=='hq'&&s!=='pad')$('#tst').hidden=true;setBg(s);for(const i of['home','info','pick','cal','pad','off','ev','hq','ng','fin','reg','ps','wk','pre','race','res'])$('#'+i).hidden=i!==s;scrollTo(0,0);coach(s)};
 // 背景：目前賽道的輪廓，上面有幾台車在跑。比賽、首頁、選隊和頒獎典禮不顯示
@@ -3780,7 +3974,7 @@ function info(m){if(m==='rep'){repPage();return}if(m==='me'){mePage(0);return}co
   $('#iB').innerHTML=m==='hist'?(h.length?`<div class="hs"><div><table><tr><th>日期</th><th>賽道</th><th>車隊</th><th>名次</th><th>積分</th></tr>${h.map(x=>`<tr><td class="n">${x.d}</td><td>${(TRACKS[x.k]||TRACKS.gb).n}${x.s?'衝刺':''}</td><td><i class="tg tg-${x.t}"></i>${TEAMS.find(t=>t.id===x.t).name}</td><td>${x.c.map(c=>`${c[0]} ${c[1]?'P'+c[1]:c[2]?'取消資格':'退賽'}`).join('、')}</td><td class="n">${x.p}</td></tr>`).join('')}</table><p class="dim" style="margin-top:12px">保留最近 20 場，只存在這個瀏覽器。</p></div>`+((load().past||[]).length?`<div><h2>歷年成績</h2><ul>${load().past.map(x=>`<li>${x.y}：${TEAMS.find(t=>t.id===x.t).name}車隊榜第 ${x.p}。車手冠軍是${x.d}，車隊冠軍是${TEAMS.find(t=>t.id===x.c).name}</li>`).join('')}</ul></div>`:'')+'</div>':'<p>還沒有紀錄。跑完一場正賽，成績就會出現在這裡。</p>')
   :`<div class="cols"><h2>一場比賽的流程</h2><p>選一支車隊，開季會公布整年賽曆，之後照順序一站一站跑。每一站先看天氣預報，安排練習賽，再跑排位、選起步輪胎，再跑正賽。衝刺週末會先多跑衝刺排位和衝刺賽。車手的信任會延續整季。</p>
   <h2>排位</h2><ul><li>分 Q1、Q2、Q3，前兩節各淘汰最慢的 6 台。</li><li>每台車只有 5 套新軟胎，三節要分著用。</li><li>越晚出場賽道越快，但可能塞車或遇到紅旗。</li></ul>
-  <h2>正賽</h2><ul><li>推進比較快，但輪胎掉得也快；保胎相反。</li><li>電能用攻擊模式比較好超車，電量不夠就切充電。</li><li>一定要用過兩種輪胎，否則取消資格。用過雨胎就不受限制。</li><li>平常進站約損失 20 秒，安全車期間只要一半左右。</li><li>小事故會用虛擬安全車：全場減速一到兩圈，差距不變，進站也比較省。</li><li>嚴重事故或雨太大會出紅旗。比賽中斷，可以免費換胎，再重新起跑。</li><li>安全車熄燈進站後，由領先者決定何時加速。過起終點線前不能超車。</li></ul>
+  <h2>正賽</h2><ul><li>推進比較快，但輪胎掉得也快；保胎相反。</li><li>電能用攻擊模式比較好超車，電量不夠就切充電。</li><li>每圈在最後一彎量一次，跟前車差 1 秒內，下一圈就能用超車模式，更容易超過去。起跑、安全車後和濕地不開放。電量旁出現「可超車」就是拿到了。</li><li>一定要用過兩種輪胎，否則取消資格。用過雨胎就不受限制。</li><li>平常進站約損失 20 秒，安全車期間只要一半左右。</li><li>小事故會用虛擬安全車：全場減速一到兩圈，差距不變，進站也比較省。</li><li>嚴重事故或雨太大會出紅旗。比賽中斷，可以免費換胎，再重新起跑。</li><li>安全車熄燈進站後，由領先者決定何時加速。過起終點線前不能超車。</li></ul>
   <h2>練習賽</h2><ul><li>每個週末選一個重點：長距離、單圈、熟悉賽道或測試新零件。</li><li>工程師會先選好建議的項目，不想管可以直接去排位。</li><li>衝刺週末練習時間短，效果比較小。</li></ul>
   <h2>輪胎</h2><ul><li>乾胎分 C1 到 C5，C1 最硬、最耐跑，C5 最軟、最快。每站從中選三種當硬胎、中性胎和軟胎，週末頁看得到。</li><li>剛換上的胎是冷的，頭一兩圈比較慢，越硬暖得越久。推進暖得快，安全車期間會變冷。</li><li>正賽的套數有限。排位用過的軟胎只剩舊的，早淘汰的車手反而留著新胎。</li><li>超過壽命還硬撐，每圈都可能爆胎，得慢慢開回維修站。</li></ul>
   <h2>衝刺賽</h2><ul><li>約 100 公里，不強制換胎，前八名得 8、7、6、5、4、3、2、1 分。</li><li>衝刺排位較短，乾地時 SQ1、SQ2 限用中性胎，SQ3 用軟胎。</li><li>衝刺賽名次不影響正賽起跑位置。</li></ul>
@@ -3964,10 +4158,11 @@ function drawPre(){
   $('#grid').innerHTML=R.order.map(i=>R.cars[i]).map(c=>`<li class="${c.mine?'me':''}"><span class="n">${c.grid}</span><i class="tg tg-${DRIVERS[c.i].team}"></i>${D(c).name}<span class="n">${c.qt?lapT(c.qt):'無成績'}</span></li>`).join('');
   $('#preT').innerHTML=shape(TRACK.id,12);
   $('#preH').textContent=`${TRACK.f} ${TRACK.n}${RN()}`;$('#preN').textContent=`${TRACK.laps} 圈。選起步輪胎，乾胎雨胎都可以。`+(R.sp?'衝刺賽不強制換胎，前八名得 8 到 1 分。':'乾地至少要用兩種輪胎，否則取消資格。用過雨胎就不受限制。');$('#bRskip').textContent=`跳過，直接看${RN()}結果`;
-  $('#bReal').setAttribute('aria-pressed',real);$('#bRad').textContent=radQ?'📻 無線電：會問我':'📻 無線電：只播報';$('#bRad').setAttribute('aria-pressed',radQ);
+  $('#bReal').setAttribute('aria-pressed',real);$('#bRad').textContent=radQ?'📻 無線電：會問我':'📻 無線電：只播報';$('#bRad').setAttribute('aria-pressed',radQ);$('#bTrp').textContent='💬 轉播無線電：'+(trOn?'開':'關');$('#bTrp').setAttribute('aria-pressed',trOn);$('#bTrz').textContent='🔤 中文字幕：'+(trZh?'開':'關');$('#bTrz').setAttribute('aria-pressed',trZh);
 }
 $('#preCars').onclick=e=>{const b=e.target.closest('button');if(!b)return;R.cars[b.dataset.c].tyre=b.dataset.ty;drawPre()};
 $('#bRad').onclick=()=>{radQ=!radQ;save({rq:radQ?1:0});drawPre()};
+$('#bTrp').onclick=()=>{trOn=!trOn;save({trp:trOn?1:0});drawPre()};$('#bTrz').onclick=()=>{trZh=!trZh;save({trz:trZh?1:0});trUI();drawPre()};
 $('#bReal').onclick=()=>{real=!real;save({real});drawPre()};
 $('#bAgain').onclick=()=>{if(WE&&WE.i<WE.S.length)toWk();else if(WE&&WE.ex)toGal();else toCal()};
 $('#bRskip').onclick=()=>{R.phase='race';R.kept=true;startRace(R);skipRace()};
@@ -3989,6 +4184,7 @@ function place(c){ // 進站車沿維修道移動
 function buildMap(){vis=R.cars.map(()=>({k:0,x:0,y:0,ex:0,ey:0,o:0}));pin=-1;
   $('#cam').innerHTML=[['mine','只標我的車'],['top','標出前十名'],['all','標出全部']].map(x=>`<button data-n="${x[0]}">${x[1]}</button>`).join('');setNames(names)}
 function setNames(n){names=n;for(const b of $$('#cam button'))b.setAttribute('aria-pressed',b.dataset.n===n)}
+$('#bCin').onclick=()=>{const on=$('#race').classList.toggle('cin');$('#bCin').textContent=on?'顯示面板':'隱藏面板';$('#bCin').setAttribute('aria-pressed',on)};
 $('#cam').onclick=e=>{const b=e.target.closest('button');if(b){setNames(b.dataset.n);save({names});drawCars()}};
 $('#tower').onpointerup=e=>{const l=e.target.closest('li');if(l){const i=+l.dataset.i;pin=pin===i?-1:i;paint();drawCars()}};
 // 彎名：找一個不壓到賽道、也不互相重疊的位置，找不到就不顯示
@@ -4037,6 +4233,7 @@ function drawCars(dt=0){
 
 // ---- 側欄 ----
 function buildSide(){
+  $('#race').classList.remove('cin');$('#bCin').textContent='隱藏面板';$('#bCin').setAttribute('aria-pressed',false);
   buildMap();buildTabs();
   if(inQ()){qw={};$('#side').innerHTML=R.q.cars.filter(c=>c.mine).map(c=>{qw[c.i]='S';return`<section class="car" style="--c:${teamOf(c).color}" id="c${c.i}" data-c="${c.i}"><header><b>${D(c).name}</b><span class="dim">信任 <b class="n tr" style="font-size:18px"></b></span><span class="p n"></span></header>
   <div class="m"><span class="st"></span><i><u class="w" style="background:#7cc8ff"></u></i><span class="wt n"></span></div><div class="sec"><i></i><i></i><i></i></div>
@@ -4055,7 +4252,7 @@ $('#side').onclick=e=>{const b=e.target.closest('button');if(!b||ask)return;if(i
   const k=b.parentElement.dataset.k;
   if(k)c[k]=b.dataset.v;
   else if(b.dataset.ty){want[c.i]=b.dataset.ty;if(c.pitReq)c.pitReq=b.dataset.ty}
-  else if(b.classList.contains('box')){if(c.pitReq){c.pitReq=null;say(c,'收到，留在場上。')}else orderPit(c,want[c.i])}
+  else if(b.classList.contains('box')){if(c.pitReq){c.pitReq=null;say(c,'收到，留在場上。',0,'Copy. Staying out.')}else orderPit(c,want[c.i])}
   else if(b.classList.contains('yl'))orderYield(c);
   paint()};
 function trust(c,n,why){if(!n)return;if(n>0&&c.fav)n++;c.trust=clamp(c.trust+n,0,100);c.hist2=(c.hist2||[]).concat([[n,why]])}
@@ -4064,20 +4261,23 @@ function orderPit(c,ty,force){
   const g=regret(R,c,ty),r=g.r;
   if(!force&&(c.refAt===undefined||c.lap-c.refAt>5)&&rnd()<refuseP(c.trust)){c.refAt=c.lap;R.rf=(R.rf||0)+1;
     dialog(`😤 ${D(c).name}不想進站`,`「${me(c)}的輪胎還撐得住，讓${me(c)}留在場上！」目前信任 ${c.trust}。`,[
-      ['尊重他，先不進站','他會照自己的判斷繼續跑',()=>{if(r<1.5){trust(c,2,'抗命後發現你是對的');say(c,'好像真的該進站……下次聽你的。')}else{trust(c,1,'你尊重他的判斷，而且他是對的');say(c,'謝謝，節奏還不錯。')}}],
+      ['尊重他，先不進站','他會照自己的判斷繼續跑',()=>{if(r<1.5){trust(c,2,'抗命後發現你是對的');say(c,'好像真的該進站……下次聽你的。',0,'Maybe I should have boxed... I\'ll listen next time.')}else{trust(c,1,'你尊重他的判斷，而且他是對的');say(c,'謝謝，節奏還不錯。',0,'Thanks. The pace is good.')}}],
       ['強制進站','信任 −4',()=>{trust(c,-4,'強制進站');orderPit(c,ty,1)}]],0);return}
-  c.reg=r;c.pitReq=ty;say(c,`收到，這圈進站換${TYRES[ty].n}。`)}
+  c.reg=r;c.pitReq=ty;say(c,`收到，這圈進站換${TYRES[ty].n}。`,0,'Copy. Box this lap.')}
 function orderYield(c){const m=mate(c),gap=(c.p-m.p)*TRACK.base;
   if(m.out||c.pitT||m.pitT||gap<0||gap>4){say(null,`${D(m).name}不在${D(c).name}後方 4 秒內，現在不能換位。`);return}
-  R.yo=(R.yo||0)+1;if(rnd()<refuseP(c.trust)+(c.pos<=3?.25:.05)){R.rf=(R.rf||0)+1;trust(c,-2,'拒絕讓車');say(c,'不要，他有本事就自己超過來！',1);return}
+  R.yo=(R.yo||0)+1;if(rnd()<refuseP(c.trust)+(c.pos<=3?.25:.05)){R.rf=(R.rf||0)+1;trust(c,-2,'拒絕讓車');say(c,'不要，他有本事就自己超過來！',1,'No. If he\'s faster, he can pass me!');return}
   c.yield=true;(R.yl||=[]).includes(D(c).name)||R.yl.push(D(c).name);trust(c,-6,'被要求讓車');trust(m,1,'車隊讓你先過');raYield(c)}
 let page=0,lock=load().lock===undefined?-1:load().lock,pageT=0,qw={};
-// 正賽比照轉播：以「與前車」為主，中間穿插其他數據
-const TABS=()=>inQ()?[['最快圈','最快圈速，與第一名相差'],['分段','三個分段：紫最快、綠個人最佳、黃較慢'],['輪胎','輪胎與目前狀態']]:[['前車','與前一台車相差（秒）'],['領先','與第一名相差（秒）'],['升降','跟起跑相比的名次'],['進站','進站次數'],['輪胎','用過的輪胎與胎齡']],SEQ=()=>inQ()?[0,1,0,2]:[0,1,0,2,0,4,0,3];let seq=0;
-function buildTabs(){if(lock>=TABS().length)lock=-1;seq=0;pageT=0;page=lock>=0?lock:0;$('#tabs').innerHTML=TABS().map((t,i)=>`<button data-t="${i}">${t[0]}</button>`).join('')+'<button class="ic" data-t="-1" title="自動輪播" aria-label="自動輪播"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 0 1 14-4.500L20 9M20 4v5h-5M20 13a8 8 0 0 1-14 4.500L4 15M4 20v-5h5"/></svg></button>';tabUI()}
-function tabUI(){$('#tt').textContent=TABS()[page][1];for(const b of $$('#tabs button')){const i=+b.dataset.t;b.setAttribute('aria-pressed',i<0?lock<0:i===page)}}
-$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.t;if(i<0)lock=-1;else lock=page=i;pageT=0;save({lock});tabUI();paint()};
-const row=(c,i,out,d,cls)=>`<li data-i="${c.i}" class="${c.i===pin?'pin':''} ${c.mine?'me':''} ${out?'out':''} ${cls}"><span class="n">${out===true?'—':i+1}</span><i class="tg tg-${DRIVERS[c.i].team}"></i><span>${D(c).name}${c.pd||c.pen?`<em class="pz n" title="罰秒">+${c.pd||c.pen}</em>`:''}</span><span class="d">${d}</span></li>`;
+// 正賽比照轉播
+let posL={};
+const TABS=()=>inQ()?[['最快圈','最快圈速，與第一名相差','最快圈速'],['分段','三個分段：紫最快、綠個人最佳、黃較慢','分段表現'],['輪胎','輪胎與目前狀態','輪胎與狀態']]:[['間隔','與前一台車相差（秒）','與前車差距'],['領先','與第一名相差（秒）','與第一名差距'],['升降','跟起跑相比的名次','名次升降'],['進站','進站次數','進站次數'],['輪胎','用過的輪胎與胎齡','輪胎與胎齡'],['圈速','上一圈圈速，紫色是全場最快','上一圈圈速']],SEQ=()=>[0,1,0,2];
+// 轉播的排法：平常是間隔，第 2 圈看升降，逢 5 看領先差距，逢 7 看輪胎，逢 10 看進站；起跑前看起步輪胎
+const lapPg=()=>{const l=(R.lead||0)+1,k=l%10;return lamp||!R.time?4:R.sc||redOn?0:l===2?2:k===5?1:k===7?4:k===0?3:0};let seq=0;
+function buildTabs(){if(lock>=TABS().length)lock=-1;seq=0;pageT=0;page=lock>=0?lock:0;$('#tabs').innerHTML='<button class="ar" data-d="-1" aria-label="上一種數據" title="上一種數據"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="tt" aria-live="off"></b><button class="ar" data-d="1" aria-label="下一種數據" title="下一種數據"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button class="ic" data-d="0" aria-label="自動輪播"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 0 1 14-4.500L20 9M20 4v5h-5M20 13a8 8 0 0 1-14 4.500L4 15M4 20v-5h5"/></svg></button>';tabUI()}
+function tabUI(){const t=TABS()[page],e=$('#tt'),a=$('#tabs .ic');e.textContent=t[2];e.title=t[1];a.setAttribute('aria-pressed',lock<0);a.title=lock<0?'自動輪播中，點一下停在這一種':'自動輪播'}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d,n=TABS().length;if(d)lock=page=(page+d+n)%n;else lock=lock<0?page:-1;pageT=0;save({lock});tabUI();paint()};
+const row=(c,i,out,d,cls)=>`<li data-i="${c.i}"${/fa /.test(cls)?' title="目前全場最快圈"':''} class="${c.i===pin?'pin':''} ${c.mine?'me':''} ${out?'out':''} ${cls}"><span class="n">${out===true?'—':i+1}</span><i class="tg tg-${DRIVERS[c.i].team}"></i><span>${D(c).name}${c.pd||c.pen?`<em class="pz n" title="罰秒">+${c.pd||c.pen}</em>`:''}${/fa /.test(cls)?'<u></u>':''}</span><span class="d">${d}</span></li>`;
 const ST={box:'車庫',out:'出場圈',fly:'飛馳圈',in:'回場'};
 function paintQ(){const Q=R.q,K=QS[Q.seg].keep,o=Q.order;wxChip(Q.wet,Q.wet>.12,'');$('#lap').textContent=`${QN()}${Q.seg}　${clk(Math.ceil(Q.t))}`;
   const f=$('#flag');f.className=Q.red?'red':Q.t<=0?'end':'';f.classList.toggle('gr',!Q.red&&Q.t>0);f.textContent=Q.red?'紅旗，計時暫停':Q.t<=0?'方格旗':'綠旗';
@@ -4125,15 +4325,16 @@ function paint(){
   if(inQ())return paintQ();
   const lead=R.cars[R.order[0]];$('#lap').textContent=`第 ${Math.min(TRACK.laps,Math.max(1,R.lead+1))} / ${TRACK.laps} 圈`;
   {const l=R.time/TRACK.base,e=R.wx.ev.find(e=>e.f&&e.s>l);wxChip(R.wet,R.rain,e?`約 ${Math.max(1,Math.round(R.fcn-(l-R.fct)))} 圈後有雨`:'')}
-  const f=$('#flag');f.className=R.flag?'end':redOn?'red':R.sc||R.vsc||R.goLine?'sc':'';f.classList.toggle('gr',!redOn&&!R.flag&&!R.sc&&!R.vsc&&!R.goLine);f.textContent=R.flag?'方格旗':redOn?'紅旗':R.vsc?mb?'VSC':'虛擬安全車':R.scp===2?'安全車本圈進站':R.sc?`安全車，剩 ${Math.max(1,R.scEnd-R.lead)} 圈`:R.goLine?'過線前禁止超車':'綠旗';
-  const o=R.order.map(i=>R.cars[i]);
+  const f=$('#flag');f.className=R.flag?'end':redOn?'red':R.sc||R.vsc||R.goLine?'sc':'';f.classList.toggle('gr',!redOn&&!R.flag&&!R.sc&&!R.vsc&&!R.goLine);f.textContent=R.flag?'方格旗':redOn?'紅旗':R.vsc?mb?'VSC':'虛擬安全車':R.scp===2?mb?'SC 進站':'安全車本圈進站':R.sc?`安全車，剩 ${Math.max(1,R.scEnd-R.lead)} 圈`:R.goLine?'過線前禁止超車':'綠旗';
+  const o=R.order.map(i=>R.cars[i]),FL=(R.lead||0)>1?o.filter(c=>c.best<900&&!c.dq).sort((x,y)=>x.best-y.best)[0]:null,nT=performance.now();if(posL.R!==R)posL={R};
+  o.forEach((c,i)=>{const q=posL[c.i];if(!q)posL[c.i]={p:i,t:0,d:0};else if(q.p!==i){q.d=q.p-i;q.p=i;q.t=c.out?0:nT}});
   $('#tower ol').innerHTML=o.map((c,i)=>{const a=page===1?o[0]:o[i-1];let g=c.out?c.why:c.pitT>0?'進站':c.done&&(!a||a.done)?(i?'+'+Math.max(0,c.fin+c.pen-a.fin-a.pen).toFixed(1):'完賽'):i===0?'領先':a.done?'':(d=>d>TRACK.base-2?`+${Math.floor(d/TRACK.base)||1} 圈`:'+'+d.toFixed(page===1&&d>=100?0:1))(Math.max(0,a.p-c.p)*TRACK.base);
-    const mv=c.grid-(i+1),d=page===2&&!c.out?`<span class="n ${mv>0?'up':mv<0?'dn':''}">${mv>0?'▲ '+mv:mv<0?'▼ '+-mv:'—'}</span>`:page===3&&!c.out?`<span class="n">${c.pitT>0?'進站中':c.stops+' 停'}</span>${TY(c.tyre)}`:page===4&&!c.out?`${c.used.slice(-4).map(TY).join('')}<small class="n" style="flex:none;min-width:42px;white-space:nowrap">${c.age} 圈</small>`:`<span class="n" style="font-size:${c.out?13:15}px">${g}</span>${TY(c.tyre)}`;
-    return row(c,i,c.out,d,'')}).join('');
+    const mv=c.grid-(i+1),nmO=lock<0&&(R.sc||redOn)&&!c.out&&!c.done&&!(c.pitT>0),d=nmO?TY(c.tyre):page===2&&!c.out?`<span class="n ${mv>0?'up':mv<0?'dn':''}">${mv>0?'▲ '+mv:mv<0?'▼ '+-mv:'—'}</span>`:page===3&&!c.out?`<span class="n">${c.pitT>0?'進站中':c.stops+' 停'}</span>${TY(c.tyre)}`:page===4&&!c.out?`${c.used.slice(-4).map(TY).join('')}<small class="n" style="flex:none;min-width:42px;white-space:nowrap">${c.age} 圈</small>`:page===5&&!c.out&&!c.done?`<span class="n ${FL&&c.last&&c.last===FL.best?'pu':''}">${c.pitT>0?'進站':c.last?lapT(c.last):'—'}</span>${TY(c.tyre)}`:`<span class="n ${c.pitT>0&&!c.out?'pi':''}" style="font-size:${c.out?13:15}px">${g}</span>${TY(c.tyre)}`;
+    const q=posL[c.i];return row(c,i,c.out,d,(FL===c?'fa ':'')+(q.t&&nT-q.t<3000?q.d>0?'gu':'gd':''))}).join('');
   for(const c of mine()){const e=$('#c'+c.i),q=s=>e.querySelector(s);
     q('.p').textContent=c.out?'退賽':'P'+c.pos;q('.tr').textContent=c.trust;
     const w=clamp(1-c.wear/(lifeOf(c.tyre)*1.1),0,1);q('.w').style.width=w*100+'%';const cold=(c.hot??1)<.8&&!c.pitT;q('.w').style.background=c.punc?'#ff5340':cold?'#7cc8ff':w>.45?'#8fe3a8':w>.2?'#ffd23f':'#ff5340';q('.wt').textContent=c.punc?'爆胎':`${TYRES[c.tyre].n} ${cold?'偏冷':c.age+' 圈'}`;
-    q('.b').style.width=c.bat+'%';q('.bt').textContent=Math.round(c.bat)+'%';
+    q('.b').style.width=c.bat+'%';q('.b').style.background=c.om?'#35e07a':'#7cc8ff';q('.bt').textContent=(c.om?'可超車 ':'')+Math.round(c.bat)+'%';q('.bt').style.color=c.om?'#6bffa3':'';
     for(const s of e.querySelectorAll('.seg button'))s.setAttribute('aria-pressed',c[s.parentElement.dataset.k]===s.dataset.v);
     want[c.i]=okTy(c,want[c.i]||'M');for(const s of e.querySelectorAll('.pit [data-ty]')){const t=s.dataset.ty;s.setAttribute('aria-pressed',want[c.i]===t);if(!wetTy(t)){const x=c.sets[t];s.disabled=!x.length;s.title=`${TYRES[t].n} C${cmpN(t)}，${setTx(c,t)}`;s.lastChild.textContent=x.length?x[0]?'舊':'×'+x.filter(v=>!v).length:'0'}}
     const b=q('.box');b.textContent=c.pitT>0?'進站中':c.pitReq?'取消進站':'進站';b.classList.toggle('on',!!c.pitReq);
@@ -4142,29 +4343,29 @@ function paint(){
     if(!off&&oneTy(c)&&TRACK.laps-c.lap<=14){h.className='hint bad';h.textContent='還沒換過輪胎種類，不進站會被取消資格'}}
   mbUI()
 }
-function say(c,t,big){if(c)AU.fx.radio();const p=document.createElement('p');if(big)p.className='big';const m=document.createElement('time');m.textContent=inQ()?`${QN()}${R.q.seg} ${clk(R.q.t)}`:'第 '+Math.min(TRACK.laps,(R.lead||0)+1)+' 圈';p.append(m);if(c){const b=document.createElement('b');b.textContent=D(c).name;b.style.cssText='border-left:5px solid '+teamOf(c).color+';padding-left:7px';p.append(b)}p.append(t);$('#radio').prepend(p);while($('#radio').childElementCount>60)$('#radio').lastChild.remove()}
+function say(c,t,big,en){if(c)AU.fx.radio();const p=document.createElement('p');if(big)p.className='big';const m=document.createElement('time');m.textContent=inQ()?`${QN()}${R.q.seg} ${clk(R.q.t)}`:'第 '+Math.min(TRACK.laps,(R.lead||0)+1)+' 圈';p.append(m);if(c){const b=document.createElement('b');b.textContent=D(c).name;b.style.cssText='border-left:5px solid '+teamOf(c).color+';padding-left:7px';p.append(b)}if(en){const a=document.createElement('span'),z=document.createElement('span');a.className='en';z.className='tz';a.textContent=`"${en}"`;z.textContent=t;p.append(a,z)}else p.append(t);$('#radio').prepend(p);while($('#radio').childElementCount>60)$('#radio').lastChild.remove()}
 
 // ---- 決定視窗 ----
-function dialog(t,p,opts,def){ask={opts,def,left:10};$('#dlg').className='';$('#dT').textContent=t;$('#dP').textContent=p;$('#dO').innerHTML=opts.map((o,i)=>`<button data-o="${i}"><b>${o[0]}</b><small>${o[1]}</small></button>`).join('');$('#cd').hidden=!real;$('#dlg').hidden=false;$('#dO button').focus()}
+function dialog(t,p,opts,def){if(trT)trHide();ask={opts,def,left:10};$('#dlg').className='';$('#dT').textContent=t;$('#dP').textContent=p;$('#dO').innerHTML=opts.map((o,i)=>`<button data-o="${i}"><b>${o[0]}</b><small>${o[1]}</small></button>`).join('');$('#cd').hidden=!real;$('#dlg').hidden=false;$('#dO button').focus()}
 function answer(i){const a=ask;if(!a)return;ask=null;$('#dlg').hidden=true;last=0;a.opts[i][2]();if(R&&!ask&&screen==='race')paint()}
 $('#dO').onclick=e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.o)};
 
 // ---- 每圈與事件 ----
-function lapCheck(){raJudge();
+function lapCheck(){raJudge();trLap();
   for(const c of mine()){if(c.out||c.done||c.pitT>0||c.lap<1)continue;const L=TRACK.laps-c.lap;
     if(L<=7&&L>1&&!c.dqw&&!c.pitReq&&!ask&&oneTy(c)){c.dqw=1;const t=R.wz?R.wz>1?'W':'I':['S','M','H'].find(t=>!c.used.includes(t)&&c.sets[t].length);if(t){want[c.i]=t;AU.fx.bad();dialog(`⚠️ ${D(c).name}還沒換過輪胎種類`,`剩 ${L} 圈。乾地沒有用過兩種輪胎，完賽後會被取消資格，沒有積分。`,[[`這圈進站，換${TYRES[t].n}`,'保住成績',()=>orderPit(c,t)],['先留在場上','最後一圈之前都還能進站',()=>{}]],0);continue}}
     if(L<4&&!c.dq){c.hint=c.pd?`⚖️ 完賽加罰 ${c.pd} 秒，拉開距離`:'最後幾圈，全力衝線';continue}
     const g=regret(R,c),b=g.best,k=b.k<0?-1:c.lap+b.k+1;
     if(b.k<0)c.hint='策略組：可以一路跑到底';else{const s=Math.max(c.lap+1,k+(b.k>2?hintOff[c.i]:0));c.hint=`策略組：約第 ${s} 圈換${TYRES[b.next].n}`;}
-    if(R.wz&&!wetTy(c.tyre)&&!R.sc&&c.lap-(c.slip||-9)>3){c.slip=c.lap;say(c,me(c)==='林北'?'林北在溜冰啊！快給我雨胎！':'完全沒有抓地力，我需要雨胎！',1)}
+    if(R.wz&&!wetTy(c.tyre)&&!R.sc&&c.lap-(c.slip||-9)>3){c.slip=c.lap;say(c,me(c)==='林北'?'林北在溜冰啊！快給我雨胎！':'完全沒有抓地力，我需要雨胎！',1,me(c)==='林北'?'I\'m ice skating here! Get me the wet tyres!':'Zero grip. I need the wet tyres!')}
     if(!c.warn&&c.wear>lifeOf(c.tyre)*.92){c.warn=1;vs(c,'old',{},1)}
-    {const o=c.wear-lifeOf(c.tyre);if(o>0&&!c.punc){c.hint=`⚠️ 輪胎超過壽命，每圈爆胎機率約 ${Math.max(1,Math.round(puncP(o)*100))}%`;if(c.warn<2&&o>3){c.warn=2;say(c,'再不換胎就要爆了！',1)}}}
+    {const o=c.wear-lifeOf(c.tyre);if(o>0&&!c.punc){c.hint=`⚠️ 輪胎超過壽命，每圈爆胎機率約 ${Math.max(1,Math.round(puncP(o)*100))}%`;if(c.warn<2&&o>3){c.warn=2;say(c,'再不換胎就要爆了！',1,'These are about to blow!')}}}
     if(D(c).trait==='軍師'&&!ask&&!c.pitReq&&!R.sc&&c.lap>7&&L>7&&c.lap-(adv[c.i]??-9)>9){
       const ok=b.k>=0&&b.k<=1,bluff=!ok&&b.k>4&&b.k<9&&rnd()<.05;
       if(ok||bluff){adv[c.i]=c.lap;const ty=ok?b.next:g.now.next;want[c.i]=ty;
         dialog(`🧠 ${D(c).name}有策略建議`,`「${bluff?'我想賭早一點進站，搶在他們前面。':'現在出去前面有空間，'}換${TYRES[ty].n}，相信我。」`,[
-          ['照他說的進站',`這圈換${TYRES[ty].n}`,()=>{c.reg=g.r;c.pitReq=ty;c.adv=ok;c.adp=1;if(ok)trust(c,3,'採納他的正確建議');say(c,'漂亮，這圈進站。')}],
-          ['維持原計畫','如果他是對的，信任會下降',()=>{if(ok)trust(c,-2,'駁回他的正確建議');say(c,'好吧，你是老闆。')}]],1)}}
+          ['照他說的進站',`這圈換${TYRES[ty].n}`,()=>{c.reg=g.r;c.pitReq=ty;c.adv=ok;c.adp=1;if(ok)trust(c,3,'採納他的正確建議');say(c,'漂亮，這圈進站。',0,'Nice. Boxing this lap.')}],
+          ['維持原計畫','如果他是對的，信任會下降',()=>{if(ok)trust(c,-2,'駁回他的正確建議');say(c,'好吧，你是老闆。',0,'Okay. You\'re the boss.')}]],1)}}
     if(c.pd)c.hint=`⚖️ 待罰 ${c.pd} 秒，下次進站執行`;
     raTick(c,g);
   }}
@@ -4179,13 +4380,14 @@ function redAsk(e){redOn=true;AU.fx.sc();AU.set('sc');say(null,e.why==='rain'?'�
     paint();dialog(`🟥 紅旗中斷，${D(c).name}要換什麼胎？`,`${e.why==='rain'?'雨太大，比賽暫停。':'賽道要清理，比賽暫停。'}重新起跑排第 ${c.pos} 位，還剩 ${n} 圈，這次換胎免費。${wt?`賽道濕度 ${Math.round(R.wet*100)}%。`:''}`,
       T.map(t=>[`${TYRES[t].n}${t===sg?'（策略組建議）':''}`,wetTy(t)?'適合濕的賽道':`C${cmpN(t)}，${t===sg?c.wear?'舊胎':'新胎':setTx(c,t)}，大約能跑 ${Math.max(1,Math.round((lifeOf(t)-(t===sg?c.wear:c.sets[t][0]||0))/wearF(D(c))))} 圈`,()=>{if(t!==sg)redTy(R,c,t);want[c.i]=c.next;c.hint='';c.warn=0;nx(k+1)}]),T.indexOf(sg)<0?0:T.indexOf(sg))};
   if(!L.length)go();else nx(0)}
-function handle(e){
+function handle(e){R.trs=-1;trEv(e);handle2(e);R.trs=-1}
+function handle2(e){
   const c=e.c!==undefined?R.cars[e.c]:null,m=c&&c.mine;
   if(e.type==='lead')lapCheck();
   else if(e.type==='sc'){AU.fx.sc();say(null,`🚨 安全車出動！現在進站只損失約 ${TRACK.pitSC} 秒。`,1);
-    for(const c of mine())if(!c.out&&!c.done&&TRACK.laps-c.lap>3)want[c.i]=regret(R,c).now.next;askPit('🚨 安全車出動','',mine())}
+    for(const c of mine())if(!c.out&&!c.done&&TRACK.laps-c.lap>3)want[c.i]=regret(R,c).now.next||want[c.i]||'M';askPit('🚨 安全車出動','',mine())}
   else if(e.type==='vsc'){AU.fx.sc();say(null,`⚠️ 虛擬安全車！全場減速、不能超車，現在進站只損失約 ${Math.round(lossSC(R))} 秒。`,1);
-    for(const c of mine())if(!c.out&&!c.done&&TRACK.laps-c.lap>3)want[c.i]=regret(R,c).now.next;askPit('⚠️ 虛擬安全車','大約只有一到兩圈，下次經過維修道就要決定。',mine())}
+    for(const c of mine())if(!c.out&&!c.done&&TRACK.laps-c.lap>3)want[c.i]=regret(R,c).now.next||want[c.i]||'M';askPit('⚠️ 虛擬安全車','大約只有一到兩圈，下次經過維修道就要決定。',mine())}
   else if(e.type==='vscEnd'){AU.fx.green();say(null,'🟢 虛擬安全車結束，恢復比賽！',1)}
   else if(e.type==='red')redAsk(e)
   else if(e.type==='fc'){R.fcn=e.n;R.fct=R.time/TRACK.base;say(null,`📡 雷達顯示大約 ${e.n} 圈後會下雨。`,1)}
@@ -4203,10 +4405,10 @@ function handle(e){
   else if(e.type==='pit'){if(m){AU.fx.pit();c.warn=0;c.hint='';
       say(null,`🔧 ${D(c).name}進站 ${e.stop.toFixed(1)} 秒，換上${TYRES[e.to].n}。${e.wait?'排隊等了隊友。':''}${e.hold?`先停著受罰 ${e.hold} 秒。`:''}`,e.slow||e.hold);
       if(e.slow){trust(c,-1,'換胎失誤');vs(c,'slow')}
-      const r=c.reg;if(r!==undefined&&!c.adv){if(r<1.5)R.sc||R.vsc?trust(c,4,'抓準安全車時機'):trust(c,2,'進站時機合理');else if(r<4)trust(c,-2,'進站時機有爭議');else{trust(c,-5,'進站時機錯誤');say(c,'這個時機真的對嗎？')}}c.reg=undefined;c.adv=0}
+      const r=c.reg;if(r!==undefined&&!c.adv){if(r<1.5)R.sc||R.vsc?trust(c,4,'抓準安全車時機'):trust(c,2,'進站時機合理');else if(r<4)trust(c,-2,'進站時機有爭議');else{trust(c,-5,'進站時機錯誤');say(c,'這個時機真的對嗎？',0,'Was that really the right time?')}}c.reg=undefined;c.adv=0}
     else if(c.pos<=6)say(null,`${D(c).name}進站，換${TYRES[e.to].n}。`)}
-  else if(e.type==='punc'){if(m||c.pos<=8)say(null,`🛞 ${D(c).name}爆胎了！只能慢慢開回維修站。`,1);if(m){AU.fx.crash();want[c.i]=okTy(c,pickPit(R,c));c.pitReq=want[c.i];c.hint='爆胎，正在開回維修站';trust(c,-3,'輪胎用到爆胎');say(c,D(c).name==='林北'?'爆了啦！林北早就講過了！':'爆胎了！我開回去！')}}
-  else if(e.type==='pitout'&&m){rank(R);want[c.i]=c.next;say(c,`出站了，P${c.pos}。${wetTy(c.tyre)?'':'輪胎還是冷的。'}`)}
+  else if(e.type==='punc'){if(m||c.pos<=8)say(null,`🛞 ${D(c).name}爆胎了！只能慢慢開回維修站。`,1);if(m){AU.fx.crash();want[c.i]=okTy(c,pickPit(R,c));c.pitReq=want[c.i];c.hint='爆胎，正在開回維修站';trust(c,-3,'輪胎用到爆胎');say(c,D(c).name==='林北'?'爆了啦！林北早就講過了！':'爆胎了！我開回去！',0,D(c).name==='林北'?'It\'s gone! I told you so!':'Puncture! I\'m bringing it back!')}}
+  else if(e.type==='pitout'&&m){rank(R);want[c.i]=c.next;say(c,`出站了，P${c.pos}。${wetTy(c.tyre)?'':'輪胎還是冷的。'}`,0,`I'm out. P${c.pos}.${wetTy(c.tyre)?'':' Tyres are cold.'}`)}
   else if(e.type==='yielded')say(null,`${D(c).name}讓${D(R.cars[e.by]).name}先過。`);
   else if(e.type==='inq'){const v=R.cars[e.v],q=R.inq.findLast(q=>q.c===e.c&&!q.z);if(!m&&!(v&&v.mine))return;say(null,`🔎 賽會注意到${D(c).name}：${incT(e.k,e.v)}。`,m);
     if(m&&q&&v&&(e.k==='off'||e.k==='adv')&&!v.mine&&!R.auto&&!ask&&radQ){AU.fx.radio();dialog(`🔎 賽會在看${D(c).name}`,`他剛才超過${D(v).name}時，可能${e.k==='off'?'把對方擠出賽道':'離開了賽道'}。`,[['↩️ 把位置還回去','少一個名次，這件事就此結束',()=>{q.gv=1;say(null,`↩️ 車隊要${D(c).name}把位置還給${D(v).name}。`)}],['✋ 不還','大約一半機率會罰 5 或 10 秒',()=>{}]],1)}}
@@ -4246,7 +4448,7 @@ function frame(now){
   if(screen!=='race'||!R)return;if(tutOn){drawCars(0);return}
   if(lamp){lamp+=dt;const n=Math.min(5,Math.floor(lamp/.9));if(n>lampN){lampN=n;$$('#lights i')[n-1].className='on';AU.fx.light()}drawCars(dt);if(lamp>4.5+lampHold){lamp=0;redOn=false;$('#lights').hidden=true;AU.fx.go();AU.set('race');say(null,R.rsLap?'🟢 燈滅，重新起跑！':'🏁 燈滅，比賽開始！',1)}return}
   if(ask){if(real){ask.left-=dt;$('#cd').style.transform=`scaleX(${Math.max(0,ask.left/10)})`;if(ask.left<=0)answer(ask.def)}return}
-  if(lock<0&&speed){pageT+=dt;if(pageT>(page?8:12)){pageT=0;seq=(seq+1)%SEQ().length;page=SEQ()[seq];tabUI();tick=1}}
+  if(lock<0&&!inQ()){const g=lapPg();if(g!==page){page=g;tabUI();tick=1}}else if(lock<0&&speed){pageT+=dt;if(pageT>(page?8:12)){pageT=0;seq=(seq+1)%SEQ().length;page=SEQ()[seq];tabUI();tick=1}}
   if(inQ()){const Q=R.q;let s=dt*12*speed;while(s>0&&Q.run){const d=Math.min(.4,s);qStep(R,Q,d);s-=d;while(evI<Q.ev.length){handleQ(Q.ev[evI++]);if(ask||!inQ())break}if(!ask&&inQ())qRemind();if(ask||!inQ()){if(inQ())paint();return}}
     drawCars(speed?dt:0);tick+=dt;if(tick>.25){tick=0;paint()}return}
   let s=dt*TRACK.spd*speed;while(s>0&&!R.over){const d=Math.min(.25,s);step(R,d);s-=d;while(evI<R.events.length){handle(R.events[evI++]);if(ask){s=0;break}}}
@@ -4598,7 +4800,7 @@ function finish(){AU.rain(0);AU.set(mine().some(c=>c.pos<=3&&!c.out)?'win':'hq')
   $('#rSub').textContent=`${TRACK.f} ${TRACK.gp}${R.sp?'衝刺賽':''}，${TRACK.laps} 圈${R.events.some(e=>e.type==='rain')||R.wx.w0>.2?'，雨戰':''}`;
   $('#rHead').textContent=b.out?a.some(c=>c.dq)?`${T}兩台車都沒有成績`:`${T}兩台車都沒完賽`:b.pos===1?(R.sp?`${D(b).name}贏下${TRACK.n}衝刺賽！🏆`:`${D(b).name}在${TRACK.n}奪冠！🏆`):b.pos<=3?`${D(b).name}${R.sp?'衝刺賽拿下前三':'站上頒獎台'}！${b.pos===2?'🥈':'🥉'}`:sum?`${T}帶走 ${sum} 分`:`${T}空手而回`;
   $('#pod').innerHTML=[1,0,2].map(k=>{const c=o[k],l=LOGO[teamOf(c).id];return`<div class="p${k+1}" style="--b:${l.bg};--f:${l.fg}"><p>${['🥇','🥈','🥉'][k]}</p><b>${D(c).name}</b><span class="n">${k?gapT(c,k,w):teamOf(c).name}</span><div><img src="${l.s}" alt=""><i class="n">${k+1}</i></div></div>`}).join('');
-  $('#mine').innerHTML=a.map(c=>{const mv=c.grid-c.pos,q=pts[c.pos-1];return`<div><div class="mt"><span class="p n">${outT(c)}</span><span><b>${D(c).name}</b><small>${c.grid} 位發車${c.out?'，'+c.why:mv>0?`，前進 ${mv} 名`:mv<0?`，掉了 ${-mv} 名`:'，守住位置'}</small></span><span class="n mp">${q?'+'+q:'0'}<small>分</small></span></div>${!c.out&&c.pos<4?`<p class="vq">📻「${vo(D(c),c.pos===1?'win':'pod')}」</p>`:''}${pzl(c)}<p>信任 ${c.trust0} → <b>${c.trust}</b> ${c.trust>c.trust0?'💚':c.trust<c.trust0?'💔':''}</p>${(c.hist2||[]).length?`<ul>${c.hist2.map(h=>`<li>${h[1]} <b>${h[0]>0?'+':'−'}${Math.abs(h[0])}</b></li>`).join('')}</ul>`:''}</div>`}).join('');
+  $('#mine').innerHTML=a.map(c=>{const mv=c.grid-c.pos,q=pts[c.pos-1];return`<div><div class="mt"><span class="p n">${outT(c)}</span><span><b>${D(c).name}</b><small>${c.grid} 位發車${c.out?'，'+c.why:mv>0?`，前進 ${mv} 名`:mv<0?`，掉了 ${-mv} 名`:'，守住位置'}</small></span><span class="n mp">${q?'+'+q:'0'}<small>分</small></span></div>${!c.out&&c.pos<4?`<p class="vq">📻 "${voEn(D(c),c.pos===1?'win':'pod')}"<span class="tz">${vo(D(c),c.pos===1?'win':'pod')}</span></p>`:''}${pzl(c)}<p>信任 ${c.trust0} → <b>${c.trust}</b> ${c.trust>c.trust0?'💚':c.trust<c.trust0?'💔':''}</p>${(c.hist2||[]).length?`<ul>${c.hist2.map(h=>`<li>${h[1]} <b>${h[0]>0?'+':'−'}${Math.abs(h[0])}</b></li>`).join('')}</ul>`:''}</div>`}).join('');
   $('#rTab').innerHTML='<tr><th class="n">名次</th><th></th><th>車手</th><th class="n hm">升降</th><th class="n">時間</th><th class="n hm">最快圈</th><th class="n">積分</th></tr>'+o.map((c,i)=>{const m=c.grid-(i+1);return`<tr class="${c.mine?'me':''}"><td class="n">${c.out?'—':i+1}</td><td class="lg"><i class="tg tg-${teamOf(c).id}"></i></td><td>${D(c).name}${c.pen?`<em class="pz n">+${c.pen} 秒</em>`:''}</td><td class="n hm ${m>0?'up':m<0?'dn':''}">${c.out||!m?'—':m>0?'▲ '+m:'▼ '+-m}</td><td class="n">${gapT(c,i,w)}</td><td class="n hm ${c===fl?'fl':''}">${c.best<900?lapT(c.best):'—'}</td><td class="n">${pts[i]||''}</td></tr>`}).join('');
   // 換胎、策略、重點
   $('#pitL').innerHTML=pit.length?pit.map((e,i)=>{const t=DRIVERS[e.c].team;return`<li class="${R.cars[e.c].mine?'me':''}" style="--i:${i}"><span class="n">${i+1}</span><i class="tg tg-${t}"></i><span>${DRIVERS[e.c].name}<small>第 ${e.lap} 圈</small></span><i class="br"><u style="width:${Math.max(6,100-(e.stop-pit[0].stop)*55)}%;background:${LOGO[t].bg}"></u></i><b class="n">${e.stop.toFixed(2)}</b><span class="n">${R.sp?'':'+'+PTS[i]}</span></li>`}).join('')+(R.sp?'<li class="nt">衝刺賽不計入最速換胎獎。</li>':''):'<li>這場沒有人進站。</li>';
@@ -4860,11 +5062,11 @@ $('#rpX').onclick=rpShut;$('#rp').onclick=e=>{if(e.target.id==='rp')rpShut()};ad
 //@rad
 // ===== Team Radio：畫面與觸發 =====
 let radQ=load().rq!==0;
-const raEng=c=>{const S=season();return S&&!WE.ex&&S.sf&&S.sf[S.team]?.[c.i%2?'r2':'re']?.v||75},raF=()=>WE.ex?0:season()?.ra||0,vs=(c,k,x,big)=>say(c,vo(D(c),k,x),big);
+const raEng=c=>{const S=season();return S&&!WE.ex&&S.sf&&S.sf[S.team]?.[c.i%2?'r2':'re']?.v||75},raF=()=>WE.ex?0:season()?.ra||0,vs=(c,k,x,big)=>{if(R.trs!==c.i)say(c,vo(D(c),k,x),big,voEn(D(c),k,x))};
 function rad(c,k,x,hint,opts,def){R.rq=(R.rq||0)+1;R.rqL=R.lead;AU.fx.radio();dialog(`📻 ${D(c).name}`,'',opts,def);const d=$('#dlg');d.classList.add('rad');d.style.setProperty('--rc',teamOf(c).color);
-  $('#dP').innerHTML=`<span class="rw" aria-hidden="true">${'<i></i>'.repeat(14)}</span><span class="rq">「${vo(D(c),k,x)}」</span><span class="rh">${hint}</span>`}
+  $('#dP').innerHTML=`<span class="rw" aria-hidden="true">${'<i></i>'.repeat(14)}</span><span class="rq">"${voEn(D(c),k,x)}"</span><span class="tz">${vo(D(c),k,x)}</span><span class="rh">${hint}</span>`}
 // 被對手超過之後的抱怨
-function raPass(v,c){if(!raOk(R,radQ)||ask||R.lead<2||v.out||v.pitT||rnd()>.3)return;const bad=raFoul(D(c)),e=raEye(bad,raEng(v)),nm=D(c).name,O=voOf(D(v)),n=raF(),x={v:nm};
+function raPass(v,c){if(!raOk(R,radQ)||ask||R.trs===v.i||R.lead<2||v.out||v.pitT||rnd()>.3)return;const bad=raFoul(D(c)),e=raEye(bad,raEng(v)),nm=D(c).name,O=voOf(D(v)),n=raF(),x={v:nm};
   rad(v,'cmp',x,`被${nm}超過了。工程師看了重播：${['看起來是正常超車','角度不好，很難說','好像真的有把他擠出去'][e]}。`,[
     ['🚩 向賽會申訴',`屬實的話，${nm}可能加罰 5 秒${n?`。本季已經失敗 ${n} 次，裁判會比較沒耐心`:''}`,()=>{(R.apl||=[]).push({at:R.lead+2,bad,v:v.i,c:c.i});vs(v,'ok');say(null,`📨 已經向賽會申訴${nm}的動作，等候裁決。`)}],
     ['🧘 要他專心開車','脾氣好的車手聽得進去',()=>{trust(v,O.h>=3?-2:O.h===2?-1:1,O.h>=2?'抱怨時被要求冷靜':'你幫他穩住情緒');vs(v,'no')}],
@@ -4879,9 +5081,9 @@ function raJudge(){const L=(R.apl||[]).filter(a=>a.at<=R.lead);if(!L.length)retu
 function raTick(c,g){if(c.softTo&&c.lap>=c.softTo){c.softTo=0;if(c.mode==='save')c.mode='normal';if(!c.out)say(null,`🟢 ${D(c).name}恢復正常節奏。`)}
   if(!raOk(R,radQ)||ask||c.pitReq||c.punc||c.out)return;const d=D(c),L=TRACK.laps-c.lap,m=mate(c);
   const k=raCar(R,c);if(k){c.cw=k;if(k==='minor'){c.cwS=.12;c.yr=(c.yr||0)+.12}const e=raEye(k!=='none',raEng(c)),fx=o=>()=>{raFix(R,c,o);
-      if(o==='pit'){orderPit(c,want[c.i],1);say(null,'🔧 技師準備好了，這次停站會多花約 4 秒檢查。')}else if(o==='save'){vs(c,'ok');say(null,`🛟 ${d.name}先放慢 5 圈，保護車子。`)}else vs(c,'no')};
+      if(o==='pit'){orderPit(c,okTy(c,want[c.i]||'M'),1);say(null,'🔧 技師準備好了，這次停站會多花約 4 秒檢查。')}else if(o==='save'){vs(c,'ok');say(null,`🛟 ${d.name}先放慢 5 圈，保護車子。`)}else vs(c,'no')};
     rad(c,'car',{},`工程師看了數據：${['看不出異常','有一點波動，不確定','確實不太正常'][e]}。`,[['🛟 放慢 5 圈，保護車子','每圈慢約 0.8 秒，可能救回來',fx('save')],...(L>4?[['🔧 進站檢查','多花約 4 秒，最保險',fx('pit')]]:[]),['🔥 繼續拼','賭車子沒事',fx('push')]],0);return}
-  if(D(c).trait!=='軍師'&&c.lap>6&&L>7&&!R.wz&&g&&c.pq!==c.stops){const now=g.r<1.5,err=raErr(d),far=g.best.k>3;if(now?rnd()<.26*(1-err):far&&rnd()<.03*err*2){c.pq=c.stops;const ty=now?g.now.next:okTy(c,want[c.i]);want[c.i]=ty;
+  if(D(c).trait!=='軍師'&&c.lap>6&&L>7&&!R.wz&&g&&c.pq!==c.stops){const now=g.r<1.5,err=raErr(d),far=g.best.k>3;if(now?rnd()<.26*(1-err):far&&rnd()<.03*err*2){c.pq=c.stops;const ty=now?(g.now.next||okTy(c,want[c.i]||'M')):okTy(c,want[c.i]||'M');want[c.i]=ty;
       const go=()=>{c.reg=g.r;c.pitReq=okTy(c,ty);c.adv=now?1:0;c.adp=1;if(now)trust(c,2,'採納他的正確建議');vs(c,'ok')},no=()=>{if(now)trust(c,-1,'駁回他的正確建議');vs(c,'no')},O=[['✅ 聽他的，進站',`這圈換${TYRES[ty].n}`,go],['✋ 維持原計畫','留在場上',no]];
       rad(c,'pit',{},`P${c.pos}，${TYRES[c.tyre].n}已經跑了 ${c.age} 圈。`,[...O,['📐 先問工程師','聽完再決定',()=>{const e=raEye(!now,raEng(c)),q=R.rq;rad(c,'pit',{},`工程師：${['「數字也支持現在進站。」','「差不多，現在進或晚一點進都可以。」','「現在太早了，會虧時間。」'][e]}`,O,1);R.rq=q}]],1);return}}
   if(!c.mw&&!m.out&&!m.pitT&&c.pos===m.pos+1&&(m.p-c.p)*TRACK.base<1.8&&lapDelta(R,c)+.1<lapDelta(R,m)&&c.lap>3){c.mq=(c.mq||0)+1;if(c.mq<2)return;c.mw=1;const O=voOf(d);
@@ -4889,6 +5091,41 @@ function raTick(c,g){if(c.softTo&&c.lap>=c.softTo){c.softTo=0;if(c.mode==='save'
 // 被叫讓車之後，怎麼安撫他。每個人吃的那一套不同
 function raYield(c){if(!radQ||R.auto||ask)return vs(c,'yl');const O=voOf(D(c)),a=(k,t,s,tx)=>[t,s,()=>{const ok=O.w===k;trust(c,ok?3:k==='d'&&O.h<2?-1:O.h>=2?-2:0,ok?'你知道怎麼跟他說話':'他不吃這一套');vs(c,ok?'ok':'no')}];
   rad(c,'yl',{},'他會照做，但你要怎麼跟他說？',[a('e','📊 解釋原因','「隊友的胎比較新，我們要一起拿最多分。」'),a('d','🗣️ 直接講','「這是車隊指令，謝謝。」'),a('a','🙇 向他道歉','「我知道這不公平，算我欠你一次。」')],0);R.rq--}
+
+// ===== 轉播無線電：全場車手都可能跳出來，不用回應，幾秒後消失 =====
+let trOn=load().trp!==0,trZh=load().trz!==0,trT=0,trX=[];
+const trUI=()=>document.documentElement.classList.toggle('nozh',!trZh),CNO={太子:12,皇帝:63,摩納哥王子:16,老漢:44,潘子:3,哈甲:6,牛奶仔:1,陳皮:81,超商:30,林北:41,瓦斯:10,可樂瓶:43,松鼠:31,熊男:87,豪肯伯:27,嘎比:5,卡肉:55,阿邦:23,頭哥:14,少爺:18,國防部長:77,單車哥:11};trUI();
+function trHide(){clearTimeout(trT);trT=0;$('#trp').hidden=true}
+// 致敬句一季一次；普通台詞隔大約 10 站才會再出現
+const trCut=u=>{while(u.filter(x=>typeof x==='string').length>60)u.splice(u.findIndex(x=>typeof x==='string'),1)};
+const trUsed=()=>{const S=WE&&!WE.ex&&season();if(!S)return trX;return S.tru&&S.tru.y===S.y?S.tru.u:[]},trMark=id=>{const S=WE&&!WE.ex&&season();if(!S){trX.push(id);trCut(trX);return}if(!S.tru||S.tru.y!==S.y)S.tru={y:S.y,u:[]};S.tru.u.push(id);trCut(S.tru.u);save({season:S})};
+const trOk=(gap,f)=>trOn&&!R.auto&&!ask&&!trT&&!redOn&&R.phase==='race'&&(f||!R.flag&&TRACK.laps-R.lead>1&&(R.trn||0)<(R.sp?3:8)&&R.lead-(R.trL??-9)>=gap);
+function trPop(c,en,zh,id,meme){trMark(id);R.trn=(R.trn||0)+1;R.trL=R.lead;if(meme)R.trm=(R.trm||0)+1;R.trs=c.i;say(c,zh,0,en);
+  const e=$('#trp'),d=D(c),t=teamOf(c);e.style.setProperty('--rc',t.color);e.innerHTML=`<span class="no" aria-hidden="true">${CNO[d.name]||''}</span><span class="th"><i class="tg tg-${t.id}"></i><b>${d.name}</b><small>P${c.pos}</small><em>TEAM RADIO</em><span class="rw">${'<i></i>'.repeat(9)}</span></span><span class="te">"${en}"</span><span class="tz">${zh}</span>`;
+  e.hidden=false;trT=setTimeout(trHide,Math.min(7500,3400+en.length*40+(trZh?600:0)))}
+$('#trp').onclick=trHide;
+const trM=(c,k,U)=>{const q=(R.trm||0)<Math.min(3,1+Math.floor(R.lead/TRACK.laps*3))||k==='crash',L=[];MEME.forEach((m,i)=>{if(m[0]===D(c).name&&m[1]===k&&!U.includes(i)&&(q||i>=MEMEN))L.push(i)});if(!L.length)return null;const i=pick(L);return()=>trPop(c,MEME[i][2],MEME[i][3],i,i<MEMEN)},
+trG=(c,k,U,x={})=>{const id=D(c).name+VK.indexOf(k);return U.includes(id)||!voEn(D(c),k)?null:()=>trPop(c,voEn(D(c),k,x),vo(D(c),k,x),id)};
+// 每圈看一次場上的狀況，話要和真的發生的事對得上
+function trLap(){if(R.sc||R.vsc||R.goLine||redOn){for(const c of R.cars)c.trf=c.trp=0;return}const o=R.order.map(i=>R.cars[i]).filter(c=>!c.out&&!c.done&&!c.pitT&&!c.punc),B=TRACK.base,L=TRACK.laps-R.lead,n=o.length,fl=Math.min(...R.cars.map(c=>c.best));
+  o.forEach((c,i)=>{c.tra=i?(o[i-1].p-c.p)*B:99;c.trb=i<n-1?(c.p-o[i+1].p)*B:99;c.trf=c.tra<1.3?(c.trf||0)+1:0;c.trp=c.trb<1.1?(c.trp||0)+1:0});
+  if(!trOk(4)||rnd()>.36)return;const U=trUsed(),A=[],G=[];
+  o.forEach((c,i)=>{const w=c.wear/lifeOf(c.tyre),q={early:R.lead<4,lead:!i&&c.trb>3.5&&R.lead>TRACK.laps*.25,traf:c.trf>2&&o[i-1].mine+c.mine<2,trafb:c.trf>2&&o[i-1].trf<1,pres:c.trp>2,mate:i&&o[i-1].team===c.team&&c.tra<2,top:(i===3||i===4)&&R.lead>8,tail:i>=n-2&&L<13,calm:R.lead>6&&c.tra>2.5&&c.trb>2.5,long:c.age>13&&w>.5&&w<.9&&L>8&&!c.pitReq,end:L<13&&!oneTy(c)&&c.age>7&&w<.75&&!R.wz,purp:R.lead>5&&c.best===fl&&c.last===c.best};
+    for(const k in q)if(q[k]){const f=trM(c,k,U);if(f)A.push(f)}
+    if(!c.mine){const P=i<10?1:.4,add=(k,x)=>{const f=rnd()<P&&trG(c,k,U,x);if(f)G.push(f)};if(w>.84&&!wetTy(c.tyre))add('old');if(c.relLap>c.lap&&c.relLap-c.lap<5)add('car');if(q.mate&&c.trf>1&&rnd()<.3)add('mate');if(w<.45&&c.age>9&&!c.pitReq&&R.lead>8&&rnd()<.2)add('stay');if(q.end&&rnd()<.5)add('stay')}});
+  const T=A.length&&(!G.length||rnd()<.6)?A:G;if(T.length)pick(T)()}
+// 事件發生的當下
+function trEv(e){if(!trOn||R.auto)return;const c=e.c!==undefined?R.cars[e.c]:null,v=e.v>=0?R.cars[e.v]:null,one=(c,k,g,p,x,pg=0,f)=>{if(!c||!trOk(g,f))return;const U=trUsed(),a=trM(c,k==='cmp'?'lost':k,U);if(a&&rnd()<p)a();else if(pg&&!c.mine&&rnd()<pg){const b=trG(c,k,U,x);if(b)b()}},all=(k,g,p,gk)=>{if(!trOk(g))return;const U=trUsed(),L=R.cars.filter(c=>!c.out&&!c.done),A=L.map(c=>trM(c,k,U)).filter(Boolean);if(A.length&&rnd()<p)pick(A)();else if(gk){const G=L.filter(c=>!c.mine&&c.pos<11).map(c=>trG(c,gk,U)).filter(Boolean);if(G.length)pick(G)()}};
+  if(e.type==='pass'&&R.lead>0){if(!e.nq&&!c.pitT&&!v.pitT){one(v,rnd()<.5?'cmp':'lost',3,.3,{v:D(c).name},v.pos<11?.05:.01);if(!trT)one(c,'over',3,.3,{p:e.pos,v:D(v).name},e.pos<6?.07:.01)}}
+  else if(e.type==='pit'){if(e.slow)one(c,'slow',2,.8,{},c.pos<11?.45:.1)}
+  else if(e.type==='pitout'){const a=R.cars.find(x=>x!==c&&!x.out&&!x.done&&!x.pitT&&x.p>c.p&&(x.p-c.p)*TRACK.base<1.6);if(a)one(c,'jam',2,.8)}
+  else if(e.type==='ste'){if(!e.post)one(c,'pen',2,.8)}
+  else if(e.type==='nfa'){if(v&&!e.gv&&!v.out)one(v,'nfa',2,.9)}
+  else if(e.type==='out'){if(e.why==='撞車'&&!c.mine)one(c,'crash',0,.9,{},0,1)}
+  else if(e.type==='rain')all('rain',1,.6,'rain')
+  else if(e.type==='vscEnd')all('vend',2,.8)
+  else if(e.type==='scEnd')all('rest',2,.8)
+  else if(e.type==='flag'&&!c.dq){trHide();const m=R.cars.find(x=>x!==c&&x.team===c.team&&!x.out),U=trUsed();if(!trOk(0,1))return;const a=m&&trM(m,'mwin',U),w=MEME.findIndex((q,i)=>q[0]===D(c).name&&q[1]==='win'&&!U.includes(i));if(a&&rnd()<.5)a();else if(w>=0&&rnd()<.6)trPop(c,MEME[w][2],MEME[w][3],w);else trPop(c,voEn(D(c),'win'),vo(D(c),'win'),D(c).name+'w')}}
 //@car
 // ===== 圍場動態、領隊圈、生涯與季末邀約的畫面 =====
 let pdT=0,pdX=null,pdR=0,ofN=null;
@@ -4995,11 +5232,11 @@ function mbUI(){if(!mb||!R||screen!=='race')return;const L=mbCars(),q=inQ();if(!
   for(const e of $$('#side .car'))e.classList.toggle('on',+e.dataset.c===csel);
   const H=L.map(i=>{const e=$('#c'+i),c=q?R.q.cars[i]:R.cars[i],bad=e.querySelector('.hint.bad'),w=e.querySelector('.w');return`<button data-c="${i}" aria-pressed="${i===csel}" class="${bad?'warn':''}"><b>${D(c).name}</b><span class="n">${e.querySelector('.p').textContent}</span>${q?`<small>${c.out?'淘汰':ST[c.st]}</small>`:`${TY(c.tyre)}`}<i><u style="width:${w.style.width||0};background:${q?'#7cc8ff':w.style.background}"></u></i></button>`}).join('');
   if($('#carT').innerHTML!==H)$('#carT').innerHTML=H;
-  $('#mV [data-pg]').textContent=TABS()[page][0]+' ⟳';
+  $('#mV [data-pg]').textContent=TABS()[page][0]+(lock<0?' ⟳':' ›');
   // 排名自動停在目前這台車附近；自己滑動後 4 秒內不搶
   if(mView==='t'&&Date.now()-mTouch>4000){const t=$('#tower'),l=t.querySelector(`li[data-i="${csel}"]`);if(l){const k=[...l.parentNode.children].indexOf(l);t.scrollTop=27*(k-Math.max(1,Math.floor((t.clientHeight/27-1)/2)))}}}
 $('#carT').onclick=e=>{const b=e.target.closest('button');if(b)mbSel(+b.dataset.c)};
-$('#mV').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w){mbView(b.dataset.w);mTouch=0;mbUI()}else if('pg'in b.dataset){mbView('t');lock=page=(page+1)%TABS().length;save({lock});tabUI();paint()}else{const k=['mine','top','all'],n=k[(k.indexOf(names)+1)%3];setNames(n);save({names:n});b.textContent=NMT[n];drawCars()}};
+$('#mV').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w){mbView(b.dataset.w);mTouch=0;mbUI()}else if('pg'in b.dataset){mbView('t');const n=lock+1;if(n<TABS().length)lock=page=n;else{lock=-1;page=0}save({lock});tabUI();paint();mbUI()}else{const k=['mine','top','all'],n=k[(k.indexOf(names)+1)%3];setNames(n);save({names:n});b.textContent=NMT[n];drawCars()}};
 const NMT={mine:'📍 我的車',top:'📍 前十名',all:'📍 全部'};
 $('#radio').addEventListener('click',()=>{if(mb&&mView==='t')mbView('r')});
 $('#tower').addEventListener('touchstart',()=>mTouch=Date.now(),{passive:true});$('#tower').addEventListener('touchmove',()=>mTouch=Date.now(),{passive:true});

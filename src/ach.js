@@ -16,7 +16,8 @@ const ACH=[
  ['a1','','首冠','第一次贏得分站冠軍'],['a2','','雙喜臨門','同一季拿下車手和車隊冠軍'],['a3','','伯樂','把 2026 開季不在場上的車手，帶成世界冠軍'],
  ['a4','','走到哪贏到哪','帶三支不同的車隊拿下車隊冠軍'],['a5','','東山再起','被開除後，帶新車隊拿下車隊冠軍'],['a6','','撿到寶','從自由市場簽來的車手贏得分站'],
  ['a7','','不只有錢','帶資車手站上頒獎台'],['a8','','代打英雄','代打的車手拿到積分'],['a9','','聽君一席話','照場上軍師的建議進站，並贏得比賽'],
- ['a10','','完璧歸趙','整季兩台車都沒有退賽'],['a11','','雨中豪賭','雨戰中全場最早換上雨胎，並贏得比賽'],['a12','','圍場長青樹','同一份生涯執教滿 20 季'],['a13','','打臉專家','季末名次比媒體的季前預測高 4 名以上']];
+ ['a10','','完璧歸趙','整季兩台車都沒有退賽'],['a11','','雨中豪賭','雨戰中全場最早換上雨胎，並贏得比賽'],['a12','','圍場長青樹','同一份生涯執教滿 20 季'],['a13','','打臉專家','季末名次比媒體的季前預測高 4 名以上'],
+ ['a14','','換一件外套','接受別隊的邀約，主動跳槽'],['a15','','名將','領隊名聲達到 65'],['a16','','傳奇領隊','領隊名聲達到 85'],['a17','','明年見','整季對戰贏過宿敵，車隊排名也比他高'],['a18','','願賭服輸','和宿敵打賭贏三次'],['a19','','自家孩子','青訓學院的學員坐上你的正式席位'],['a20','','自己當老闆','持有一支車隊 51% 以上的股份'],['a21','','從小養到大','青訓學院畢業的車手，替你贏下正賽']];
 const ACHX=Object.fromEntries(ACH.map(a=>[a[0],a])),FAN=['','新晉車迷','資深車迷','死忠車迷'],MED=['','銅','銀','金'],MDC=['#45454e','#c98a5a','#cfd3dc','#f2c14e'];
 const achOf=()=>load().ach||{},achN=t=>{const h=achOf();return ACH.filter(a=>a[1]===t&&h[a[0]]).length},FLD=[['圍場觀光客','11 隊都有新晉車迷以上'],['圍場老面孔','11 隊都有資深車迷以上'],['圍場活化石',`${ACH.length} 個成就全部完成`]];
 const fldOf=()=>{const m=Math.min(...TEAMS.map(t=>achN(t.id)));return[m>=1,m>=2,Object.keys(achOf()).filter(k=>ACHX[k]).length===ACH.length]};
@@ -42,7 +43,7 @@ function achRace(S,o,a){const t=S.team,cr=crOf(S),G=[],got=c=>!c.out&&(R.sp?SPTS
   if(t==='fy'){add('fy2',win&&nm(win)==='頭哥');add('fy3',pod.some(c=>nm(c)==='少爺'))}
   if(t==='fl'&&S.y<2030){const e=S.ec&&S.ec.fl;add('fl3',e&&(e.own||e.y>=2030||e.nx&&e.nx.y>=2030))}
   if(t==='rw'){add('rw2',sc.length);add('rw3',pod.some(c=>D(c).age<=23&&a.some(m=>m!==c&&D(m).age>=35)))}
-  add('a1',win);add('a6',win&&S.pp&&S.pp[nm(win)]&&S.pp[nm(win)].fa===t);
+  add('a1',win);{const pc=n=>S.pp&&S.pp[n]&&S.pp[n].ac===t;add('a19',!R.sp&&a.some(c=>pc(nm(c))&&S.pp[nm(c)].ro==='d'));add('a21',win&&pc(nm(win)))}add('a6',win&&S.pp&&S.pp[nm(win)]&&S.pp[nm(win)].fa===t);
   add('a7',pod.some(c=>S.pp&&S.pp[nm(c)]&&S.pp[nm(c)].pk));
   add('a8',sc.some(c=>S.aw&&Object.values(S.aw).some(x=>x.i===c.i&&x.s===nm(c))));add('a9',win&&win.adp);
   {const e=R.events.find(e=>e.type==='pit'&&wetTy(e.to));add('a11',win&&e&&e.c===win.i&&!R.auto)}
@@ -67,7 +68,7 @@ function achSeason(S,d,T,P){if(S.ae)return;S.ae=1;const t=S.team,cr=crOf(S),G=[]
   const A=load().car,V=load().drv||{};if(A){A.s++;if(S.df==='h')A.hd=(A.hd||0)+1;A.tm[t]=(A.tm[t]||0)+1;if(W)A.tc++;if(mc){A.dc++;if(V[ch.name])V[ch.name].c++}save({car:A,drv:V})}
   save({season:S});achGive(G,S)}
 // 換季：生涯資料跟著走
-function achYear(S,old,left){const cr=S.cr=crOf(old);if(left){cr.f++;cr.st=0;cr.mt={};cr.ms=0;cr.bk=0;const A=load().car;if(A){A.f++;save({car:A})}return}
+function achYear(S,old,left,vol){const cr=S.cr=crOf(old);if(left){if(vol)achGive(['a14'],S);else cr.f++;cr.st=0;cr.mt={};cr.ms=0;cr.bk=0;const A=load().car;if(A&&!vol){A.f++;save({car:A})}return}
   if(S.team==='xn'){for(const n of old.gd.filter((n,i)=>seatT(i)==='xn'))if(S.pp[n]&&S.pp[n].t==='dn'&&S.pp[n].ro==='d'&&!cr.up.includes(n))cr.up.push(n);if(cr.up.length>=3)achGive(['xn2'],S)}}
 // ---- 個人檔案頁 ----
 let meT=0,meA='',meD='',meU='',meB=null,meRun=0;

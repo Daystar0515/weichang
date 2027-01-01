@@ -57,7 +57,7 @@ function coInit(S,last){const id=S.team;S.co={last,pz:prizeOf(last),ops:0,h:hrsO
 // 贊助：三個位置，各有三份提案。固定型、成績型、話題型
 const BRANDS='北極星電信、藍鯨能源、大山銀行、螢火蟲電競、海風航空、銀河雲端、老虎輪業、晨光保險、黑膠唱片、九命電池、三明治軟體、鐵木工具、候鳥旅遊、薄荷牙膏、方糖支付、雷雨飲料、石頭廚具、月台咖啡、貓步球鞋、長頸鹿物流'.split('、');
 const SLOT=[['主贊助',1400,'側箱最大的位置'],['車頭與前翼',700,'轉播鏡頭最常拍到'],['尾翼',400,'後車的車手看得最清楚']];
-function offers(S){const q=spQ(S.co.last,S.mt.F)+(fanAv(S)-62)*.004,pool=[...BRANDS].filter(b=>!S.co.sp.some(x=>x&&x.b===b)).sort(()=>rnd()-.5),r=v=>Math.round(v/10)*10,ex=S.exp||6;
+function offers(S){const q=(spQ(S.co.last,S.mt.F)+(fanAv(S)-62)*.004)*(S.ca?1+(S.ca.rep-30)*.0018:1),pool=[...BRANDS].filter(b=>!S.co.sp.some(x=>x&&x.b===b)).sort(()=>rnd()-.5),r=v=>Math.round(v/10)*10,ex=S.exp||6;
   S.co.of=SLOT.map((s,i)=>S.co.sp[i]?null:[0,1,2].map(k=>{const v=s[1]*q*(.92+rnd()*.16),b=pool.pop(),yr=1+Math.floor(rnd()*3);
     return k===0?{b,k,amt:r(v),yr,t:'固定金額，沒有額外條件'}:k===1?(ex<=4?{b,k,amt:r(v*.62),yr,on:'pod',bn:r(v*.034),t:'每次有車手站上頒獎台'}:{b,k,amt:r(v*.62),yr,on:'pts',bn:r(v*(ex<=7?.045:.075)),t:'每次拿到積分'}):{b,k,amt:r(v*1.28),yr,on:'fan',f:-1.2,t:'活動很多：車迷每站 −1，車手信任每 3 站 −1'}}))}
 // s＝投入程度 0–4，b＝大膽設計
@@ -76,7 +76,7 @@ function rdDone(S,p){const co=S.co,g=estG(S,p.k,p.s,p.b),P=PARTS[p.k],t=S.w[S.te
   const s=ptS(a,c),nm=P[0];co.news.push({e:P[1],ok:m>0,t:p.k==='nx'?(m>0?`明年新車有進展，預估每圈快 ${s.toFixed(3)} 秒`:'明年新車的這個方向行不通，得重來'):p.k==='re'?(m>0?`可靠度改善完成，故障機率下降約 ${Math.round(g.r*m)}%`:'可靠度測試沒有找到問題的根源'):m>0?`新${nm}裝車，每圈快 ${s.toFixed(3)} 秒${m>1.1?'，比預期還好':''}`:m<0?`新${nm}裝車後反而慢了 ${(-s).toFixed(3)} 秒，數據對不上`:`新${nm}上賽道後沒有效果，退回舊版`})}
 // 每站結束：收支、研發進度、贊助條件
 function coRound(S,sum,cars,N,half){const co=S.co,b=budget(S),L=co.led,add=(k,v)=>{v=Math.round(v);L[k]=(L[k]||0)+v;S.mt.$+=v},pod=cars.some(c=>!c.out&&c.pos<4);
-  add('owner',b.owner/N);add('prize',b.prize/N);add('sp',b.sp/N);if(b.pay)add('pay',b.pay/N);add('eng',-b.eng/N);if(b.sell)add('sell',b.sell/N);if(b.debt)add('debt',-b.debt/N);add('sal',-b.sal.reduce((a,x)=>a+x[1],0)/N);add('ops',-b.ops/N);add('fan',S.mt.F*.35+fanCash(S));
+  add('owner',b.owner/N);add('prize',b.prize/N);add('sp',b.sp/N);if(b.pay)add('pay',b.pay/N);add('eng',-b.eng/N);if(b.sell)add('sell',b.sell/N);if(b.debt)add('debt',-b.debt/N);add('sal',-b.sal.reduce((a,x)=>a+x[1],0)/N);add('ops',-b.ops/N);add('fan',(S.mt.F*.35+fanCash(S))*(blHas(S,'shop')?1.4:1));
   for(const s of co.sp)if(s){if(s.on==='pod'&&pod||s.on==='pts'&&sum)add('bn',s.bn);if(s.on==='fan'){S.mt.F=clamp(S.mt.F-1,0,100);if(S.r%3===0)DRIVERS.forEach(d=>{if(d.team===S.team)S.tr[d.i]=clamp(S.tr[d.i]-1,0,100)})}}
   for(const c of cars)if(!c.out&&c.pos<4&&c.i!=null&&S.pp[S.gd[c.i]]?.bn)add('sal',-40);
   if(S.mt.$<0)S.mt.B=clamp(S.mt.B+dfB(S,-2),0,100);
@@ -90,7 +90,7 @@ function worldNext(S,old,rk){const w=S.w,me=old.team,co=old.co;
 const sweep=v=>v>1500?Math.round((v-1500)*.6):0;
 // 其他隊也在進步：玩家的車每季會慢慢被追近，去年名次越好追得越兇
 const chase=S=>.045+(11-S.co.last)*.009+(S.co.last<=2?.055:0);
-function coNext(S,old,rk,msg){const co=old.co,last=rk[old.team],sw=sweep(S.mt.$);if(sw){S.mt.$-=sw;S.mt.B=clamp(S.mt.B+3,0,100);msg.push({e:'💼',ok:1,t:`上季結餘很漂亮，老闆收回 ${sw.toLocaleString()} 萬，並且對你更滿意`})}S.co={...co,last,h:hrsOf(last),hf:0,rdc:0,eu:null,en2:[],pj:[],n:{},rel:co.rel*.5,nx:[0,0],bd:co.bd&&co.bd.y>S.y?co.bd:null,sp:co.sp.map(s=>s&&s.yr>1?{...s,yr:s.yr-1}:null),led:{},news:msg};offers(S);if(S.co.auto){coAutoSp(S);rdAuto(S)}}
+function coNext(S,old,rk,msg){const co=old.co,last=rk[old.team],sw=sweep(S.mt.$);if(sw){S.mt.$-=sw;S.mt.B=clamp(S.mt.B+3,0,100);msg.push({e:'💼',ok:1,t:`上季結餘很漂亮，老闆收回 ${sw.toLocaleString()} 萬，並且對你更滿意`})}S.co={...co,last,h:hrsOf(last),hf:0,rdc:0,eu:null,en2:[],pj:[],n:{},rel:co.rel*.5,nx:[0,0],bd:co.bd&&co.bd.y>S.y?co.bd:null,sp:co.sp.map(s=>s&&s.yr>1?{...s,yr:s.yr-1}:null),led:{},news:msg};offers(S);if(S.dg?S.dg.fi:S.co.auto)coAutoSp(S);if(S.co.auto)rdAuto(S)}
 function coAutoSp(S){S.co.of?.forEach((o,i)=>{if(o&&!S.co.sp[i]){S.co.sp[i]=o[0];S.co.of[i]=null}})}
 // 老闆的期望：一半看去年期望，一半看去年成績；豪門不會低於前四
 const expNext=(id,e,r)=>clamp(Math.round((e+r)/2-.2),1,['sm','ym','dn','mg'].includes(id)?4:11);

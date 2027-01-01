@@ -22,11 +22,9 @@ function leaveNow(S,i){const n=S.gd[i],p=S.pp[n],t=seatT(i);(S.gone??={})[n]=t;p
 function fillSeat(S,i,p,tr){if(!p.t&&seatT(i)===S.team)p.fa=S.team;p.t=seatT(i);p.ro='d';p.y=Math.max(S.y,p.nt?0:p.y||0);p.sal=mkSal(p);delete p.sub;putSeat(S,i,p.n,tr)}
 // ---- 處罰分 ---- S.pt＝{車手:[[發生時間 年*100+站, 點數, 原因]]}；12 個月內滿 12 點禁賽一站，禁完清掉
 const PTMAX=12,ptOf=(S,n)=>((S.pt||{})[n]||[]).filter(x=>x[0]>S.y*100+S.r-100).reduce((a,x)=>a+x[1],0),ptAdd=(S,n,p,why)=>{((S.pt??={})[n]??=[]).push([S.y*100+S.r,p,why]);S.pt[n]=S.pt[n].filter(x=>x[0]>S.y*100+S.r-100)};
-const PWHY={1:['黃旗區沒有減速','擋到後車的飛馳圈','防守時變換路線兩次','慢車沒有讓開'],2:['把對手擠出賽道','撞上前車尾部','安全車期間違規超車'],3:['造成對手退賽的碰撞','雙黃旗下超車']};
-// 賽後裁判室：超車越多、越不穩定的車手風險越高；點數多的人會自己收斂
-function stewards(S,R){const out=[],ps={};for(const e of R.events)if(e.type==='pass')ps[e.c]=(ps[e.c]||0)+1;
-  for(const c of R.cars){const d=DRIVERS[c.i],n=d.name,has=ptOf(S,n),k=Math.max(.25,1+(82-d.st)*.045)*(has>=8?.45:has>=5?.8:1);let p=0;if(c.out&&c.why==='撞車'&&rnd()<.24*k)p=rnd()<.35?3:2;else if(rnd()<Math.min(.13,(ps[c.i]||0)*.0065+.012)*k)p=rnd()<.55?1:rnd()<.85?2:3;if(!p)continue;
-    const why=pick(PWHY[p]),g=p>1&&rnd()<.6?p===3?5:3:0;ptAdd(S,n,p,why);out.push({i:c.i,n,p,why,g})}return out}
+// 賽後把這場的裁決記到處罰分。原因和罰秒都來自比賽中的裁決（engine.js 的 INC）
+const incT=(k,v)=>INC[k][0].replace('{v}',v>=0?DRIVERS[v].name:'對手');
+function stewards(S,R){return R.pn.map(n=>{const nm=DRIVERS[n.c].name,why=incT(n.k,n.v);if(S&&n.p)ptAdd(S,nm,n.p,why);return{i:n.c,n:nm,p:n.p,s:n.s,g:n.g,sv:n.sv,why}})}
 // 滿 12 點：其他車隊自動找代打，自己的車隊讓玩家選
 function banCheck(S){for(let i=0;i<22;i++){const n=S.gd[i];if(ptOf(S,n)<PTMAX||seatBusy(S,i))continue;const why='累積滿 12 點處罰分';(S.bn??=[]).push(n);if(seatT(i)===S.team){if(!S.pend){S.pend={t:'inj',ban:1,i,n,l:1,why};S.pt[n]=[]}continue}
     const b=subPool(S,seatT(i)).find(x=>x[1]==='own')||subPool(S,seatT(i)).find(x=>x[1]==='free');if(!b)continue;S.pt[n]=[];startOut(S,i,1,why,b[0].n,b[1]);S.co.news.push({e:'⛔',ok:1,t:`${n}累積滿 12 點處罰分，下一站禁賽，${b[0].n}代打`})}}

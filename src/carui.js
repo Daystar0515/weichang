@@ -82,7 +82,7 @@ function dgRun(S){if(!S.co||!S.pp)return;applyW(S);S.dgn=[];const k=S.y*100+S.r;
   if(S.dgr!==k){S.dgr=k;for(const x of DGS)if(x[0]!=='rd'&&x[0]!=='pr'&&dgOn(S,x[0]))dgDo(S,x[0])}
   const L=S.dgn;S.dgn=[];if(L.length)S.co.news.push({e:'🧑‍💼',ok:1,t:`總監回報：${L.slice(0,3).join('；')}${L.length>3?`，另外 ${L.length-3} 件`:''}`});save({season:S})}
 // 公關總監：日常事件和記者會直接處理，遇到大事就停下來
-function evAuto(S){if(!S.ev.cur)evRoll(S);const c=S.ev.cur;while(c.i<c.L.length){const w=c.L[c.i],pr=w.t==='p',e=pr?PRS.find(q=>q[0]===w.id):EVX[w.id];if(!w.res){if(!pr&&e[2]==='s'&&!S.dg.big)return false;evDo(S,w,-1);const o=w.res.o;dgLog(S,'pr',pr?`主持記者會，選擇${PA[o][0].slice(PA[o][0].indexOf(' ')+1)}`:`處理了「${evFill(e[3],w)}」`)}c.i++}S.ev.done=S.r;S.ev.cur=null;return true}
+function evAuto(S){if(!S.ev.cur)evRoll(S);const c=S.ev.cur;while(c.i<c.L.length){const w=c.L[c.i],pr=w.t==='p',e=pr?PRS.find(q=>q[0]===w.id):evE(w);if(!w.res){if(!pr&&e[2]==='s'&&!S.dg.big)return false;evDo(S,w,-1);const o=w.res.o;dgLog(S,'pr',pr?`主持記者會，選擇${PA[o][0].slice(PA[o][0].indexOf(' ')+1)}`:`處理了「${evFill(e[3],w)}」`)}c.i++}S.ev.done=S.r;S.ev.cur=null;return true}
 // ---- 賽後：裁決 ----
 const pzl=c=>{const L=R.pn.filter(n=>n.c===c.i),T=[];if(c.pen)T.push(`加罰 ${c.pen} 秒${c.raw&&c.raw!==c.pos?`，從第 ${c.raw} 變成第 ${c.pos}`:'，名次不變'}`);if(c.srv)T.push(`進站時已停 ${c.srv} 秒受罰`);const g=L.find(n=>n.g);if(g)T.push(`下一場正賽退 ${g.g} 位`);return T.length?`<p class="pzt">⚖️ ${T.join('，')}</p>`:''};
 function drawVd(S,ex,o){const L=R.pn.map(n=>({...n})),P=R.events.filter(e=>e.type==='dq'),N=R.events.filter(e=>e.type==='nfa'),D1=i=>R.cars[i],n=L.length+P.length,b=$('#rTabs [data-i="3"]');b.innerHTML=`<i>⚖️ </i>裁決${n?` <em>${n}</em>`:''}`;
